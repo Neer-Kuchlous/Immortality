@@ -1,0 +1,5254 @@
+{
+  "sections": [
+    {
+      "section_id": "1c97d4b5-0d3c-4a59-8ebe-a563e95a1030",
+      "section": "Basics",
+      "topics": [
+        {
+          "topic_id": "c8d4d331-58b8-4b4a-a271-249df9cb115d",
+          "topic": "Sets",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "af7f6f5f-43ab-4c8d-9284-360ec5e9a861",
+              "detail": "Membership & Subsets"
+            },
+            {
+              "detail_id": "776bde58-a25b-4fd9-b6bb-8d3b09517142",
+              "detail": "Union, Intersection & Difference"
+            },
+            {
+              "detail_id": "cf5de1dc-813d-4b9e-857c-0adc25b01d88",
+              "detail": "Complements"
+            },
+            {
+              "detail_id": "51faa36e-fad8-45b8-a525-e81225f9bcfa",
+              "detail": "Cartesian Products"
+            },
+            {
+              "detail_id": "309b0844-2745-44ef-8f9a-91f866593d75",
+              "detail": "Cardinality"
+            }
+          ]
+        },
+        {
+          "topic_id": "bd92f508-b319-487e-a965-d57b5720a19b",
+          "topic": "Logic",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "24d2cd6d-320f-4e98-a807-02d52f1021f8",
+              "detail": "Statements & Truth Values"
+            },
+            {
+              "detail_id": "e111f318-c355-4084-8f67-0e6848bb56f7",
+              "detail": "Logical Connectives"
+            },
+            {
+              "detail_id": "2a517e22-c4ad-4df6-a138-129cf1baedd7",
+              "detail": "Implication & Biconditional"
+            },
+            {
+              "detail_id": "e0986ecb-0f54-41ab-ac61-847a86762727",
+              "detail": "Truth Tables"
+            },
+            {
+              "detail_id": "e39dd0fe-5a9a-4e11-8c15-ec6b21f859b7",
+              "detail": "Converse, Inverse & Contrapositive"
+            },
+            {
+              "detail_id": "6d2cd2d7-dd53-4b20-beb9-22531ec8f55f",
+              "detail": "Necessary & Sufficient Conditions"
+            },
+            {
+              "detail_id": "9f84c974-4ab1-48f4-ad34-dfb296682151",
+              "detail": "Logical Equivalence"
+            },
+            {
+              "detail_id": "a75cb10c-f0a7-463c-9dc1-9e3c13c673bf",
+              "detail": "Tautologies & Contradictions"
+            },
+            {
+              "detail_id": "cfa3b263-a626-48d8-a728-6ce907617afd",
+              "detail": "Predicates & Quantifiers"
+            },
+            {
+              "detail_id": "2ab5d40b-72a4-4e99-a36b-497342fd4e40",
+              "detail": "Negating Statements"
+            },
+            {
+              "detail_id": "b92c4933-b908-43e1-a8cc-2018f210c87c",
+              "detail": "Rules of Inference"
+            },
+            {
+              "detail_id": "46f4c112-d014-46c3-85c5-3bd3116e60f2",
+              "detail": "Counterexamples"
+            }
+          ]
+        },
+        {
+          "topic_id": "5fe1a54a-ad4a-486b-bbc8-fe11d3bc7d17",
+          "topic": "Maps",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "76d7476c-764d-4edd-b5d9-3cc1eb8f4014",
+              "detail": "Domain, Codomain & Image"
+            },
+            {
+              "detail_id": "5cc7e040-7bf7-4b8c-bbe9-69fb052fcc3e",
+              "detail": "Injectivity"
+            },
+            {
+              "detail_id": "a4d91966-a572-4d5b-8fac-a93aaffea9a0",
+              "detail": "Surjectivity"
+            },
+            {
+              "detail_id": "ff7f67d2-0375-497e-877c-9ad202a82a3a",
+              "detail": "Bijectivity"
+            },
+            {
+              "detail_id": "e6d66efb-f487-4892-bef2-7fa8c245af1f",
+              "detail": "Composition & Inverse Maps"
+            }
+          ]
+        },
+        {
+          "topic_id": "624e7dff-6285-490a-8a3a-df0a91655242",
+          "topic": "Objects",
+          "level": 1,
+          "details": []
+        },
+        {
+          "topic_id": "fe052be4-2b32-436a-b8ed-be1547b4887e",
+          "topic": "Programs",
+          "level": 1,
+          "details": []
+        },
+        {
+          "topic_id": "7c79c246-e4dc-4cbc-9c08-eb978367bd1f",
+          "topic": "Proof Techniques",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "18cb0fee-222a-4f7b-9860-3f6e2671c17c",
+              "detail": "Direct"
+            },
+            {
+              "detail_id": "145e9410-6f50-4075-909c-f16eb0424b2d",
+              "detail": "Contradiction"
+            },
+            {
+              "detail_id": "42712a8c-5b60-4466-9ba0-58156a7e6433",
+              "detail": "Contrapositive"
+            },
+            {
+              "detail_id": "05bf9aff-782f-4d6c-80cd-ae5b31de53b8",
+              "detail": "Induction"
+            },
+            {
+              "detail_id": "fb0b093d-912a-4a57-91d2-aa9a49f43f28",
+              "detail": "Strong Induction"
+            },
+            {
+              "detail_id": "d33a88b5-1662-46b1-a5d7-3bab5b8aa315",
+              "detail": "Minimal Counterexample"
+            },
+            {
+              "detail_id": "f2761d26-1fb6-4569-ba6a-03481695962a",
+              "detail": "Infinite Descent"
+            },
+            {
+              "detail_id": "d2178a08-b4ab-461a-b185-8cea56c142cd",
+              "detail": "Construction & Verification"
+            }
+          ]
+        },
+        {
+          "topic_id": "64cf6b80-de32-4f1c-811c-04ca2a5f68b1",
+          "topic": "Relations & Orders",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "7acee96c-45b7-4b55-82b8-23052b39d67d",
+              "detail": "Equivalence Relations"
+            },
+            {
+              "detail_id": "bfd5d5e3-8ad3-40e4-b2f9-24ff4928d7fd",
+              "detail": "Equivalence Classes"
+            },
+            {
+              "detail_id": "13d3f3e4-866d-4047-b740-d840e7f2f494",
+              "detail": "Partial Orders"
+            },
+            {
+              "detail_id": "32526328-513a-4e2b-88c9-5790bfe77484",
+              "detail": "Total Orders"
+            }
+          ]
+        },
+        {
+          "topic_id": "97793d7a-56a3-4bef-8df0-180ed5d0d03d",
+          "topic": "Groups",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "d781979f-d642-4c47-b50a-93767b45ceb2",
+              "detail": "Group Axioms"
+            },
+            {
+              "detail_id": "5542c0ec-1a2f-46d2-a5c9-2642e6d5855d",
+              "detail": "Cyclic Groups"
+            },
+            {
+              "detail_id": "cdfe1541-994f-4160-9ed3-0f991b864d47",
+              "detail": "Permutation Groups"
+            },
+            {
+              "detail_id": "b510b1ca-fc8e-4379-a32e-5e57aff1c01a",
+              "detail": "Orders of Elements"
+            }
+          ]
+        },
+        {
+          "topic_id": "f03401c0-9345-4f9f-bbe3-1216065d561e",
+          "topic": "Subgroups & Cosets",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "5dd0989d-7230-4948-ab30-bb9f9fa26fca",
+              "detail": "Subgroup Tests"
+            },
+            {
+              "detail_id": "ef7cf2b1-1f38-42e5-8fc9-dc7486aaf1fb",
+              "detail": "Cosets & Index"
+            },
+            {
+              "detail_id": "52dc99d2-65be-4761-96a8-6f21820beea3",
+              "detail": "Lagrange's Theorem"
+            },
+            {
+              "detail_id": "de56e4ef-bf1c-49a4-a2ed-cef894875fac",
+              "detail": "Normal Subgroups"
+            }
+          ]
+        },
+        {
+          "topic_id": "acc9d53c-f19a-4d4e-8374-11f0921b4ca6",
+          "topic": "Group Homomorphisms",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "910ebd28-1e64-4756-acb7-67e0b5771e80",
+              "detail": "Homomorphisms & Isomorphisms"
+            },
+            {
+              "detail_id": "ef3d5840-9a0e-4a52-b5c8-43786c020a33",
+              "detail": "Kernels & Images"
+            },
+            {
+              "detail_id": "8199b59b-1482-46f7-8491-a4b7a32b1726",
+              "detail": "Automorphisms"
+            },
+            {
+              "detail_id": "39a67cdf-bdb8-49c0-84a8-f3b90afdb628",
+              "detail": "First Isomorphism Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "b6216284-493d-4e3f-a88c-921e7fac288c",
+          "topic": "Rings",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "de317f6a-e33c-4774-aab4-21629c890037",
+              "detail": "Ring Axioms"
+            },
+            {
+              "detail_id": "2fab1bdd-730a-4cae-84d6-c3ad883255c0",
+              "detail": "Units & Zero Divisors"
+            },
+            {
+              "detail_id": "b5136e40-bcb2-41e7-973d-ed07d0cb6129",
+              "detail": "Integral Domains"
+            },
+            {
+              "detail_id": "44eaaad5-6fe2-40a8-870c-bb8716c9f18d",
+              "detail": "Ring Homomorphisms"
+            }
+          ]
+        },
+        {
+          "topic_id": "3d5de57a-5f91-4448-935e-d187602b7cb9",
+          "topic": "Polynomial Rings",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "1aee2d51-9a7e-4429-8b15-5ed50f02cfe3",
+              "detail": "Polynomial Arithmetic over a Field"
+            },
+            {
+              "detail_id": "6b3b31a8-ea9d-4e8a-a182-52506967692f",
+              "detail": "Division Algorithm"
+            },
+            {
+              "detail_id": "661d94b6-00a4-44e8-a5e9-1d2d8f43f391",
+              "detail": "Polynomial GCD"
+            },
+            {
+              "detail_id": "2a7a1279-929b-49e6-a471-11f0e809fa03",
+              "detail": "Factorization over Different Fields"
+            }
+          ]
+        },
+        {
+          "topic_id": "6c6ffa30-10ca-4786-838a-1d5ab757fa35",
+          "topic": "Fields",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "cc592d94-b20d-4494-a354-f5ba8093e7f8",
+              "detail": "Field Axioms"
+            },
+            {
+              "detail_id": "911dbde9-b4da-43ea-8b4f-1746f8a150f5",
+              "detail": "Characteristic"
+            },
+            {
+              "detail_id": "f972c3d7-f27b-40b9-9928-9977f3d16306",
+              "detail": "Prime Fields"
+            },
+            {
+              "detail_id": "108ed2bb-f3a7-4e5f-b716-4be10ab40ea6",
+              "detail": "Finite Field Examples"
+            }
+          ]
+        },
+        {
+          "topic_id": "056dadc3-418c-477e-b535-227a541d1815",
+          "topic": "Infinite Sets",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "3ce3bf88-3cb2-4d44-928a-cddf2a0dd0c6",
+              "detail": "Countability"
+            },
+            {
+              "detail_id": "78797d48-daee-4da5-9337-1cf66f99349c",
+              "detail": "Diagonal Arguments"
+            },
+            {
+              "detail_id": "22e138c4-8364-499f-bf8c-81a29345d91d",
+              "detail": "Uncountability"
+            },
+            {
+              "detail_id": "413bef66-21ef-4762-bcf4-d10889f3ba22",
+              "detail": "Cardinal Comparisons"
+            }
+          ]
+        },
+        {
+          "topic_id": "c90d4bfa-af35-4244-9daf-3f52bed1fd11",
+          "topic": "Group Actions",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "839eae76-062a-4d13-a2d8-db6478ab97c1",
+              "detail": "Orbits & Stabilizers"
+            },
+            {
+              "detail_id": "dc493d80-a486-4b9b-a82e-156352a1a3c1",
+              "detail": "Orbit-Stabilizer Theorem"
+            },
+            {
+              "detail_id": "6cc886c1-2a9f-42d9-9bbd-e1b9416c8945",
+              "detail": "Conjugacy & Class Equation"
+            },
+            {
+              "detail_id": "dc619b74-5997-4b9c-a781-79de90301595",
+              "detail": "Sylow Theorems"
+            }
+          ]
+        },
+        {
+          "topic_id": "9f809712-ab34-4efa-ad73-52c1fd12ae00",
+          "topic": "Quotient Structures",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "51aa940a-6e1a-4a00-84d2-c3674a8a0e86",
+              "detail": "Quotient Groups"
+            },
+            {
+              "detail_id": "2aa123c8-16d2-40cb-9267-da28420e3f87",
+              "detail": "Ideals"
+            },
+            {
+              "detail_id": "04ecc90e-c196-4c9d-b8e1-b97fd36ec5ec",
+              "detail": "Quotient Rings"
+            },
+            {
+              "detail_id": "b26c3997-0e87-4ef7-b061-be0741abc70b",
+              "detail": "Maximal & Prime Ideals"
+            }
+          ]
+        },
+        {
+          "topic_id": "3c533f62-d924-4ba1-9655-6e44ba77b786",
+          "topic": "Factorization Domains",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c3ce2aab-33b6-41e1-93e6-f76e4e0d3c8c",
+              "detail": "Euclidean Domains"
+            },
+            {
+              "detail_id": "15324ae9-fb48-4ec5-9e48-d6a8b9de7037",
+              "detail": "Principal Ideal Domains"
+            },
+            {
+              "detail_id": "a2f58b80-22fc-4b57-815f-839865b5e329",
+              "detail": "Unique Factorization Domains"
+            },
+            {
+              "detail_id": "9c677588-54e7-4f09-8d62-00d8a9e63320",
+              "detail": "Prime & Irreducible Elements"
+            }
+          ]
+        },
+        {
+          "topic_id": "0989f193-6319-438a-be0b-131c236653f5",
+          "topic": "Field Extensions",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "58463c36-a99e-423e-886c-cc4ec59090b4",
+              "detail": "Algebraic & Transcendental Elements"
+            },
+            {
+              "detail_id": "a4011fd8-db5c-43ee-8f56-bb05a937d5eb",
+              "detail": "Minimal Polynomials"
+            },
+            {
+              "detail_id": "f86268d9-66ed-4cfd-b201-526aeab647bd",
+              "detail": "Extension Degree & Tower Law"
+            },
+            {
+              "detail_id": "74a1ce79-c228-42e7-83f2-5f148671ce7d",
+              "detail": "Splitting Fields"
+            }
+          ]
+        },
+        {
+          "topic_id": "5334a49b-9d1c-44bc-ae82-857f02b2d798",
+          "topic": "Galois Theory",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "f58dd77b-3579-4b72-8234-97415ad4c03a",
+              "detail": "Field Automorphisms"
+            },
+            {
+              "detail_id": "9d1cca78-d910-49e4-9ac8-f3e0d531e255",
+              "detail": "Galois Groups"
+            },
+            {
+              "detail_id": "23926abd-113a-498e-b3c2-fa678fa2f921",
+              "detail": "Fixed Fields"
+            },
+            {
+              "detail_id": "654fb70c-bf08-49d6-a1c2-c4d87b6b0bed",
+              "detail": "Fundamental Galois Correspondence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "b0e89a7b-9c2b-4b87-847d-9928eedaa438",
+      "section": "Vector",
+      "topics": [
+        {
+          "topic_id": "a8df8138-7743-4e4e-aa98-acd9734f7133",
+          "topic": "Coordinate Geometry",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "0745b5ab-5d84-424d-a165-b84b9cb3386b",
+              "detail": "Midpoints"
+            },
+            {
+              "detail_id": "0d17bf8a-aa0e-4552-b197-f93c1f5e2c2a",
+              "detail": "Slopes"
+            },
+            {
+              "detail_id": "3fa67b1f-d837-42d5-aa5b-fae4dc390955",
+              "detail": "Parallel & Perpendicular Lines"
+            },
+            {
+              "detail_id": "6eb053b3-c952-4dda-9a65-a050a8d50382",
+              "detail": "Distance Formula"
+            },
+            {
+              "detail_id": "cda96333-7a86-4005-a2a2-14e611c220b3",
+              "detail": "Equations of Lines"
+            },
+            {
+              "detail_id": "e2ac7326-50bb-4b4a-a6fd-f39c001a4ac5",
+              "detail": "Section Formula"
+            },
+            {
+              "detail_id": "721e542c-a51e-4acb-aa16-316123ad7c90",
+              "detail": "Shoelace Formula"
+            }
+          ]
+        },
+        {
+          "topic_id": "34629569-f97b-4cc4-a366-f46f61111f7a",
+          "topic": "Functions & Graphs",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "7e333d1c-5fc2-42d5-9a81-cba2b940d791",
+              "detail": "Domain & Range"
+            },
+            {
+              "detail_id": "968d3d87-d71a-489f-b06f-6460f6363a4c",
+              "detail": "Intercepts"
+            },
+            {
+              "detail_id": "12c82a25-42c0-4ff2-bb78-43b8af5ebf86",
+              "detail": "Monotonicity"
+            },
+            {
+              "detail_id": "2fbe6e24-7e14-40fd-a949-448be648c67c",
+              "detail": "Even & Odd Functions"
+            },
+            {
+              "detail_id": "e6984ad1-5b12-4e3a-852b-4a3db48e42dd",
+              "detail": "Inverse Functions"
+            },
+            {
+              "detail_id": "9d3027bb-b3f1-4a14-afc6-5eee989668fd",
+              "detail": "Graph Transformations"
+            }
+          ]
+        },
+        {
+          "topic_id": "da8a4557-542b-4b03-8ced-8e4ce2a19274",
+          "topic": "Transformations",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "1f5d5c1b-0bdd-4cc1-8a9e-4b501a73018c",
+              "detail": "Translation"
+            },
+            {
+              "detail_id": "a3375e09-7a5e-4475-a264-83db402deb96",
+              "detail": "Rotation"
+            },
+            {
+              "detail_id": "b64ae855-bac5-4c52-9763-e3acd55fdd80",
+              "detail": "Reflection"
+            },
+            {
+              "detail_id": "ff640cea-0798-4a89-91e0-6fb7e2e279ee",
+              "detail": "Dilation"
+            },
+            {
+              "detail_id": "a4cd2da6-323c-4157-8597-11f14c4591e0",
+              "detail": "Composition of Transformations"
+            }
+          ]
+        },
+        {
+          "topic_id": "9aeedf48-64ff-4181-a00d-27143bbff395",
+          "topic": "Trigonometry",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "6d1906cc-c810-45d7-bc41-7785e25897e2",
+              "detail": "Angle measurement (degrees & radians)"
+            },
+            {
+              "detail_id": "021013cb-70c2-4dd8-90a3-9aa3d9184039",
+              "detail": "Right-triangle ratios"
+            },
+            {
+              "detail_id": "8a7ba60b-4d18-4099-b1cd-181dccf785ff",
+              "detail": "Unit circle & standard angles"
+            },
+            {
+              "detail_id": "aaeab2c1-8a35-4ae6-bf82-3f3566678c4d",
+              "detail": "Trigonometric functions & graphs"
+            },
+            {
+              "detail_id": "effdb4b1-b74d-4966-85ff-e98c3b7b4c72",
+              "detail": "Trigonometric identities"
+            },
+            {
+              "detail_id": "ca414018-41eb-4de7-b65f-6b069883da16",
+              "detail": "Trigonometric equations"
+            },
+            {
+              "detail_id": "59cd301b-1fc2-47e9-bd52-626c10bce0ad",
+              "detail": "Inverse trigonometric functions"
+            },
+            {
+              "detail_id": "620617ed-970f-4e6b-8b5b-249f0f799783",
+              "detail": "Sine & cosine rules"
+            }
+          ]
+        },
+        {
+          "topic_id": "19481712-1887-466d-90e7-71d427c93c82",
+          "topic": "Complex Numbers",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "adcc3fbc-0631-4164-b1f2-ad5af66a114f",
+              "detail": "Arithmetic"
+            },
+            {
+              "detail_id": "ef6abb23-c6c7-4170-b257-73169141be18",
+              "detail": "Conjugates"
+            },
+            {
+              "detail_id": "213e8488-6cfa-4269-9926-d7ec70bc02fc",
+              "detail": "Modulus"
+            },
+            {
+              "detail_id": "8b265ee3-fd17-4fe9-9e9a-2a3fe929ef58",
+              "detail": "Argument"
+            },
+            {
+              "detail_id": "76879dba-8489-4f41-bb62-ab667a7ad2bd",
+              "detail": "Complex Graphs"
+            }
+          ]
+        },
+        {
+          "topic_id": "73048558-8dd1-4b8d-907e-ec24b05721c4",
+          "topic": "Vector Operations",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "56292c1c-74de-4d49-9d28-f5bab19803ce",
+              "detail": "Components & Magnitude"
+            },
+            {
+              "detail_id": "d3a84ca1-2bfb-4db5-935d-336312207c0a",
+              "detail": "Vector Addition & Subtraction"
+            },
+            {
+              "detail_id": "369ae1d1-c435-440b-9ff9-1516d363521d",
+              "detail": "Scalar Multiplication"
+            },
+            {
+              "detail_id": "76b29fda-280a-46bd-b479-942951a3d20b",
+              "detail": "Dot Product"
+            },
+            {
+              "detail_id": "11ddf547-8877-407d-9393-1ded7a716e90",
+              "detail": "Cross Product"
+            },
+            {
+              "detail_id": "3b554396-2b8e-4144-a2d4-9f70b0d28994",
+              "detail": "Vector Projections"
+            }
+          ]
+        },
+        {
+          "topic_id": "9168455b-e8ce-4ff7-932d-20197508b3bc",
+          "topic": "Limits",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "33ceaf46-4704-4c5d-b963-d0c8824c992e",
+              "detail": "One-Sided Limits"
+            },
+            {
+              "detail_id": "89266bdc-6f73-4f9c-998d-b71af980d4bc",
+              "detail": "Limit Laws"
+            },
+            {
+              "detail_id": "c7b5ea0d-4a98-413c-8eb4-52e39eb10e16",
+              "detail": "Squeeze Theorem"
+            },
+            {
+              "detail_id": "3631f121-16cd-4f64-bbae-4176037380fe",
+              "detail": "Limits at Infinity"
+            },
+            {
+              "detail_id": "bf502ff3-d90e-4527-b21f-f81b9b3175dc",
+              "detail": "Asymptotic Comparison"
+            }
+          ]
+        },
+        {
+          "topic_id": "526c421b-9c0c-41c9-8f80-df70e60c642b",
+          "topic": "Analytic Geometry",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "7733e88f-5818-48d5-af13-c4b50ae292cb",
+              "detail": "Parametric Lines"
+            },
+            {
+              "detail_id": "daa6fcdb-87fb-45a2-92a0-c966ea05d022",
+              "detail": "Planes & Normal Vectors"
+            },
+            {
+              "detail_id": "04c27b89-5a56-4f54-b69c-c32fe36fbd6d",
+              "detail": "Distances to Lines & Planes"
+            },
+            {
+              "detail_id": "dffca114-733c-4b88-bbe9-e69d33c0e990",
+              "detail": "Line & Plane Intersections"
+            }
+          ]
+        },
+        {
+          "topic_id": "01ea1a31-9d3c-4a41-bb14-5316e7387e39",
+          "topic": "Complex Methods",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "929c9623-7caf-4f0e-b776-1ee64e7934a1",
+              "detail": "Polar & Exponential Form"
+            },
+            {
+              "detail_id": "b1da1bc9-5b19-4e62-8bf4-a1b3784293ae",
+              "detail": "De Moivre Formula"
+            },
+            {
+              "detail_id": "d34af424-9321-4e85-8a51-f6da3a1af668",
+              "detail": "Roots of Unity"
+            },
+            {
+              "detail_id": "bb10a876-22fc-427d-b272-4b4ba66bdb62",
+              "detail": "Complex Trigonometric Sums"
+            }
+          ]
+        },
+        {
+          "topic_id": "45f2675c-f172-490d-9cd8-8048fbfb5a74",
+          "topic": "Vector Spaces",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "579a037f-bcde-41d3-b6dd-90a74a8179a9",
+              "detail": "Vector Space Axioms"
+            },
+            {
+              "detail_id": "a0b07f02-5fdc-4086-a6e2-f945c25bca33",
+              "detail": "Subspaces"
+            },
+            {
+              "detail_id": "20fcfe54-cf97-492a-a2cb-6697cf0a8a8d",
+              "detail": "Span & Linear Independence"
+            },
+            {
+              "detail_id": "b073cd65-4789-4e3a-96f5-bb77715bfde6",
+              "detail": "Basis & Dimension"
+            }
+          ]
+        },
+        {
+          "topic_id": "54d1a040-7016-4d34-918b-f0827167e0d9",
+          "topic": "Linear Maps",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "895e0adf-7720-4d2f-af49-bf88fda285bc",
+              "detail": "Kernel & Image"
+            },
+            {
+              "detail_id": "40077e9b-5c48-469e-b58d-97ef673abcd7",
+              "detail": "Rank-Nullity Theorem"
+            },
+            {
+              "detail_id": "89f5dbff-dc11-4574-90b8-93f465044e29",
+              "detail": "Matrix of a Linear Map"
+            },
+            {
+              "detail_id": "dd8da247-ff3f-44e9-bcec-5e4c5f3a9d8c",
+              "detail": "Change of Basis"
+            }
+          ]
+        },
+        {
+          "topic_id": "aa4bd80e-99d0-4e5e-94b4-0567ca0421a0",
+          "topic": "Linear Systems",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "a85a164b-6cd1-4ae4-a427-0c6b456bad72",
+              "detail": "Gaussian Elimination"
+            },
+            {
+              "detail_id": "7a7c655a-abe8-472a-91d5-a324affc703e",
+              "detail": "Row Echelon Forms"
+            },
+            {
+              "detail_id": "73cff62d-e6f6-4173-bd24-7d4bcf43dd74",
+              "detail": "Rank & Consistency"
+            },
+            {
+              "detail_id": "ebef4b3c-27b8-495b-8e69-1901132f4fe6",
+              "detail": "Homogeneous Solution Spaces"
+            }
+          ]
+        },
+        {
+          "topic_id": "60acbaac-7f50-4720-9aa6-ad026ba1f63e",
+          "topic": "Determinants",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "a110e2b6-d815-4b55-a65e-44b631473fb1",
+              "detail": "Multilinearity & Alternation"
+            },
+            {
+              "detail_id": "afa35113-c5d7-4f7f-8f55-0a150fa291eb",
+              "detail": "Row-Operation Rules"
+            },
+            {
+              "detail_id": "5bb3a79a-4177-44b4-9210-add281e3e532",
+              "detail": "Cofactor Expansion"
+            },
+            {
+              "detail_id": "c137e4ce-d92a-4b70-b4c7-e89b570a46af",
+              "detail": "Volume Scaling"
+            }
+          ]
+        },
+        {
+          "topic_id": "5941a4e3-7cf6-4b42-804c-fbf1bc034334",
+          "topic": "Inner Products",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "02de01a7-f39e-4696-b98a-7cef59e0690b",
+              "detail": "Norms & Orthogonality"
+            },
+            {
+              "detail_id": "ace2d147-4df0-4a0c-a2c3-e7ee72c01b55",
+              "detail": "Gram-Schmidt Process"
+            },
+            {
+              "detail_id": "2f05da74-1bb0-408c-a0c2-96cb22c771fb",
+              "detail": "Orthogonal Projections"
+            },
+            {
+              "detail_id": "3a4e5b28-e1bb-4ff0-a3c0-5f9ff01358f4",
+              "detail": "Least Squares"
+            }
+          ]
+        },
+        {
+          "topic_id": "b57abb41-4eb4-40bb-88fb-a44a8c27addd",
+          "topic": "Continuity",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "db2816f7-edbf-429e-9a91-b7d4dae9b129",
+              "detail": "Continuity at a Point"
+            },
+            {
+              "detail_id": "0cde40a7-c44e-43f0-99e2-d34bd8dcd2a4",
+              "detail": "One-Sided Continuity"
+            },
+            {
+              "detail_id": "26dfbe5c-0fd0-441d-82a1-e1fef2c19251",
+              "detail": "Types of Discontinuity"
+            },
+            {
+              "detail_id": "aa4a505b-cf8f-4f74-97ce-542351c71962",
+              "detail": "Intermediate Value Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "688af442-2c49-4c25-9b2b-821adc81e272",
+          "topic": "Derivatives",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "dc0f3df2-613e-4f62-801b-b43417b0fb01",
+              "detail": "Difference Quotients"
+            },
+            {
+              "detail_id": "20cd1b59-1556-4446-8760-b3a84668e024",
+              "detail": "Product & Quotient Rules"
+            },
+            {
+              "detail_id": "69c50f13-e0ab-4107-8e2a-d60f44114441",
+              "detail": "Chain Rule"
+            },
+            {
+              "detail_id": "6c964b47-3011-411e-838e-9bdb8ee4c324",
+              "detail": "Implicit Differentiation"
+            },
+            {
+              "detail_id": "896a1458-d9bc-48da-be3d-ce2a087f8dd5",
+              "detail": "Higher Derivatives"
+            }
+          ]
+        },
+        {
+          "topic_id": "ad4bca0b-8a9b-4eef-808b-10226562a789",
+          "topic": "Derivative Applications",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "33730ec4-a0bb-408d-b22f-6aaab82a7f98",
+              "detail": "Monotonicity & Extrema"
+            },
+            {
+              "detail_id": "6c2db731-5042-4c64-96a8-b72a25e6f754",
+              "detail": "Concavity & Inflection"
+            },
+            {
+              "detail_id": "76cc2600-9647-4373-8db3-dfba023437ec",
+              "detail": "Optimization"
+            },
+            {
+              "detail_id": "912fe0b6-d785-47c5-af16-074b402ca0f8",
+              "detail": "Related Rates"
+            }
+          ]
+        },
+        {
+          "topic_id": "28247b04-e856-4fca-9943-fe3a44d06a4a",
+          "topic": "Integration",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "33adee48-8182-440f-9b16-74108ccd570e",
+              "detail": "Antiderivatives"
+            },
+            {
+              "detail_id": "947213ff-7660-4744-94e8-7c0a70dda7d1",
+              "detail": "Definite Integrals"
+            },
+            {
+              "detail_id": "9a468c9f-8a55-4dae-9405-1b3e70fc8041",
+              "detail": "Fundamental Theorem of Calculus"
+            },
+            {
+              "detail_id": "1d111954-eb6d-46ca-9b30-a1cbf11019b1",
+              "detail": "Substitution"
+            },
+            {
+              "detail_id": "b038a4e4-c324-4beb-8996-cc90452994d0",
+              "detail": "Integration by Parts"
+            },
+            {
+              "detail_id": "7f414e47-5bb5-440b-a340-026525a257ff",
+              "detail": "Partial Fractions"
+            }
+          ]
+        },
+        {
+          "topic_id": "9a2c6565-acf5-466f-b874-88146f9491ab",
+          "topic": "Integral Applications",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "d6c19293-f8a2-470a-a9f8-49031be33ffb",
+              "detail": "Area between Curves"
+            },
+            {
+              "detail_id": "b3cf3878-f68b-4c28-a935-be83f37517e0",
+              "detail": "Volumes by Slicing"
+            },
+            {
+              "detail_id": "bcaed0b3-fe2d-40c0-86e9-b7da13c9a720",
+              "detail": "Arc Length"
+            },
+            {
+              "detail_id": "dcca9249-be6c-4647-98a5-fa978e451f9f",
+              "detail": "Improper Integrals"
+            }
+          ]
+        },
+        {
+          "topic_id": "9de69f37-16b5-47f2-9604-1f8412d7852a",
+          "topic": "Differential Equations",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "14ebc987-06ca-4e4c-902c-aedf5a77e969",
+              "detail": "Separable Equations"
+            },
+            {
+              "detail_id": "9a38d499-2e61-4299-9d7a-e86bc41eab27",
+              "detail": "First-Order Linear Equations"
+            },
+            {
+              "detail_id": "4927dd02-9d60-44e5-98da-bc369bdba151",
+              "detail": "Initial Value Problems"
+            },
+            {
+              "detail_id": "279a7810-bb0e-4d8e-bcd7-bc82ac02adbd",
+              "detail": "Exponential & Logistic Models"
+            }
+          ]
+        },
+        {
+          "topic_id": "26c305d1-0be2-453f-be6d-c98ffe27e25a",
+          "topic": "Real Numbers & Completeness",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "5e82c837-d74b-4733-bc13-825cbd44ad51",
+              "detail": "Supremum & Infimum"
+            },
+            {
+              "detail_id": "fc166517-541b-44fb-bdc4-6a9bb4e65ed7",
+              "detail": "Least Upper Bound Property"
+            },
+            {
+              "detail_id": "51987317-da41-4e40-8f82-c83c3b74be0e",
+              "detail": "Archimedean Property"
+            },
+            {
+              "detail_id": "04904e79-49b8-4314-8544-5016d46e9889",
+              "detail": "Density of Rationals & Irrationals"
+            }
+          ]
+        },
+        {
+          "topic_id": "af4ba1bb-4821-499e-be4c-b65940ca782e",
+          "topic": "Sequence Convergence",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "28fb36c3-0556-4cad-9965-0c280877264d",
+              "detail": "Epsilon-N Definition"
+            },
+            {
+              "detail_id": "416edcf6-1d70-4275-a202-efa75811b1a8",
+              "detail": "Monotone Convergence"
+            },
+            {
+              "detail_id": "451d3009-0886-4835-a8a2-6e0a43b460f1",
+              "detail": "Cauchy Sequences"
+            },
+            {
+              "detail_id": "d5a49acb-215c-4b30-96c7-82eea748c3fd",
+              "detail": "Subsequences & Bolzano-Weierstrass"
+            }
+          ]
+        },
+        {
+          "topic_id": "c2a0c236-4db5-45ed-b5a1-fe62933f4d57",
+          "topic": "Series Convergence",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "4e877a9c-9b75-4a13-937a-9132b0531cd3",
+              "detail": "Absolute & Conditional Convergence"
+            },
+            {
+              "detail_id": "b9c2fcc9-bbc4-4cac-b627-a4a01391ba31",
+              "detail": "Comparison Tests"
+            },
+            {
+              "detail_id": "70626e10-3d54-46e6-9f2a-fee55558a999",
+              "detail": "Ratio & Root Tests"
+            },
+            {
+              "detail_id": "77985f0e-a488-46ee-80b7-5ebf08bb991c",
+              "detail": "Alternating Series Test"
+            },
+            {
+              "detail_id": "22af025a-24c6-4c6c-a248-72739c79c14e",
+              "detail": "Rearrangement of Series"
+            }
+          ]
+        },
+        {
+          "topic_id": "72317bc3-1901-46b2-a9e8-0249c220ef7c",
+          "topic": "Eigenvalues & Eigenvectors",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "7a7ff5c9-f31e-415d-9612-6f6411966b14",
+              "detail": "Characteristic Polynomial"
+            },
+            {
+              "detail_id": "637584fe-3cc4-48cb-a2ac-75b124e371ed",
+              "detail": "Eigenspaces"
+            },
+            {
+              "detail_id": "a929cf04-1205-4eb2-b4fb-6afbfda4805e",
+              "detail": "Diagonalization"
+            },
+            {
+              "detail_id": "6b18f855-0114-4b9a-ad40-f4d7575ed50a",
+              "detail": "Matrix Powers & Recurrences"
+            }
+          ]
+        },
+        {
+          "topic_id": "b78dcb26-66a3-49b5-ba59-82e9fca5fe3e",
+          "topic": "Spectral Theory",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "6c7d342e-c9da-4363-9b0e-7c32293d8574",
+              "detail": "Symmetric & Hermitian Operators"
+            },
+            {
+              "detail_id": "19f65782-6b34-443a-9373-4260105c3bea",
+              "detail": "Orthogonal Diagonalization"
+            },
+            {
+              "detail_id": "6e1a7d11-3fb9-4443-a6a5-cb4afe95cb57",
+              "detail": "Spectral Theorem"
+            },
+            {
+              "detail_id": "9054c473-12b6-4fb8-80e1-b7236820a165",
+              "detail": "Positive Definite Matrices"
+            }
+          ]
+        },
+        {
+          "topic_id": "e649b62a-834c-4364-bef3-bdd06341f0e5",
+          "topic": "Quadratic Forms",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "4714db07-e637-4982-81a6-be614737ca70",
+              "detail": "Matrix Representation"
+            },
+            {
+              "detail_id": "6bd27c45-2e4e-4fd9-b14c-a1d900088f7e",
+              "detail": "Completing Squares"
+            },
+            {
+              "detail_id": "d7d40a02-0a73-4906-92b7-fc4a9c566fd0",
+              "detail": "Congruence & Signature"
+            },
+            {
+              "detail_id": "48126c2f-7375-49c5-a898-19f9cf65e7ce",
+              "detail": "Definiteness Tests"
+            }
+          ]
+        },
+        {
+          "topic_id": "0e65dcbb-509e-46e2-a8dd-e70760f8dee4",
+          "topic": "Matrix Factorizations",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "7fa3fbce-a2d6-4775-9ec6-eeed2fd803bf",
+              "detail": "LU Factorization"
+            },
+            {
+              "detail_id": "c7218b52-6b3a-4314-a3fe-ac3bad1fbbcd",
+              "detail": "QR Factorization"
+            },
+            {
+              "detail_id": "2123070a-c6ea-4cce-bd8e-e2190818480b",
+              "detail": "Singular Value Decomposition"
+            },
+            {
+              "detail_id": "f1231e6e-906f-4720-934c-d1655b1cd9a5",
+              "detail": "Pseudoinverse"
+            }
+          ]
+        },
+        {
+          "topic_id": "42ed5477-16ed-45d8-8f83-a79697ca9274",
+          "topic": "Duality & Bilinear Forms",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "7b389c4e-0385-48aa-8762-8eef047e7d2a",
+              "detail": "Dual Spaces"
+            },
+            {
+              "detail_id": "e9cdb8e5-540e-4381-8c85-ce6b4d2be01c",
+              "detail": "Dual Bases"
+            },
+            {
+              "detail_id": "6044a473-bf17-4697-b513-e5d7ad295cb4",
+              "detail": "Bilinear Forms"
+            },
+            {
+              "detail_id": "0e986523-246d-41a1-bb0c-e50fc8427b17",
+              "detail": "Adjoint Operators"
+            }
+          ]
+        },
+        {
+          "topic_id": "d3d96a13-06ab-4286-9857-187fab4c2bd3",
+          "topic": "Linear Algebra Methods",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "f7f8c309-2345-44cd-b3e6-849f2845dd35",
+              "detail": "Dimension Bounds"
+            },
+            {
+              "detail_id": "0043e1fb-c412-4554-b35d-5966c4ae0e04",
+              "detail": "Rank Arguments"
+            },
+            {
+              "detail_id": "6c57aae0-2696-4294-99f8-65d030b0be42",
+              "detail": "Linear Algebra over Finite Fields"
+            },
+            {
+              "detail_id": "639a7574-df6c-4aea-8806-6bad78ac0e20",
+              "detail": "Incidence Matrices"
+            }
+          ]
+        },
+        {
+          "topic_id": "ac765909-68df-4d9a-ad60-141a44dc6277",
+          "topic": "Vector-Valued Curves",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "44cf9287-aff8-4561-bc7e-67cd4e270a8f",
+              "detail": "Parametric Curves"
+            },
+            {
+              "detail_id": "86e11a23-0182-4e5e-b2da-b388f18d3c4e",
+              "detail": "Velocity & Acceleration Vectors"
+            },
+            {
+              "detail_id": "dd0dd3b5-7090-476c-9836-04cb2d534b99",
+              "detail": "Arc-Length Parametrization"
+            },
+            {
+              "detail_id": "a1f1f780-640e-4053-9118-31424ee2f05a",
+              "detail": "Curvature"
+            }
+          ]
+        },
+        {
+          "topic_id": "9ac7489c-7acf-45c2-a35f-19b33be052ee",
+          "topic": "Multivariable Differentiation",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "52515ae2-f2f5-46f7-99e6-c1eea54e3c79",
+              "detail": "Partial Derivatives"
+            },
+            {
+              "detail_id": "358edda6-bdca-4328-9439-fa705400b821",
+              "detail": "Total Derivative & Jacobian"
+            },
+            {
+              "detail_id": "e6dc34e5-f764-476d-bee4-60e61fc48085",
+              "detail": "Multivariable Chain Rule"
+            },
+            {
+              "detail_id": "ffef3302-d467-4629-8e20-b5d318d4566d",
+              "detail": "Directional Derivatives & Gradient"
+            },
+            {
+              "detail_id": "e1941250-3c1d-4017-935b-1a2a84b9b5af",
+              "detail": "Tangent Planes"
+            }
+          ]
+        },
+        {
+          "topic_id": "000ef6ea-0524-4872-af54-cbbbea8d9031",
+          "topic": "Multivariable Optimization",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "d911c698-69f2-43f0-8875-5108e3f0c79c",
+              "detail": "Critical Points"
+            },
+            {
+              "detail_id": "8b33736a-bd1a-456c-9700-b2f2b56cc0a2",
+              "detail": "Hessian Tests"
+            },
+            {
+              "detail_id": "171dfda7-1a5e-4703-b9b0-67ee9e1e8130",
+              "detail": "Lagrange Multipliers"
+            },
+            {
+              "detail_id": "51bf38d1-db42-4206-8c61-ed82ef343693",
+              "detail": "Boundary & Constraint Analysis"
+            }
+          ]
+        },
+        {
+          "topic_id": "e7fdb771-06c8-46a1-8fac-6ff33dbddbe4",
+          "topic": "Multiple Integrals",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "6b3e91e0-c776-48e1-a9b5-65776f7604b5",
+              "detail": "Double & Triple Integrals"
+            },
+            {
+              "detail_id": "2cc35868-fdf2-4be7-afd8-1b735ce6e63d",
+              "detail": "Changing Integration Order"
+            },
+            {
+              "detail_id": "e01141e5-d3b7-49cd-b386-cdc03a7316b7",
+              "detail": "Polar, Cylindrical & Spherical Coordinates"
+            },
+            {
+              "detail_id": "7f97daf1-5bcc-480f-afa3-b61c61e5abe3",
+              "detail": "Change of Variables & Jacobians"
+            }
+          ]
+        },
+        {
+          "topic_id": "06db5348-c64a-417f-9818-63e41d0f20e1",
+          "topic": "Vector Fields",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "349277e7-87c1-4333-9e93-0bed0dc06ca0",
+              "detail": "Gradient Fields"
+            },
+            {
+              "detail_id": "2f8cf167-3fa1-4a55-8eb1-10b64eca5c26",
+              "detail": "Divergence"
+            },
+            {
+              "detail_id": "1b15e3b8-5551-42a3-83d4-aa1ae170a0ab",
+              "detail": "Curl"
+            },
+            {
+              "detail_id": "58ef032f-df31-410f-be56-373d9401b383",
+              "detail": "Conservative Fields & Potentials"
+            }
+          ]
+        },
+        {
+          "topic_id": "dd2ccfb2-d532-49e3-9297-1477bcad55e7",
+          "topic": "Line Integrals",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "0ccc5c08-9ed0-4b9f-9728-07e8a9424a06",
+              "detail": "Scalar Line Integrals"
+            },
+            {
+              "detail_id": "d5ed22f9-4449-4133-8c0b-3fe59e2f3b6e",
+              "detail": "Work & Circulation"
+            },
+            {
+              "detail_id": "7207a57f-43e8-42d1-a8c6-4546b4467e5c",
+              "detail": "Path Independence"
+            },
+            {
+              "detail_id": "5d478098-03fb-405a-a2a4-ab7a2836e086",
+              "detail": "Fundamental Theorem for Line Integrals"
+            }
+          ]
+        },
+        {
+          "topic_id": "75bf7a73-4252-46ac-b5f2-2849a7e42781",
+          "topic": "Surface Integrals",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "dec3c5ae-2b3e-45d3-8b54-997e812d4155",
+              "detail": "Parametrized Surfaces"
+            },
+            {
+              "detail_id": "d1dcfdbf-8409-46bd-a4cb-719015ab1b84",
+              "detail": "Surface Area Elements"
+            },
+            {
+              "detail_id": "c563f75d-dfef-456f-bfdd-b912e6b5c4d2",
+              "detail": "Orientation & Normal Vectors"
+            },
+            {
+              "detail_id": "52581745-8d52-4e9c-ae2d-af11bc186045",
+              "detail": "Flux Integrals"
+            }
+          ]
+        },
+        {
+          "topic_id": "31d00fc2-4ec5-46d0-a3a6-d20673363bb2",
+          "topic": "Integral Theorems",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "e54f0ac1-4736-4f52-a79b-b611fc77d29a",
+              "detail": "Green's Theorem"
+            },
+            {
+              "detail_id": "9c2820d1-85e9-4a8a-aaa7-4422dc2a274f",
+              "detail": "Stokes' Theorem"
+            },
+            {
+              "detail_id": "89ee20d9-8d78-4ec8-bf89-a69278ac3aba",
+              "detail": "Divergence Theorem"
+            },
+            {
+              "detail_id": "042da04f-ae57-4ad2-87b5-de967512a1a4",
+              "detail": "Boundary Orientation & Hypotheses"
+            }
+          ]
+        },
+        {
+          "topic_id": "c06004b6-96af-4edf-8763-79c11fe20a69",
+          "topic": "Metric Spaces",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "b57af1ac-b64e-4927-aa05-b7bc69a2bf59",
+              "detail": "Metrics & Open Balls"
+            },
+            {
+              "detail_id": "84eee1ed-a572-4349-8fef-c98a8fd63777",
+              "detail": "Open & Closed Sets"
+            },
+            {
+              "detail_id": "b57d510a-573e-4cf5-97f2-40c41c2c2639",
+              "detail": "Closure & Limit Points"
+            },
+            {
+              "detail_id": "fd2b47f2-3645-4546-ac52-b36fcae053f5",
+              "detail": "Completeness"
+            }
+          ]
+        },
+        {
+          "topic_id": "66b5c815-b50d-41e1-a18d-40d5cea68edf",
+          "topic": "Compactness & Connectedness",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "805cb3dd-9e28-4f4e-8578-7aebfd51f5b5",
+              "detail": "Open Covers"
+            },
+            {
+              "detail_id": "ca2144ea-e254-42f6-b8d6-34ae836e29fe",
+              "detail": "Sequential Compactness"
+            },
+            {
+              "detail_id": "c239fb23-0cdc-47b1-8dd6-421bbec421f0",
+              "detail": "Heine-Borel Theorem"
+            },
+            {
+              "detail_id": "55d00c47-af14-4a07-8339-6599c687e584",
+              "detail": "Connected Sets"
+            },
+            {
+              "detail_id": "748cd26f-e51e-4048-a97d-252fa913fff1",
+              "detail": "Continuous Images"
+            }
+          ]
+        },
+        {
+          "topic_id": "4a1f4495-a51e-49c5-b62e-e40d81d03f64",
+          "topic": "Continuous Functions",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "fb7758cd-74ae-41c7-85fe-e821916de362",
+              "detail": "Epsilon-Delta Definition"
+            },
+            {
+              "detail_id": "38552a98-18b9-480b-b92e-03379d991c66",
+              "detail": "Sequential Characterization"
+            },
+            {
+              "detail_id": "c38d04e2-1ed2-4a91-ac45-75a0322b6970",
+              "detail": "Uniform Continuity"
+            },
+            {
+              "detail_id": "15e3dac8-1dfe-49b0-addc-d28b63099f79",
+              "detail": "Extreme Value Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "08c1391c-6ec0-45d7-a3fd-856e13c2d75f",
+          "topic": "Differentiation Theorems",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "d6852dca-4ab4-42c8-8c34-c25313c35974",
+              "detail": "Rolle's Theorem"
+            },
+            {
+              "detail_id": "37768920-140c-4051-b9b4-36d31bd6e6ca",
+              "detail": "Mean Value Theorem"
+            },
+            {
+              "detail_id": "76084824-c9de-4a25-8836-7a355450057c",
+              "detail": "Taylor's Theorem & Remainder"
+            },
+            {
+              "detail_id": "56e73c10-29e0-4453-9a5b-be1b99fa0c6c",
+              "detail": "Darboux Property"
+            }
+          ]
+        },
+        {
+          "topic_id": "5e338854-b8a5-49b9-9d8a-da1a026776f3",
+          "topic": "Riemann Integration",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "a49e57ea-f71e-4a4e-bf6c-258664c2571b",
+              "detail": "Upper & Lower Sums"
+            },
+            {
+              "detail_id": "e0e5f700-02ef-4dcb-b472-47ee3c3d24f2",
+              "detail": "Integrability Criteria"
+            },
+            {
+              "detail_id": "f6f0c42f-5851-40f5-89ce-42add7dc5d8d",
+              "detail": "Integral Estimates"
+            },
+            {
+              "detail_id": "d38ef0b0-8180-49f9-a0d6-56a656ff2d2a",
+              "detail": "Rigorous Fundamental Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "2337cf0a-4392-4134-a27a-0c843842f2fb",
+          "topic": "Function Sequences",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "3d7228a5-56e1-4b98-87b8-cb01dd0794c0",
+              "detail": "Pointwise Convergence"
+            },
+            {
+              "detail_id": "d7b30612-fc88-4133-85dc-bbdc5e06756e",
+              "detail": "Uniform Convergence"
+            },
+            {
+              "detail_id": "17150d9e-9ebb-4a4c-93b6-60979688c66c",
+              "detail": "Weierstrass M-Test"
+            },
+            {
+              "detail_id": "6549777e-ddb4-42fe-84fb-08684e462d50",
+              "detail": "Power Series & Radius of Convergence"
+            }
+          ]
+        },
+        {
+          "topic_id": "48d6b2fb-0e6f-4586-8849-91582cab3914",
+          "topic": "Interchanging Limits",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c6eabfb7-7ae5-4dfe-81ac-7f46c9523939",
+              "detail": "Limits & Continuity"
+            },
+            {
+              "detail_id": "3b96617f-034a-4db5-84bd-bd73cb12b082",
+              "detail": "Termwise Integration"
+            },
+            {
+              "detail_id": "326bb9da-7dfd-4021-8586-5d0dbf276aff",
+              "detail": "Termwise Differentiation"
+            },
+            {
+              "detail_id": "33d82427-fc99-4821-a09d-4a11f181f374",
+              "detail": "Uniform-Convergence Conditions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "1b803620-7731-4476-83cb-a723204061f7",
+      "section": "Statistics",
+      "topics": [
+        {
+          "topic_id": "b29d6b08-71f9-44a3-b928-478ce6b2f167",
+          "topic": "Plots",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "62ce3ab9-caf5-4b75-b0b4-1855fe17277d",
+              "detail": "Histograms"
+            },
+            {
+              "detail_id": "ca3c9504-70de-438e-9f07-ac984b716f1b",
+              "detail": "Box plot"
+            },
+            {
+              "detail_id": "15432b51-92fa-4447-8cf7-af21baf1467f",
+              "detail": "Whisker plot"
+            }
+          ]
+        },
+        {
+          "topic_id": "2cbf31c3-d81c-46e5-91c4-9b137cd0942a",
+          "topic": "Descriptors",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "a9b60a3f-551f-425c-bae2-1fec01ebbcf9",
+              "detail": "Mean"
+            },
+            {
+              "detail_id": "7ebeaae9-3684-4f55-adb3-3d914d00fec9",
+              "detail": "Median"
+            },
+            {
+              "detail_id": "07adbc0f-9063-4cf6-8e52-68967ac05cfd",
+              "detail": "Mode"
+            },
+            {
+              "detail_id": "1a677142-8111-4eaa-980b-74317d8947e1",
+              "detail": "Range"
+            },
+            {
+              "detail_id": "e9999d64-fe40-4459-a241-00d3d49ae069",
+              "detail": "IQR"
+            },
+            {
+              "detail_id": "fb032741-85cb-4c79-90c8-ff865abd2d6f",
+              "detail": "Percentile"
+            }
+          ]
+        },
+        {
+          "topic_id": "9f33b1e5-b764-481f-b331-6be5dc3a4b8b",
+          "topic": "Probability",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "efc8d55d-2906-472c-b6d7-838a30b82b8b",
+              "detail": "Sample Spaces & Events"
+            },
+            {
+              "detail_id": "51ff0b5d-2bc6-41f2-bf3f-b7304d7da2c2",
+              "detail": "Equally Likely Outcomes"
+            },
+            {
+              "detail_id": "d4387b95-023d-46ce-ad39-e89a7133ec97",
+              "detail": "Complement Rule"
+            },
+            {
+              "detail_id": "542d5868-623a-4f75-a000-ae36a7bd9667",
+              "detail": "Addition Rule"
+            },
+            {
+              "detail_id": "74e82691-b91c-44b4-9f51-f4cf89329ad9",
+              "detail": "Multiplication Rule"
+            }
+          ]
+        },
+        {
+          "topic_id": "97ef00d7-ac7f-4957-8a28-1c14367295b8",
+          "topic": "Conditional Probability",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "51115f8c-74a2-4c6d-83c5-598ba976da4d",
+              "detail": "Independence"
+            },
+            {
+              "detail_id": "3eac3d8f-c2e3-41e2-885b-5fac8d7c79ce",
+              "detail": "Total Probability"
+            },
+            {
+              "detail_id": "0758272a-8f9d-4b94-b3de-da2dedf748df",
+              "detail": "Bayes' Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "96f80f3f-1504-4b50-b3d3-a20928e5cc9e",
+          "topic": "Geometric Probability",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "5335bffa-9321-4812-9b2b-ed3acd259992",
+              "detail": "Uniform Geometric Models"
+            },
+            {
+              "detail_id": "aeb6e2ff-76f0-4ba7-ab54-4460b6011439",
+              "detail": "Length Ratios"
+            },
+            {
+              "detail_id": "5000f764-dddb-4cbf-b6f0-91eed9fe5d0f",
+              "detail": "Area Ratios"
+            },
+            {
+              "detail_id": "8780717c-200c-47fb-8ae3-d1dc7c8243ad",
+              "detail": "Volume Ratios"
+            }
+          ]
+        },
+        {
+          "topic_id": "65b857ef-8870-4143-b42a-5651a1a55627",
+          "topic": "Distributions",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "8a05f5d4-8e91-465e-8de9-bcbe10ef624a",
+              "detail": "Random Variables"
+            },
+            {
+              "detail_id": "667d46e3-0e0f-4649-9fbf-573927dcf50c",
+              "detail": "Cumulative Distribution Function"
+            },
+            {
+              "detail_id": "146034cc-df2d-4fae-ac4c-aa7653b4448a",
+              "detail": "Binomial"
+            },
+            {
+              "detail_id": "91bb4edb-2a04-474e-ba3d-ac671ac2ac49",
+              "detail": "Gaussian"
+            }
+          ]
+        },
+        {
+          "topic_id": "26ac190f-0889-46f8-b805-dbe3fc88238f",
+          "topic": "Characteristics",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "28c07a17-5dab-4008-89dc-5d082178aa0d",
+              "detail": "Expectation value"
+            },
+            {
+              "detail_id": "f27169a4-f330-43e1-9653-3e3a7fcaea39",
+              "detail": "Variance"
+            },
+            {
+              "detail_id": "3e004bc1-7738-4ac3-b075-0518314ee580",
+              "detail": "Standard deviation"
+            },
+            {
+              "detail_id": "64bede9a-6ae8-41a5-a47b-2eafc49a0406",
+              "detail": "Kurtosis"
+            }
+          ]
+        },
+        {
+          "topic_id": "cd2f9149-47ad-4dea-a37f-b7a4ec7d2936",
+          "topic": "Measurement",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "e313c63d-81cc-43e8-841b-f68ded535227",
+              "detail": "Instrument Resolution"
+            },
+            {
+              "detail_id": "f64840db-bb06-495c-9a55-4f50f0bcb663",
+              "detail": "Calibration"
+            },
+            {
+              "detail_id": "f8c40c41-245f-4311-b96e-fd06c90c5262",
+              "detail": "Repeated Measurements"
+            },
+            {
+              "detail_id": "93ff54cf-335b-4c66-b2ec-73c7c0b14633",
+              "detail": "Significant Figures"
+            }
+          ]
+        },
+        {
+          "topic_id": "96ac558a-4015-4d32-a242-c3ac8ef9bd86",
+          "topic": "Uncertainty",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "bf27adbf-8d6e-45e9-83b3-b9944e6662da",
+              "detail": "Accuracy & Precision"
+            },
+            {
+              "detail_id": "6f945050-e99e-41f0-91b6-576eae443ce9",
+              "detail": "Random & Systematic Errors"
+            },
+            {
+              "detail_id": "92aefb6e-e311-4103-bab0-f8a3a722b620",
+              "detail": "Absolute & Relative Uncertainty"
+            },
+            {
+              "detail_id": "a8c20a9c-f911-4f85-be3a-8860b2d86e44",
+              "detail": "Uncertainty Propagation"
+            }
+          ]
+        },
+        {
+          "topic_id": "aa98a9eb-dab9-4069-aa75-b4ab94e40aa4",
+          "topic": "Experimental Design",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "c30c20d3-6804-4f9d-89f5-a50c8e9a4475",
+              "detail": "Hypotheses"
+            },
+            {
+              "detail_id": "2a3a274b-4ba8-44af-a6f8-840d8aa92c04",
+              "detail": "Independent & Dependent Variables"
+            },
+            {
+              "detail_id": "b3dee723-052d-452e-b1a3-16c09f7b8888",
+              "detail": "Controlled Variables"
+            },
+            {
+              "detail_id": "3ab4ecfe-2f33-48e1-a2f5-83872be34aa8",
+              "detail": "Reproducibility"
+            }
+          ]
+        },
+        {
+          "topic_id": "efc5e98b-3fb6-424e-b163-5a7fb5335498",
+          "topic": "Data Analysis",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "cb84160c-1ae9-4556-80f7-4464bda8f206",
+              "detail": "Error Bars"
+            },
+            {
+              "detail_id": "2d24d31a-227a-4679-84ba-371cb5944d01",
+              "detail": "Best-Fit Lines"
+            },
+            {
+              "detail_id": "a1f5618b-1cc1-4d7e-a788-a9bb8a757dc4",
+              "detail": "Residuals"
+            },
+            {
+              "detail_id": "e5b7253f-84e6-4727-ae07-7fd6f18cd2a7",
+              "detail": "Linearization"
+            }
+          ]
+        },
+        {
+          "topic_id": "0cc688e3-9548-457d-9065-a6b5709985f2",
+          "topic": "Expected Value Methods",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "fd68e5e8-09e6-477e-93a9-a370f508d23a",
+              "detail": "Indicator Variables"
+            },
+            {
+              "detail_id": "4f9059fa-c12f-40fd-a59c-69250252be0b",
+              "detail": "Linearity of Expectation"
+            },
+            {
+              "detail_id": "e79cd8d0-2176-4b93-bed1-f09457f6e71a",
+              "detail": "Conditional Expectation"
+            },
+            {
+              "detail_id": "91b4a3b9-f7e5-46bb-9bd2-16742e292e26",
+              "detail": "Tail-Sum Formula"
+            }
+          ]
+        },
+        {
+          "topic_id": "7964524c-99fa-4dc4-a4ec-74b48853bf5b",
+          "topic": "Stochastic Processes",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "65cc77e5-1dc8-4344-b207-eb7f44d5b6a3",
+              "detail": "State Models"
+            },
+            {
+              "detail_id": "8bcc7e49-c949-48e5-ab03-eb2c0f3b6e56",
+              "detail": "Markov Chains"
+            },
+            {
+              "detail_id": "cf337043-39c2-4d63-b71a-a98cbea64a45",
+              "detail": "First-Step Analysis"
+            },
+            {
+              "detail_id": "949d9872-bc02-4052-b2f8-a95613c9da68",
+              "detail": "Absorption & Hitting Times"
+            }
+          ]
+        },
+        {
+          "topic_id": "a873407b-7767-4de7-85ce-fcdc728d1f5f",
+          "topic": "Probabilistic Method",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "1e02a763-cdfd-4a37-9e7f-292889d36212",
+              "detail": "Existence by Positive Probability"
+            },
+            {
+              "detail_id": "c6ef3a3e-3007-4343-9036-771185f01636",
+              "detail": "First-Moment Method"
+            },
+            {
+              "detail_id": "563b46cd-e920-4395-b203-2e087627485a",
+              "detail": "Markov's Inequality"
+            },
+            {
+              "detail_id": "9771a097-64df-444d-9687-d4799662b3ae",
+              "detail": "Chebyshev's Inequality"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "4ec81a1a-7245-44ed-869c-83d59bf7b9da",
+      "section": "Number Theory",
+      "topics": [
+        {
+          "topic_id": "e8fe5267-a7be-41fb-aec3-e52656b2de74",
+          "topic": "Arithmetic",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "c4e2dc01-8fce-4de6-be7c-a64843cddef3",
+              "detail": "Addition"
+            },
+            {
+              "detail_id": "d192f49e-39fa-49f5-9032-a25446e20ef6",
+              "detail": "Subtraction"
+            },
+            {
+              "detail_id": "51b73f21-2174-447c-9456-e963c1770ef0",
+              "detail": "Multiplication"
+            },
+            {
+              "detail_id": "e4d1b240-357f-4001-86db-17cc90acd4dc",
+              "detail": "Division"
+            },
+            {
+              "detail_id": "b24a703e-5dfc-4d78-b12f-77501af9f16b",
+              "detail": "Exponents"
+            },
+            {
+              "detail_id": "daac5001-fc42-4514-8f12-3509679f6dbd",
+              "detail": "PEMDAS"
+            }
+          ]
+        },
+        {
+          "topic_id": "5d1e2dda-64fd-455d-88cc-c6f34c71697f",
+          "topic": "Base",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "05c7433e-b886-4a94-af98-cb0f52b28de2",
+              "detail": "Place Value"
+            },
+            {
+              "detail_id": "75930fd1-2635-4aff-9f77-f4c2484e3c29",
+              "detail": "Base Conversion"
+            },
+            {
+              "detail_id": "ff16ac57-51c5-44b2-bc37-b0a12a007d84",
+              "detail": "Arithmetic in Different Bases"
+            }
+          ]
+        },
+        {
+          "topic_id": "fa974a7e-d0a4-45ae-9f49-d939401be648",
+          "topic": "Divisibility",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "6dbbb2d1-26cf-4d26-b834-37ac063b8723",
+              "detail": "Divisibility Notation"
+            },
+            {
+              "detail_id": "395cf7fd-6c84-430d-b917-763c79d14153",
+              "detail": "Divisibility Rules"
+            },
+            {
+              "detail_id": "4a1c5bc0-5438-4d7c-aaa4-47597d039b44",
+              "detail": "Closure under Integer Linear Combinations"
+            }
+          ]
+        },
+        {
+          "topic_id": "d8a3b2bf-ffd4-47da-8eea-6c0895b35401",
+          "topic": "Primes & Composites",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "8c6501a4-5a5d-404d-8838-e0893cb7ff65",
+              "detail": "Prime Factorization"
+            },
+            {
+              "detail_id": "53ce7fd8-51e3-4795-8624-8cd6371a13cc",
+              "detail": "Fundamental Theorem of Arithmetic (FTA)"
+            }
+          ]
+        },
+        {
+          "topic_id": "e391af92-806c-432e-bb52-52653597e5eb",
+          "topic": "Divisors & Multiples",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "b897eec7-4576-497e-82f8-37eb49fa8c8a",
+              "detail": "gcd()"
+            },
+            {
+              "detail_id": "8d5b159a-6629-4e3f-836d-0a5118cc1cb7",
+              "detail": "lcm()"
+            },
+            {
+              "detail_id": "ec0bba14-0afe-4816-a032-dd7df5ba73d3",
+              "detail": "Euclidean Algorithm"
+            }
+          ]
+        },
+        {
+          "topic_id": "8d5efc40-457c-4296-ad02-e97a82459fd7",
+          "topic": "Modulus",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "88049f75-15e0-4b69-8a82-5c23be4233df",
+              "detail": "Quotient & Remainder"
+            },
+            {
+              "detail_id": "2f497a66-bb30-4b1a-86eb-61c6f34332f4",
+              "detail": "Division Algorithm"
+            },
+            {
+              "detail_id": "d0ea9eda-3ede-43cb-9bed-0bcc5dff217e",
+              "detail": "Modular Arithmetic"
+            },
+            {
+              "detail_id": "41533670-6e3a-4e45-b088-32e7ec33d155",
+              "detail": "Parity"
+            },
+            {
+              "detail_id": "45677867-cab9-4745-9f72-0a511c5acb65",
+              "detail": "Calendars & Clocks"
+            }
+          ]
+        },
+        {
+          "topic_id": "f945da04-d3bc-4edc-ad8a-a272e7c101b2",
+          "topic": "Integer Functions",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "28ccd1fa-baab-410a-9f17-ec0900397add",
+              "detail": "Floor"
+            },
+            {
+              "detail_id": "86d322d9-dac7-452a-9fd9-9b336ac8ad11",
+              "detail": "Ceil"
+            },
+            {
+              "detail_id": "f41d2aff-0e0a-4505-8dca-bb9187b47c91",
+              "detail": "Fractional part"
+            },
+            {
+              "detail_id": "25cd7762-8d81-4b99-aef3-2f314d77a9be",
+              "detail": "Sign"
+            }
+          ]
+        },
+        {
+          "topic_id": "b486f9dc-6b5a-4f37-a550-3a8412c893ff",
+          "topic": "Congruences",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "a6b2ef90-639b-457c-bf37-43201f8f6e04",
+              "detail": "Modular Inverse"
+            },
+            {
+              "detail_id": "96b80dd7-b544-4a69-a95a-1590cd12901c",
+              "detail": "Linear Congruence"
+            },
+            {
+              "detail_id": "564ad129-1c22-437a-bb06-897aa03c32e5",
+              "detail": "Chinese Remainder Theorem"
+            },
+            {
+              "detail_id": "91f93951-bdca-414a-8d1d-0ee51961901a",
+              "detail": "Systems of Congruences"
+            },
+            {
+              "detail_id": "404f12fd-3ee8-4125-aef9-ea40bb3f2709",
+              "detail": "Polynomial Congruences"
+            }
+          ]
+        },
+        {
+          "topic_id": "00c3cfe4-ea3d-46d8-9996-01f5dd97df72",
+          "topic": "Diophantine Equations",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "93292c96-6b81-4028-bd54-6eeec299f019",
+              "detail": "Linear Diophantine Equations"
+            },
+            {
+              "detail_id": "1ed53fe7-6588-4725-9da0-7b7c67233c18",
+              "detail": "Bezout Identity"
+            },
+            {
+              "detail_id": "c025370a-7fc7-4c5b-9dce-82d4ae4aec08",
+              "detail": "Integer Parametrization"
+            },
+            {
+              "detail_id": "6b5cef77-ffb4-4171-a6a9-91baf8ba58be",
+              "detail": "Factoring Methods"
+            },
+            {
+              "detail_id": "7c412b92-a797-4554-abbd-1bf48a8d4c30",
+              "detail": "Modular Obstructions"
+            },
+            {
+              "detail_id": "c760072d-c3ac-4b86-a1cb-cecf23841955",
+              "detail": "Bounding Integer Solutions"
+            }
+          ]
+        },
+        {
+          "topic_id": "93927e85-5574-402f-8013-7d31348e7ac1",
+          "topic": "Modular Identities",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "d03ebc07-373a-49f3-8ad4-8dfc05d80408",
+              "detail": "Fermat's little theorem"
+            },
+            {
+              "detail_id": "794cb656-e551-4558-ae48-899a6938196f",
+              "detail": "Euler Theorem"
+            },
+            {
+              "detail_id": "3bd6f368-3298-4bd6-808f-f80464899ea1",
+              "detail": "Euler Totient Function"
+            },
+            {
+              "detail_id": "3299b2fd-21e5-469c-b1b6-90d4da14e478",
+              "detail": "Wilson's Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "9d4e35c3-8b20-4e7d-af35-3b0a3eafa522",
+          "topic": "Arithmetic Functions",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "49f9d2dd-bf85-414a-8ea7-7b0d205018b3",
+              "detail": "Divisor Count"
+            },
+            {
+              "detail_id": "9bb896bd-e585-4fe0-8005-b6275a142aa0",
+              "detail": "Divisor Sum"
+            },
+            {
+              "detail_id": "a43592e8-020d-4672-87eb-8aa07c56e582",
+              "detail": "Multiplicative Functions"
+            },
+            {
+              "detail_id": "3e8ab0ee-47cb-425a-81fe-1205294fd0af",
+              "detail": "Totient Computations"
+            }
+          ]
+        },
+        {
+          "topic_id": "4bea04ab-746a-458d-b340-6c068efa76b8",
+          "topic": "Orders & Periodicity",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "61bf80d1-02d2-4650-9452-9b3839bc97ba",
+              "detail": "Multiplicative Order"
+            },
+            {
+              "detail_id": "7ce764a9-22ea-42b3-bf26-a107489009f2",
+              "detail": "Order Divisibility"
+            },
+            {
+              "detail_id": "fb6448b8-ac5d-4ab1-a70a-1e765858b357",
+              "detail": "Primitive Roots"
+            },
+            {
+              "detail_id": "b9d357ae-8ef7-49b4-bd62-4dbca137e0fb",
+              "detail": "Periodicity of Powers"
+            }
+          ]
+        },
+        {
+          "topic_id": "c313d92d-0a80-4c8f-b2f6-f5c4b2b7cb7d",
+          "topic": "Prime Valuations",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "18c14842-6fe9-43f7-9ef8-295881c7c3ba",
+              "detail": "Prime Exponent Counting"
+            },
+            {
+              "detail_id": "33780a15-fbc7-4146-bfaf-412684b5e7ba",
+              "detail": "Valuations of Products & Sums"
+            },
+            {
+              "detail_id": "aecb399b-3f36-405a-83da-6217d730b018",
+              "detail": "Legendre's Formula"
+            },
+            {
+              "detail_id": "0a1f76ec-cb3c-4e5e-8543-07a858e65e3d",
+              "detail": "Lifting the Exponent"
+            }
+          ]
+        },
+        {
+          "topic_id": "733ab402-d8c3-42ba-92a8-6b6684cf7157",
+          "topic": "Quadratic Residues",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "16b678a3-e787-47f8-a9d3-ec268ed28192",
+              "detail": "Euler's Criterion"
+            },
+            {
+              "detail_id": "bb2a5f82-237d-4cef-933f-755fa9018215",
+              "detail": "Legendre Symbol"
+            },
+            {
+              "detail_id": "60f05601-2a26-4ba8-aead-e6f8e187aa01",
+              "detail": "Quadratic Reciprocity"
+            },
+            {
+              "detail_id": "8d50ae49-f84f-484b-b7db-c7b5add2d095",
+              "detail": "Representations as Sums of Squares"
+            }
+          ]
+        },
+        {
+          "topic_id": "2b4a0b02-4e40-40ab-b26a-a5351afe0fd6",
+          "topic": "Descent & Jumping",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "ddea483c-d4ce-42e2-8e8a-2d2d99f95f3f",
+              "detail": "Infinite Descent in Integers"
+            },
+            {
+              "detail_id": "86ac1d5a-8026-455d-a3e4-2c06fab4b258",
+              "detail": "Vieta Jumping"
+            },
+            {
+              "detail_id": "bc6a5baf-a00e-4c0f-8ad1-54cd54795e2b",
+              "detail": "Pell Equations"
+            },
+            {
+              "detail_id": "880707f5-1a5f-407f-818d-7cc0dd6ee9af",
+              "detail": "Minimal Integer Solutions"
+            }
+          ]
+        },
+        {
+          "topic_id": "654b4718-77b2-4dc6-b290-82f6bc8b6043",
+          "topic": "Integer Polynomials",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "e87eb580-6234-4d0b-8b22-b681338ba9c0",
+              "detail": "Polynomial Divisibility"
+            },
+            {
+              "detail_id": "df2f55f4-89dd-456d-a91c-8a8946e3b1e2",
+              "detail": "Values Modulo Primes"
+            },
+            {
+              "detail_id": "a9182f4a-2225-4a35-a48d-4a7003f2776a",
+              "detail": "Fixed Divisors"
+            },
+            {
+              "detail_id": "d99bfe52-e1c0-4833-8b0d-9a83b4ffa0fb",
+              "detail": "Integer-Root Constraints"
+            }
+          ]
+        },
+        {
+          "topic_id": "965953d1-50cd-436f-b54d-3d882aadd7f6",
+          "topic": "Number-Theoretic Constructions",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c0098174-a972-48b4-b7e0-58c227368595",
+              "detail": "Chinese Remainder Constructions"
+            },
+            {
+              "detail_id": "8505aa0f-ac9e-4c25-803d-6e661573d9e2",
+              "detail": "Coprime Constructions"
+            },
+            {
+              "detail_id": "c0388979-b0fe-4303-a63f-509b438b9faa",
+              "detail": "Euclid-Style Prime Arguments"
+            },
+            {
+              "detail_id": "036c9d70-a382-4b1e-b64b-f14c631f166a",
+              "detail": "Controlled Prime Divisors"
+            }
+          ]
+        },
+        {
+          "topic_id": "61110f71-6fff-435c-9d0d-610809c44650",
+          "topic": "Multiplicative Methods",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "2a6a7f26-e271-494c-a337-ee8d636699b8",
+              "detail": "Mobius Function"
+            },
+            {
+              "detail_id": "75cac41a-264d-46d9-9d4c-af4cccc4249b",
+              "detail": "Dirichlet Convolution"
+            },
+            {
+              "detail_id": "1795fd6e-3eaf-4c2a-bf81-650838894849",
+              "detail": "Mobius Inversion"
+            },
+            {
+              "detail_id": "806cdb25-9b74-486d-a2b3-b025b0b20277",
+              "detail": "Divisor-Sum Estimates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "fb246ac2-f784-4330-9d0f-826b1d14a51f",
+      "section": "Algebra",
+      "topics": [
+        {
+          "topic_id": "e4df310d-a6b3-49c0-a6ca-e05a684d6c17",
+          "topic": "Expressions & Variables",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "00a58c57-9fcc-4232-8044-d6da61986a4f",
+              "detail": "Substitution"
+            },
+            {
+              "detail_id": "68565f5b-fdde-4e36-9e84-ead962020590",
+              "detail": "Like Terms"
+            },
+            {
+              "detail_id": "5a13bc0c-8147-4535-ba23-8e0e2f2f2672",
+              "detail": "Distributive Law"
+            },
+            {
+              "detail_id": "2994e0ab-bf89-4cfa-bcb9-42a56edba69d",
+              "detail": "Expansion & Simplification"
+            }
+          ]
+        },
+        {
+          "topic_id": "8b106b60-c067-4793-be21-2e2b22089b09",
+          "topic": "Fractions",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "9a51f7a8-795d-40e4-927d-00c3fd62d223",
+              "detail": "Equivalent Fractions"
+            },
+            {
+              "detail_id": "102c682c-9317-4cc2-9dc1-65012917ca3b",
+              "detail": "Arithmetic Operations"
+            },
+            {
+              "detail_id": "cd5f67f2-b6cc-46f0-a1cb-9f651eb436bb",
+              "detail": "Ratios & Proportions"
+            },
+            {
+              "detail_id": "7d107c94-5490-4f44-8087-a3d455a6b4f5",
+              "detail": "Rational Expressions"
+            },
+            {
+              "detail_id": "4a4e378a-bc87-416e-b139-20ed12e025b5",
+              "detail": "Denominator Restrictions"
+            }
+          ]
+        },
+        {
+          "topic_id": "c8d02e97-00c5-41cd-8c28-f2fbfe2b18d0",
+          "topic": "Radicals",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "b1f95e45-b953-4674-8518-b8e226c50868",
+              "detail": "Principal Roots"
+            },
+            {
+              "detail_id": "4994fa1e-9bda-444d-8376-fb1e119c3fb2",
+              "detail": "Simplifying Radicals"
+            },
+            {
+              "detail_id": "c30bff13-2da2-43fd-b9b8-adc34291f4c2",
+              "detail": "Radical Operations"
+            },
+            {
+              "detail_id": "469f45cd-00a3-4df0-ad35-fa2aa9a47e48",
+              "detail": "Rationalizing Denominators"
+            },
+            {
+              "detail_id": "4470c7b3-2ecb-47a8-9437-01d95c9d1293",
+              "detail": "Radical Equations & Extraneous Solutions"
+            },
+            {
+              "detail_id": "c97153c0-46bd-4088-8469-41156bfaf9c2",
+              "detail": "Proving Irrationality"
+            }
+          ]
+        },
+        {
+          "topic_id": "b21c1da6-f124-42ad-a9c9-db60cf8c7683",
+          "topic": "Linear Equations",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "3051e06e-2118-4dbd-a96f-24a8da7ef12b",
+              "detail": "Equivalent Equations"
+            },
+            {
+              "detail_id": "e6d73dc4-7583-4011-a0a6-5531c73448d6",
+              "detail": "One-Variable Equations"
+            },
+            {
+              "detail_id": "254476dc-3a4f-4e8c-81a1-85cd6dcad66c",
+              "detail": "Rearranging Formulas"
+            },
+            {
+              "detail_id": "2bec022b-5ddb-4486-b042-08a26b4b9d7e",
+              "detail": "Word Problems"
+            }
+          ]
+        },
+        {
+          "topic_id": "dd3c021f-6c3c-426d-aa8c-49c2313462f3",
+          "topic": "Order & Bounds",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "c673cbb0-6305-4e5f-bfe8-7fed4df9cc57",
+              "detail": "Comparing Expressions"
+            },
+            {
+              "detail_id": "49307661-26a9-46c6-bc75-9e76f35ad3f8",
+              "detail": "Order Properties"
+            },
+            {
+              "detail_id": "bd34ebd7-346d-46d2-9663-83938f51cb33",
+              "detail": "Interval Notation"
+            },
+            {
+              "detail_id": "12980f23-b998-40d8-bbea-54613b185a33",
+              "detail": "Linear Bounds"
+            },
+            {
+              "detail_id": "fa7bff47-0efb-4b0d-b06e-e7156397dcc2",
+              "detail": "Compound Conditions"
+            },
+            {
+              "detail_id": "1950aa56-e29f-4437-9371-d81e459192c9",
+              "detail": "Sign Charts"
+            },
+            {
+              "detail_id": "a76316ac-487d-4258-ac2d-cbf316dfb753",
+              "detail": "Absolute Value Bounds"
+            }
+          ]
+        },
+        {
+          "topic_id": "6f823a4a-f457-4eec-a4ff-2b1b80cb2a0c",
+          "topic": "Systems of Equations",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "41ab9819-fbdc-4a11-bc7e-458817b1ebd6",
+              "detail": "Substitution"
+            },
+            {
+              "detail_id": "4c301303-56ad-4976-9fbe-7fe3cc2e4de3",
+              "detail": "Elimination"
+            },
+            {
+              "detail_id": "87effd81-1f3e-4720-bb53-f5c18611c150",
+              "detail": "Unique, Infinite & No Solutions"
+            }
+          ]
+        },
+        {
+          "topic_id": "bf794813-ef61-4671-aa36-102145d95649",
+          "topic": "Absolute Value",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "8fb7902e-e545-4d0f-8fbc-3b95f9c1a78b",
+              "detail": "Distance Interpretation"
+            },
+            {
+              "detail_id": "47b934cb-417e-49ea-a1bf-45ea94f185f1",
+              "detail": "Piecewise Definition"
+            },
+            {
+              "detail_id": "6948bdf6-ad8e-40cd-ab91-868f99102c03",
+              "detail": "Absolute Value Equations"
+            }
+          ]
+        },
+        {
+          "topic_id": "b5d0757f-bca1-4c73-a749-59a0d380bb0a",
+          "topic": "Quadratic Equations",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "32c89158-e58f-4f32-a668-1c647144b9b3",
+              "detail": "Factoring"
+            },
+            {
+              "detail_id": "6e7468db-8748-4047-a7b1-526715a0d9e3",
+              "detail": "Completing the Square"
+            },
+            {
+              "detail_id": "ded05d2a-010d-4748-b39c-b0b401a61534",
+              "detail": "Quadratic Formula"
+            },
+            {
+              "detail_id": "f8026b3d-ebf7-4acc-9cf7-39c62002bb2c",
+              "detail": "Discriminant"
+            }
+          ]
+        },
+        {
+          "topic_id": "e011da06-7fc9-4752-8c6f-608da629672a",
+          "topic": "Exponents & Logarithms",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "0d1a39dd-5300-4fd9-bf54-a8412730f73b",
+              "detail": "Exponent Laws"
+            },
+            {
+              "detail_id": "4f83d7a2-0c1a-4732-8b20-dc21e5775c81",
+              "detail": "Negative & Rational Exponents"
+            },
+            {
+              "detail_id": "7494d2ef-39fc-4875-ad9c-071c89b00fe9",
+              "detail": "Logarithm Definition & Laws"
+            },
+            {
+              "detail_id": "73113064-44af-4597-bb67-e462afb54da8",
+              "detail": "Change of Base"
+            },
+            {
+              "detail_id": "f6ec7d74-0a99-4b0c-aab1-1a3fd4a91287",
+              "detail": "Exponential & Logarithmic Equations"
+            }
+          ]
+        },
+        {
+          "topic_id": "0775cb4e-7e3c-4267-85e1-b5ede4d64567",
+          "topic": "Inequalities",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "cecbb2d3-4379-4a7d-8d71-8a0df8a7d918",
+              "detail": "QM-AM-GM-HM"
+            },
+            {
+              "detail_id": "043e3a04-5b38-46d3-87cc-f05c29a5cf4e",
+              "detail": "Cauchy–Schwarz"
+            },
+            {
+              "detail_id": "bc96f70e-f34b-4d31-8e1c-64e85a735680",
+              "detail": "Rearrangement Inequality"
+            },
+            {
+              "detail_id": "c3ae0011-5d80-4add-bfa2-73919a18ec5f",
+              "detail": "Equality Conditions"
+            },
+            {
+              "detail_id": "8d5e188a-778c-4c49-a0ea-1d86fcbda83e",
+              "detail": "Homogenization"
+            },
+            {
+              "detail_id": "3c545a5a-e4b1-40bb-943d-ea964e66dc74",
+              "detail": "Sum-of-Squares Decompositions"
+            }
+          ]
+        },
+        {
+          "topic_id": "826e99d4-3a52-4d38-a109-b23bff9715d2",
+          "topic": "Sequences",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "9fb253d4-939a-452e-b11d-5f1b8ad91314",
+              "detail": "Arithmetic"
+            },
+            {
+              "detail_id": "b2578eef-c7d4-4e94-b665-bc1ac7c66ede",
+              "detail": "Geometric"
+            },
+            {
+              "detail_id": "4e8ffee0-b589-4d32-9ba9-de41b5ad3a9f",
+              "detail": "Harmonic"
+            },
+            {
+              "detail_id": "f3e74598-b639-4ed2-8efe-0ba445ba13c1",
+              "detail": "Polynomial"
+            },
+            {
+              "detail_id": "1151929f-496c-4215-90b6-fea6451b96c6",
+              "detail": "Recursion"
+            }
+          ]
+        },
+        {
+          "topic_id": "4b6085f9-efe9-48a8-bbd3-81c7562832f0",
+          "topic": "Series",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "00e0f63c-6eff-4331-8129-59d0c6f89e42",
+              "detail": "Summation"
+            },
+            {
+              "detail_id": "bb044212-c9e1-42b5-ad2a-b938865c7ba2",
+              "detail": "Product"
+            },
+            {
+              "detail_id": "c9da6569-8c70-4eca-b671-60fb74e22890",
+              "detail": "Telescoping"
+            },
+            {
+              "detail_id": "cf9a3a9c-7b6a-4f30-ba38-5139a65d028b",
+              "detail": "Finite Double Sums"
+            },
+            {
+              "detail_id": "4f8b31f2-9eab-4ae0-9043-a5dca49bca81",
+              "detail": "Reindexing & Changing Summation Order"
+            }
+          ]
+        },
+        {
+          "topic_id": "3604ff28-9173-46d7-ba61-1a87d7ed6a7c",
+          "topic": "Algebraic Identities",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "a6429e04-a815-4bf9-bdcf-80fe2ce6939f",
+              "detail": "Difference of nth powers"
+            },
+            {
+              "detail_id": "b76ade3c-7047-4cd1-b5eb-edead7b61643",
+              "detail": "Sum of odd powers"
+            }
+          ]
+        },
+        {
+          "topic_id": "7eac1da7-9fa7-416e-9b94-e916f00057cc",
+          "topic": "Polynomial Division",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "37189880-5d94-4b47-a99b-b932d63d1b71",
+              "detail": "Long Division"
+            },
+            {
+              "detail_id": "203193f4-392c-4358-a195-9c41bc19d534",
+              "detail": "Synthetic Division"
+            },
+            {
+              "detail_id": "53d1e4c8-1ca4-41cc-9714-7f4cc7e43176",
+              "detail": "Remainder Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "256d4833-03ff-4c9e-98d7-9e603b36a720",
+          "topic": "Polynomials",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "6a8ebc87-bf98-4134-817c-f955eb0d3c41",
+              "detail": "Factor Theorem"
+            },
+            {
+              "detail_id": "4632e2bf-9cd1-48cc-a078-c409d781cb22",
+              "detail": "Rational Root Theorem"
+            },
+            {
+              "detail_id": "10b506e0-94ae-4543-b65c-a89879655a25",
+              "detail": "Vieta's Formulas"
+            },
+            {
+              "detail_id": "fe432c01-0ba6-4cac-930f-abb92b719d2f",
+              "detail": "Fundamental Theorem of Algebra"
+            },
+            {
+              "detail_id": "135fde3a-4f1c-4c74-aa9d-de666e4679fe",
+              "detail": "Root Multiplicity"
+            },
+            {
+              "detail_id": "c4165e84-3fda-4931-a543-6fbb05409122",
+              "detail": "Coefficient Comparison"
+            },
+            {
+              "detail_id": "39c298d9-c694-4a33-974a-3179311c6f53",
+              "detail": "Polynomial Identity Principle"
+            }
+          ]
+        },
+        {
+          "topic_id": "1f982f21-41fa-4e8d-826e-9221af41e6e2",
+          "topic": "Conic Sections",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "77071eb4-41e9-4253-9d54-2bda8b636e01",
+              "detail": "Circle"
+            },
+            {
+              "detail_id": "f4142f29-4ad3-45de-84b6-a0bf50e0b7cb",
+              "detail": "Parabola"
+            },
+            {
+              "detail_id": "cd9a492b-39a0-43bb-80b6-f57927712731",
+              "detail": "Ellipse"
+            },
+            {
+              "detail_id": "b2e3aee1-7043-4c5b-ab78-eadfa9c34e81",
+              "detail": "Hyperbola"
+            },
+            {
+              "detail_id": "67c8a52b-6f96-4705-b4e4-7addfe8a8568",
+              "detail": "Focus & Directrix"
+            },
+            {
+              "detail_id": "1aa64ff0-382d-4773-957b-bc9f3bb96432",
+              "detail": "Eccentricity"
+            }
+          ]
+        },
+        {
+          "topic_id": "7c1510f0-4143-4f75-bf94-2b740eb12679",
+          "topic": "Functional Equations",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "c05e3d57-6ca1-4b85-8f98-57b1d453122b",
+              "detail": "Strategic Substitution"
+            },
+            {
+              "detail_id": "fdbb86e6-ce50-409c-ad08-20bc0c5f6b49",
+              "detail": "Injectivity & Surjectivity Arguments"
+            },
+            {
+              "detail_id": "584b4599-5f60-43dc-a3f9-f24a0422c085",
+              "detail": "Iteration"
+            },
+            {
+              "detail_id": "409068f6-7414-4a26-bf3a-00f1ccd0f8eb",
+              "detail": "Additive & Multiplicative Equations"
+            },
+            {
+              "detail_id": "823d834f-221c-4525-a609-e05e5e4ff24d",
+              "detail": "Candidate Verification"
+            }
+          ]
+        },
+        {
+          "topic_id": "62eafffa-3201-440c-8218-233ac3dd849c",
+          "topic": "Symmetric Polynomials",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "9e642dfd-c402-42cf-b12e-dedf6bc36f19",
+              "detail": "Elementary Symmetric Polynomials"
+            },
+            {
+              "detail_id": "6ba320ac-8747-420b-b04f-114f789bbbe2",
+              "detail": "Newton's Identities"
+            },
+            {
+              "detail_id": "04ef33c0-e806-4c2d-9706-f35515f450f9",
+              "detail": "Power Sums"
+            },
+            {
+              "detail_id": "5056a298-cd2b-42b0-9bdf-91bdba803590",
+              "detail": "Symmetric Reduction"
+            }
+          ]
+        },
+        {
+          "topic_id": "df85a16c-83bf-4288-a5ac-17bc78b687be",
+          "topic": "Inequalities",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "a0521fa0-a112-488c-9e3f-cef30df435a2",
+              "detail": "Power Mean Inequality"
+            },
+            {
+              "detail_id": "7a399dc0-24de-4bfd-b59f-8e950d794adf",
+              "detail": "Holder's Inequality"
+            },
+            {
+              "detail_id": "c433e1ed-95cf-49e0-8250-dccfae03f886",
+              "detail": "Jensen's Inequality"
+            },
+            {
+              "detail_id": "6b0fd1ae-444f-4056-ad3a-62c91c377a2b",
+              "detail": "Karamata's Inequality"
+            },
+            {
+              "detail_id": "a920f8f6-b0b0-404e-9741-fb5a6cfb3814",
+              "detail": "Tangent-Line Bounds"
+            },
+            {
+              "detail_id": "1f83640a-0b11-4477-82c9-b18c03610e28",
+              "detail": "Schur's Inequality"
+            },
+            {
+              "detail_id": "158a0783-70fd-412b-9dc9-a4df5e9372cc",
+              "detail": "Smoothing & Equal-Variable Reduction"
+            }
+          ]
+        },
+        {
+          "topic_id": "96917795-acc2-47a9-b6d9-2197a84abe64",
+          "topic": "Polynomial Methods",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c7a4b095-e486-428b-a96c-656a30b95ac9",
+              "detail": "Lagrange Interpolation"
+            },
+            {
+              "detail_id": "1883c9f9-bbef-4c99-9cd0-0a59e7a4ce51",
+              "detail": "Finite Differences"
+            },
+            {
+              "detail_id": "8532760c-7e5d-4601-bafb-bb663706de95",
+              "detail": "Root & Degree Bounds"
+            },
+            {
+              "detail_id": "f70bdac7-4b23-43d7-be4f-7af24b65e968",
+              "detail": "Polynomial Differentiation"
+            }
+          ]
+        },
+        {
+          "topic_id": "b804071d-488b-4739-b649-f3c118f85b44",
+          "topic": "Irreducibility",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "4d12cb71-2c9f-4ccc-9e14-583126e68028",
+              "detail": "Gauss's Lemma"
+            },
+            {
+              "detail_id": "a57545e7-5618-4f69-98d4-80b52814f311",
+              "detail": "Eisenstein's Criterion"
+            },
+            {
+              "detail_id": "e2a5c875-89a5-44ff-b8ed-fe0c2b537392",
+              "detail": "Reduction Modulo Primes"
+            },
+            {
+              "detail_id": "e54c23dd-50e7-46a0-bc9c-be6f913531d8",
+              "detail": "Shifted-Polynomial Arguments"
+            }
+          ]
+        },
+        {
+          "topic_id": "c0f04203-1522-440f-8e5a-54c58fe41173",
+          "topic": "Functional Equation Methods",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c37b02bb-0486-4099-928f-6f8bec228f22",
+              "detail": "Cauchy Equation & Regularity"
+            },
+            {
+              "detail_id": "55362709-ffa1-409e-ae74-d0e30137820f",
+              "detail": "Integer-to-Rational Extension"
+            },
+            {
+              "detail_id": "823242b5-61ad-430f-a82e-1b4931c4a3af",
+              "detail": "Periodicity & Translation"
+            },
+            {
+              "detail_id": "54da9969-6ddf-4833-b9f5-0830b699916f",
+              "detail": "Nested & Wrapped Equations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "7da57832-7dd3-42c5-8399-9a4d9a7ddaf7",
+      "section": "Combinatorics",
+      "topics": [
+        {
+          "topic_id": "b6a9eb20-c774-4452-9d5f-a535c5ea0ebc",
+          "topic": "Counting",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "e6a86995-1289-49e1-9014-f71fec3dba66",
+              "detail": "Bijections"
+            },
+            {
+              "detail_id": "16d35de8-f9b5-48cd-9354-edb061f65bc2",
+              "detail": "Addition Principle"
+            },
+            {
+              "detail_id": "c05b3a92-352a-47bc-837b-4d9246bcec84",
+              "detail": "Multiplication Principle"
+            }
+          ]
+        },
+        {
+          "topic_id": "6890fe93-a8d4-4eb9-92dd-47c04aec935a",
+          "topic": "Casework",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "4f91a512-763b-44b5-ad3f-79546f174fc5",
+              "detail": "Disjoint & Exhaustive Cases"
+            },
+            {
+              "detail_id": "8e603fe2-7e0b-4b00-bbba-9531f7d169c5",
+              "detail": "Conditioning on a Distinguished Element"
+            }
+          ]
+        },
+        {
+          "topic_id": "ec3f920c-a2b6-4b80-a99f-5b615d112ec8",
+          "topic": "Shortcuts",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "e96e480c-d337-4c62-97ce-dd1bde518f1c",
+              "detail": "Complements"
+            },
+            {
+              "detail_id": "6dc930cf-9e87-49f1-a818-b6a952ff7272",
+              "detail": "Overcounting"
+            }
+          ]
+        },
+        {
+          "topic_id": "fc572ee1-15ef-4b65-8b38-80a8f04caba7",
+          "topic": "Enumerative Methods",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "f554a0e4-fc73-40be-885f-5eb78ac59ed7",
+              "detail": "Factorials"
+            },
+            {
+              "detail_id": "9ddea4c7-df6d-4e6d-b0d5-63b4ee8b3639",
+              "detail": "Permutation"
+            },
+            {
+              "detail_id": "706f2e39-6e4b-4e85-9e26-0c177020f57e",
+              "detail": "Combination"
+            },
+            {
+              "detail_id": "4e87c2eb-0ad4-4586-b6f3-b090e779a88d",
+              "detail": "Circular Arrangements"
+            },
+            {
+              "detail_id": "43eb3f3e-d693-4a00-92df-72ae25d45a15",
+              "detail": "Stars & Bars"
+            },
+            {
+              "detail_id": "1424fa42-861f-4687-8934-fcd4c36ad64d",
+              "detail": "Multinomial Coefficients"
+            }
+          ]
+        },
+        {
+          "topic_id": "73d37346-4f4e-4cdd-913f-819074e66c36",
+          "topic": "Binomial Coefficients",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "21bca51d-274d-42ba-9fc3-717025a7147b",
+              "detail": "Pascal's Triangle"
+            },
+            {
+              "detail_id": "309c48ea-dba1-4eae-b512-0d5ba710e4f1",
+              "detail": "Pascal's Identity"
+            },
+            {
+              "detail_id": "6d1771d7-65f1-4624-bc1e-86c81497d8fb",
+              "detail": "Symmetry"
+            },
+            {
+              "detail_id": "19e86c8b-9a10-4039-96e4-f21c6c7fe460",
+              "detail": "Binomial Theorem"
+            }
+          ]
+        },
+        {
+          "topic_id": "04dc17ae-baf3-476d-87f3-c777872aedaa",
+          "topic": "1 to 1",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "c9c7fbb7-1f9a-4d0f-adb7-f14d41805da8",
+              "detail": "Explicit Bijections"
+            },
+            {
+              "detail_id": "e43a5460-c7fc-45ee-a5a0-a75fc18fd521",
+              "detail": "Inverse Construction"
+            },
+            {
+              "detail_id": "5b19b667-3a02-4b57-976f-467573761867",
+              "detail": "Encoding & Decoding"
+            }
+          ]
+        },
+        {
+          "topic_id": "9b459605-d110-450f-b759-9a54007c2ba5",
+          "topic": "Inclusion–Exclusion",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "abd3929a-f233-4611-a26c-edda76e6420f",
+              "detail": "Two-Set & Three-Set Formulas"
+            },
+            {
+              "detail_id": "1396775d-b38d-4359-b913-0a34d475e50b",
+              "detail": "General Inclusion-Exclusion"
+            },
+            {
+              "detail_id": "18c667c4-6f02-4cf1-9820-737bda507769",
+              "detail": "Derangements"
+            }
+          ]
+        },
+        {
+          "topic_id": "294c3f8d-d07e-4b61-8cc5-6cbc0831a6ef",
+          "topic": "Extremal Combinatorics",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "ed5c58f0-5d57-42ec-86f4-d949c32223cb",
+              "detail": "Pigeonhole Principle"
+            },
+            {
+              "detail_id": "a2ced4d8-3f52-413d-b77b-32fa168f8121",
+              "detail": "Generalized Pigeonhole Principle"
+            },
+            {
+              "detail_id": "12c05503-2479-4ad7-a817-5f157c300a6f",
+              "detail": "Extremal Principle"
+            }
+          ]
+        },
+        {
+          "topic_id": "9b656df2-c69e-4ef7-9379-faf5601f10b0",
+          "topic": "Invariants",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "76890ff2-f656-4a8c-b6c4-f609d40bb78c",
+              "detail": "Coloring Arguments"
+            },
+            {
+              "detail_id": "fd6a8056-4702-4678-974c-74ef7f74b5e1",
+              "detail": "Parity Invariants"
+            },
+            {
+              "detail_id": "31c2b9dc-ccea-47be-937e-31f0e2291d00",
+              "detail": "Modular Invariants"
+            },
+            {
+              "detail_id": "7b805a36-6faf-4734-9d96-e92a301da5cd",
+              "detail": "Conserved Sums & Products"
+            },
+            {
+              "detail_id": "ae5aa2ef-372c-447c-ad1d-ded2a65a61fe",
+              "detail": "Weighted Invariants"
+            }
+          ]
+        },
+        {
+          "topic_id": "d1a7ba1e-2f55-47f6-b296-32afe8ba7c43",
+          "topic": "Recurrences",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "9db86556-6920-4c5a-8ef8-599d7cad88cf",
+              "detail": "Recurrence Construction"
+            },
+            {
+              "detail_id": "696522fa-557e-4cb5-a64f-d50a3a64ae6d",
+              "detail": "Initial Conditions"
+            },
+            {
+              "detail_id": "6da83a6c-487c-49ba-9b60-e83a9d256faa",
+              "detail": "Linear Recurrences"
+            },
+            {
+              "detail_id": "0774b712-cea6-45b9-86f8-a98e68a86d4a",
+              "detail": "Characteristic Equations"
+            }
+          ]
+        },
+        {
+          "topic_id": "7d5ba6c1-678a-4f38-aaf2-273909a88fbe",
+          "topic": "Generating Functions",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "5c79c6f9-8e6e-4abc-8b72-bd5d155a4f09",
+              "detail": "Ordinary Generating Functions"
+            },
+            {
+              "detail_id": "50a5489d-6f5e-4c8f-aebf-59672b837937",
+              "detail": "Coefficient Extraction"
+            },
+            {
+              "detail_id": "c8c37e13-950a-497b-b690-f31fdc07b0e5",
+              "detail": "Products & Convolution"
+            },
+            {
+              "detail_id": "aec7a365-c0c4-484d-a220-bb214860e7e9",
+              "detail": "Solving Recurrences"
+            }
+          ]
+        },
+        {
+          "topic_id": "1c712015-0cd2-4c33-871a-f464f8725b51",
+          "topic": "Double Counting",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "031d4dd0-e8f0-4922-bcb6-c63a847ef6c6",
+              "detail": "Incidence Counting"
+            },
+            {
+              "detail_id": "dc3e161c-fe5b-45e9-83c0-c282619dc6d9",
+              "detail": "Counting Ordered Pairs"
+            },
+            {
+              "detail_id": "87dfb498-9ebe-476a-9c15-f5725dc3d2b6",
+              "detail": "Weighted Double Counting"
+            },
+            {
+              "detail_id": "aebb78a6-acb4-4006-b83d-8751527a8fc0",
+              "detail": "Equality Cases"
+            }
+          ]
+        },
+        {
+          "topic_id": "8561a0a1-9c3a-44e2-a42d-fbbe88ab6e7e",
+          "topic": "Constructions",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "83e03285-e357-4b51-89d6-62b00c30f6ff",
+              "detail": "Recursive Constructions"
+            },
+            {
+              "detail_id": "461c8e6b-c1f6-49a9-a096-8be32f86683a",
+              "detail": "Greedy Constructions"
+            },
+            {
+              "detail_id": "00a078e5-0759-4f99-a96f-c23508b692e0",
+              "detail": "Extremal Examples"
+            },
+            {
+              "detail_id": "6feab818-5b1b-4246-a6a4-772081456a14",
+              "detail": "Existence & Verification"
+            }
+          ]
+        },
+        {
+          "topic_id": "4599a5ca-d43b-4e37-a019-51eba7e01822",
+          "topic": "Games",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "040a5dd9-abb0-484a-b93a-7c0fa4d25c45",
+              "detail": "Winning & Losing Positions"
+            },
+            {
+              "detail_id": "2c117b5a-000a-417a-9ea5-873f28c9e93e",
+              "detail": "Strategy Stealing"
+            },
+            {
+              "detail_id": "11eb2f0d-1d51-4360-a89f-afdbba4844d7",
+              "detail": "Pairing Strategies"
+            },
+            {
+              "detail_id": "5970059f-5b88-48c3-8c56-498db199bdde",
+              "detail": "Backward Analysis"
+            }
+          ]
+        },
+        {
+          "topic_id": "10c95864-d90e-4b5e-bb12-f50b0a3e0aa2",
+          "topic": "Lattice Paths",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "6a8cbec4-276e-4ca8-9546-c5c496d308d6",
+              "detail": "Path Encodings"
+            },
+            {
+              "detail_id": "17c6f5b8-b49e-4999-b199-38e53849cde0",
+              "detail": "Reflection Principle"
+            },
+            {
+              "detail_id": "436c6831-8a04-4bf2-8b03-830b4a490b02",
+              "detail": "Ballot Problems"
+            },
+            {
+              "detail_id": "6c59c10a-f640-46b1-ba5f-d630a39c2bbc",
+              "detail": "Catalan Numbers"
+            }
+          ]
+        },
+        {
+          "topic_id": "a4170293-4ad4-49d8-acd5-29e4116698f9",
+          "topic": "Local & Global Methods",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "127db7cb-1783-4184-ac2b-6c60f83d4524",
+              "detail": "Averaging Arguments"
+            },
+            {
+              "detail_id": "6a53bd26-f699-4bfa-b084-40fac5d8b142",
+              "detail": "Local Improvement"
+            },
+            {
+              "detail_id": "34c3973d-475d-4177-a324-fbc1b066f746",
+              "detail": "Exchange Arguments"
+            },
+            {
+              "detail_id": "2a7fd6ae-6a01-446e-b690-7dc601eb9492",
+              "detail": "Discharging"
+            }
+          ]
+        },
+        {
+          "topic_id": "1983d8d6-df2e-4f1d-ab55-71e0d825c110",
+          "topic": "Extremal Graph Theory",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c04fc760-6c07-4f4e-9cfb-11c3634c029b",
+              "detail": "Degree Bounds"
+            },
+            {
+              "detail_id": "39270e02-7e12-4a08-84bf-3e3bb98b5a6a",
+              "detail": "Mantel's Theorem"
+            },
+            {
+              "detail_id": "04ee43e0-b73d-4a18-960c-1b23c589ca7a",
+              "detail": "Turan's Theorem"
+            },
+            {
+              "detail_id": "590073b6-c34c-458e-b018-8792fd25dc24",
+              "detail": "Ramsey Arguments"
+            }
+          ]
+        },
+        {
+          "topic_id": "d883d172-a9db-4593-8dc9-cfc7da7065bc",
+          "topic": "Matchings",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "e965ed01-dc5b-4b2b-90ea-e2305385c355",
+              "detail": "Bipartite Matchings"
+            },
+            {
+              "detail_id": "00a29d0c-d1de-4c56-86c9-38370c43a48b",
+              "detail": "Hall's Marriage Theorem"
+            },
+            {
+              "detail_id": "7e32d92d-a4c9-4586-a30d-70fd54afcd0d",
+              "detail": "Augmenting Paths"
+            },
+            {
+              "detail_id": "9a757937-0578-4425-b279-1a412862e380",
+              "detail": "Systems of Distinct Representatives"
+            }
+          ]
+        },
+        {
+          "topic_id": "c05264f2-d176-4361-8d27-95bf461f3d3a",
+          "topic": "Algebraic Combinatorics",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "269f18f1-5b0a-44c7-a4ed-fdf80edfeaf4",
+              "detail": "Polynomial Encoding"
+            },
+            {
+              "detail_id": "7b70f66a-d1bf-4c81-8cd4-c828ea7ed575",
+              "detail": "Combinatorial Nullstellensatz"
+            },
+            {
+              "detail_id": "3e4d9e98-acdb-4192-96cd-bad0e5b9c361",
+              "detail": "Exponential Generating Functions"
+            },
+            {
+              "detail_id": "9f847b18-ddbd-463b-b0ee-e0c1a681b55f",
+              "detail": "Roots-of-Unity Filters"
+            }
+          ]
+        },
+        {
+          "topic_id": "972d395b-b748-4115-bd47-7c5bc0356fc6",
+          "topic": "Orbit Counting",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "8a318816-26da-4418-b82b-3038503847b3",
+              "detail": "Group Actions on Configurations"
+            },
+            {
+              "detail_id": "20b50475-628d-4f3b-b8ec-3dd8eb8db2e8",
+              "detail": "Burnside's Lemma"
+            },
+            {
+              "detail_id": "38132b33-dfed-400a-93e1-d2c97c75d774",
+              "detail": "Cycle Index & Polya Counting"
+            }
+          ]
+        },
+        {
+          "topic_id": "13af2e55-3416-419f-94b8-2ac8c8c86074",
+          "topic": "Process Methods",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "495d8764-d32d-43cb-a61e-f4695c98d73b",
+              "detail": "Monovariants"
+            },
+            {
+              "detail_id": "44ee6ca3-a5d1-4cae-a9e9-3979b6f514d8",
+              "detail": "Potential Functions"
+            },
+            {
+              "detail_id": "06c9eb90-87cb-4a66-a970-096691c2d34b",
+              "detail": "Termination Arguments"
+            },
+            {
+              "detail_id": "f9d2cb46-bd69-40cc-8116-c878ea52380e",
+              "detail": "Cycle Decomposition of Iteration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "18021aa1-86c9-48dd-9990-bcb18f2661d7",
+      "section": "Geometry",
+      "topics": [
+        {
+          "topic_id": "268c93e5-79c6-47b0-8f46-50c0adb6eb43",
+          "topic": "Points, Lines & Angles",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "6e87b62d-e6d7-4147-88e2-2294a4266efc",
+              "detail": "Angle Chasing"
+            },
+            {
+              "detail_id": "f2a97e93-a35e-4cfa-a25d-e64c8db05b1f",
+              "detail": "Parallel-Line Angle Relations"
+            },
+            {
+              "detail_id": "3a0803f1-383e-49da-b797-5eb008104787",
+              "detail": "Vertical & Supplementary Angles"
+            }
+          ]
+        },
+        {
+          "topic_id": "ab5b8151-5587-4737-9855-1361531ec8c5",
+          "topic": "Triangles",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "67993902-2681-406f-a4f2-6d4a23bb43f0",
+              "detail": "Angle Sum & Exterior Angles"
+            },
+            {
+              "detail_id": "ddd4d2dc-9411-49e1-8699-2019f0aadb26",
+              "detail": "Isosceles & Equilateral Triangles"
+            },
+            {
+              "detail_id": "19df6ad2-0a45-406a-82fb-06f931d0ed69",
+              "detail": "Triangle Inequality"
+            }
+          ]
+        },
+        {
+          "topic_id": "7fb23970-ee65-4460-9e87-4e5d3b4b7483",
+          "topic": "Congruence & Similarity",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "314339c5-5047-4a41-88b1-e03e5224a2a9",
+              "detail": "Congruence Criteria"
+            },
+            {
+              "detail_id": "e7b30a15-1b70-486a-8570-c2eb5553865c",
+              "detail": "Similarity Criteria"
+            },
+            {
+              "detail_id": "9cbf40df-20d7-46aa-8b4e-d24f2af57d59",
+              "detail": "Corresponding Length Ratios"
+            },
+            {
+              "detail_id": "42688ce6-2caa-4877-8913-c4d7c448b35e",
+              "detail": "Area & Volume Scale Factors"
+            }
+          ]
+        },
+        {
+          "topic_id": "4dab40ac-398d-43cb-bafd-c7e0e875ef53",
+          "topic": "Pythagorean Theorem",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "8f01f26d-4c32-4d21-b022-52a17b8c20dd",
+              "detail": "Converse of Pythagoras"
+            },
+            {
+              "detail_id": "ec23c33d-3a75-475a-8cc1-fcb0904ed39e",
+              "detail": "Special Right Triangles"
+            },
+            {
+              "detail_id": "b7cf4043-ba99-4035-bf20-278a02e3440b",
+              "detail": "Distance Applications"
+            }
+          ]
+        },
+        {
+          "topic_id": "98f64f10-504c-4b09-a19b-db645aa172fe",
+          "topic": "Quadrilaterals",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "232d208b-e145-4453-8970-cf64384a8d52",
+              "detail": "Parallelogram"
+            },
+            {
+              "detail_id": "1e9892ac-646b-4348-aae4-15dca9c0dad6",
+              "detail": "Rectangle"
+            },
+            {
+              "detail_id": "3d82d6c2-7d01-4e38-b2eb-b3da4e290cb7",
+              "detail": "Rhombus"
+            },
+            {
+              "detail_id": "9d492ae4-79e7-42a2-9a7e-700b89bfeb0f",
+              "detail": "Square"
+            },
+            {
+              "detail_id": "2aefdfef-6b2e-40d3-898b-effe51d07f70",
+              "detail": "Trapezoid"
+            }
+          ]
+        },
+        {
+          "topic_id": "428f42ab-faef-43e2-a317-412bde098e6d",
+          "topic": "Polygons",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "32499743-b489-4444-8dd8-cda2733f2c66",
+              "detail": "Interior & Exterior Angle Sums"
+            },
+            {
+              "detail_id": "9ce496c1-e66a-435c-82d5-8fe29bc0eeae",
+              "detail": "Regular Polygons"
+            },
+            {
+              "detail_id": "505cc852-12cc-49cc-96e4-aff6e58f5249",
+              "detail": "Diagonals & Triangulation"
+            }
+          ]
+        },
+        {
+          "topic_id": "81713520-a2f6-450b-b00c-2d9b8130c513",
+          "topic": "Circles",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "16f95a5a-0e78-4c6f-9b44-b660f1eefdd1",
+              "detail": "Chords"
+            },
+            {
+              "detail_id": "1a4215f4-e448-4b6b-ae9e-5b9a6d6b062f",
+              "detail": "Arcs"
+            },
+            {
+              "detail_id": "86aa5719-fdfa-4957-9fcb-4c1c3d6a9d45",
+              "detail": "Central & Inscribed Angles"
+            },
+            {
+              "detail_id": "84f6d766-bdae-4b8f-a2c1-5131316bb4d7",
+              "detail": "Tangents"
+            },
+            {
+              "detail_id": "48072a19-46c3-4d86-a78c-59be4c1c7302",
+              "detail": "Power of a Point"
+            }
+          ]
+        },
+        {
+          "topic_id": "74f55a8d-e842-4ece-9183-8afad08acbf1",
+          "topic": "Measures",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "444c9352-a1c2-4859-a896-41caa13ffaf8",
+              "detail": "Perimeter"
+            },
+            {
+              "detail_id": "f460f4c0-6957-486d-a2a0-7b7f08ca1e99",
+              "detail": "Area"
+            },
+            {
+              "detail_id": "67c36a80-f042-41b3-9128-2835cb8b5f37",
+              "detail": "Volume"
+            }
+          ]
+        },
+        {
+          "topic_id": "42ef3c5c-e00d-4200-896d-453de4491d98",
+          "topic": "Area Methods",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "08cebcac-0f3a-4684-aef0-7beca9260d08",
+              "detail": "Area Addition & Subtraction"
+            },
+            {
+              "detail_id": "cd95c02a-f662-4b21-a7ed-a362f589fdcc",
+              "detail": "Dissections & Rearrangements"
+            },
+            {
+              "detail_id": "a738539e-9b74-4ee6-9c14-6768a2f1b43d",
+              "detail": "Equal-Area Comparisons"
+            },
+            {
+              "detail_id": "c3332a12-3d47-49a5-a5bf-49a9a5583f4a",
+              "detail": "Area Ratios"
+            },
+            {
+              "detail_id": "359147e3-fd0e-4a37-8061-d6c88972470a",
+              "detail": "Auxiliary Constructions"
+            },
+            {
+              "detail_id": "b777b2a8-9286-4bd5-acc6-98c2c98e4313",
+              "detail": "Tilings & Coverings"
+            }
+          ]
+        },
+        {
+          "topic_id": "7ff07fdd-7a82-4327-919d-256844c51289",
+          "topic": "3D Geometry",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "d21e9390-7ca9-49b7-afa0-46c7968bf82b",
+              "detail": "Orthographic Views"
+            },
+            {
+              "detail_id": "426caa18-17a7-44e4-880b-403a1df82721",
+              "detail": "Common Solids"
+            },
+            {
+              "detail_id": "e99808fc-943d-48d7-9342-c402cda57253",
+              "detail": "Faces, Edges & Vertices"
+            },
+            {
+              "detail_id": "e123468a-b88e-4dd8-9034-8bef626b3d77",
+              "detail": "Nets & Folding"
+            },
+            {
+              "detail_id": "d4a8869e-a33b-44d9-9e5a-40e4418215a3",
+              "detail": "Cross-Sections"
+            },
+            {
+              "detail_id": "41473884-4e63-4724-be6a-0e1ef0e5fc78",
+              "detail": "Space Diagonals"
+            },
+            {
+              "detail_id": "c20971c9-be13-4ee7-96d8-109e4b2492bf",
+              "detail": "Isometric Views"
+            }
+          ]
+        },
+        {
+          "topic_id": "fbe67e7f-0771-4948-9a52-d784b93d8698",
+          "topic": "Triangle Properties",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "1802465a-cc0d-4581-8cf1-94643b75ce95",
+              "detail": "Medians"
+            },
+            {
+              "detail_id": "7e517f33-8c45-41d5-b9f4-80e203344fc4",
+              "detail": "Altitudes"
+            },
+            {
+              "detail_id": "ee56b0e6-800c-4d2a-a2bb-6574935df076",
+              "detail": "Angle Bisectors"
+            },
+            {
+              "detail_id": "50ba31bf-4c2e-43eb-904d-20b857efe76c",
+              "detail": "Perpendicular Bisectors"
+            },
+            {
+              "detail_id": "e487c95e-9994-4b9d-951a-fc69b08e10ce",
+              "detail": "Centroid"
+            },
+            {
+              "detail_id": "8f067b27-bcfb-47ca-ac2d-308b3fdd92e9",
+              "detail": "Orthocenter"
+            },
+            {
+              "detail_id": "5fb28b24-0832-4ed3-9da0-31e739ca2f92",
+              "detail": "Incenter"
+            },
+            {
+              "detail_id": "6697a4e8-d8ae-4c32-bc2b-9eb4be1d9f29",
+              "detail": "Circumcenter"
+            }
+          ]
+        },
+        {
+          "topic_id": "ab03c07b-4f7e-442a-991f-a4646e2a8884",
+          "topic": "Triangle Identities",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "49cb57fa-3d12-4675-8300-e2fd5afa509b",
+              "detail": "Heron's Formula"
+            },
+            {
+              "detail_id": "6ddda81f-a513-497d-95c4-c4347a9a2fe0",
+              "detail": "Stewart's Theorem"
+            },
+            {
+              "detail_id": "97ba64ec-03d3-477b-92b7-f91f31e4101d",
+              "detail": "Angle Bisector Theorem"
+            },
+            {
+              "detail_id": "48fc928a-f10d-4cda-a1a1-a6f6bebe6171",
+              "detail": "Area, Inradius & Circumradius Relations"
+            }
+          ]
+        },
+        {
+          "topic_id": "a6010609-d558-4b05-9a4d-743c831dfe94",
+          "topic": "Cyclic Configurations",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "00de6dd7-0370-4712-b65a-5b4c39fd4aa0",
+              "detail": "Directed Angles"
+            },
+            {
+              "detail_id": "d8ded881-1c60-42c2-9c0d-2973262a348a",
+              "detail": "Concyclicity Criteria"
+            },
+            {
+              "detail_id": "5e5bf56c-c32d-4198-b856-974b13857c74",
+              "detail": "Tangent-Chord Angles"
+            },
+            {
+              "detail_id": "ea5e850e-0363-4f98-bf03-2375107b314d",
+              "detail": "Miquel Points"
+            }
+          ]
+        },
+        {
+          "topic_id": "0df051b3-cc7f-48b7-a8b4-ea0b3786495c",
+          "topic": "Concurrency & Collinearity",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "2c07a444-c7fb-4217-a0ac-dae683447ba4",
+              "detail": "Ceva's Theorem"
+            },
+            {
+              "detail_id": "5dd559a8-8e16-4a14-8986-efff44eeed1f",
+              "detail": "Menelaus's Theorem"
+            },
+            {
+              "detail_id": "76ed2279-5457-4244-917f-1bd03f69c543",
+              "detail": "Trigonometric Ceva"
+            },
+            {
+              "detail_id": "6942b869-29e7-44de-88ee-3bec051219ea",
+              "detail": "Mass Points"
+            }
+          ]
+        },
+        {
+          "topic_id": "c0d2e488-e422-427b-b6e7-97fd111d8389",
+          "topic": "Homothety & Spiral Similarity",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "12a692f6-2eb5-483a-96ec-4c4e05b62d8d",
+              "detail": "Homothety Centers"
+            },
+            {
+              "detail_id": "aa1476c1-d1cf-4e55-83cb-509be6f196af",
+              "detail": "Composition of Similarities"
+            },
+            {
+              "detail_id": "250c41f1-1638-40dc-bf54-c2e5dbbf42e5",
+              "detail": "Spiral Centers"
+            },
+            {
+              "detail_id": "3aa8a8d3-92d6-4b5c-af8a-d1195f7cc83e",
+              "detail": "Length-Ratio & Angle Correspondence"
+            }
+          ]
+        },
+        {
+          "topic_id": "755ef7da-642a-4c65-b746-84d63d00c7ee",
+          "topic": "Circle Systems",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "cfbf4078-cf3c-4a34-9ddd-a991d966fc0a",
+              "detail": "Radical Axis"
+            },
+            {
+              "detail_id": "aa2a1bc2-2680-40eb-accc-4f52a6b14f48",
+              "detail": "Radical Center"
+            },
+            {
+              "detail_id": "c536ac3d-078c-4cf9-9295-caf5c12ad34f",
+              "detail": "Coaxial Circles"
+            },
+            {
+              "detail_id": "60c35ba8-64b8-4eb1-a48c-781b1da94678",
+              "detail": "Differences of Powers"
+            }
+          ]
+        },
+        {
+          "topic_id": "bbe4249e-1541-47a2-b02e-0d58140e6f91",
+          "topic": "Loci & Constructions",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "405b7d6a-5f92-40a1-9539-415019a80615",
+              "detail": "Locus Characterization"
+            },
+            {
+              "detail_id": "942ab476-4134-431e-a67c-e81377d28eaa",
+              "detail": "Straightedge & Compass"
+            },
+            {
+              "detail_id": "9f8dc439-046b-4e79-8fa1-372ff3532c14",
+              "detail": "Auxiliary Points & Circles"
+            },
+            {
+              "detail_id": "10595a8f-57a6-4949-a8d3-88ae54e6f572",
+              "detail": "Existence & Uniqueness"
+            }
+          ]
+        },
+        {
+          "topic_id": "e996cb45-4810-4d68-9c51-4ad546e210f7",
+          "topic": "Inversion",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "52fd01ca-62e5-40b7-81a5-a65ad6ddaf78",
+              "detail": "Inversion of Points"
+            },
+            {
+              "detail_id": "b6630038-d868-4d2d-8133-c96aadbd2c87",
+              "detail": "Images of Lines & Circles"
+            },
+            {
+              "detail_id": "1c9e7386-b6e3-4519-b9e1-359cd1c00e86",
+              "detail": "Orthogonal Circles"
+            },
+            {
+              "detail_id": "71687812-a23f-4fdb-87e1-ebbd25f51833",
+              "detail": "Choosing the Inversion Center"
+            }
+          ]
+        },
+        {
+          "topic_id": "42c20bd9-3b77-4a40-b88b-47c03b78c128",
+          "topic": "Barycentric Coordinates",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "bae58a59-d7e9-4fc9-9a1d-e5524880df87",
+              "detail": "Areal Coordinates"
+            },
+            {
+              "detail_id": "057c166c-ea3f-4270-9ad0-f8d90a25b8b8",
+              "detail": "Line & Circle Equations"
+            },
+            {
+              "detail_id": "ede7c9fe-b804-4795-8e19-4f469403a693",
+              "detail": "Triangle Centers in Coordinates"
+            },
+            {
+              "detail_id": "e0241623-f05e-45d3-8b68-f74db0aee12d",
+              "detail": "Converting Geometric Conditions"
+            }
+          ]
+        },
+        {
+          "topic_id": "8aead508-9e9a-4188-825f-362e6791bba7",
+          "topic": "Complex Geometry",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "1d620729-1f4a-44c4-a61c-7c151f0b573d",
+              "detail": "Unit-Circle Normalization"
+            },
+            {
+              "detail_id": "e30756e9-ff8e-4d2c-a439-1723a730af22",
+              "detail": "Complex Line Equations"
+            },
+            {
+              "detail_id": "8bb466dc-e5ea-4395-9d68-830e3164c40b",
+              "detail": "Complex Reflections"
+            },
+            {
+              "detail_id": "600dc796-d39f-4ddb-a82b-181b19aeeb1b",
+              "detail": "Collinearity & Concyclicity Tests"
+            }
+          ]
+        },
+        {
+          "topic_id": "0128912a-248f-45ad-95f0-d7306df53213",
+          "topic": "Projective Geometry",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "fb2e9653-cd28-47be-954e-39908ab95069",
+              "detail": "Cross-Ratios"
+            },
+            {
+              "detail_id": "bacdf1fe-4398-410c-94f9-bfb8f5e5259e",
+              "detail": "Harmonic Division"
+            },
+            {
+              "detail_id": "8322e46c-87d0-4916-9463-49b3c95e132f",
+              "detail": "Poles & Polars"
+            },
+            {
+              "detail_id": "2f051e9f-3c53-41a0-8d3c-98d0fff7637c",
+              "detail": "Pascal's Theorem"
+            },
+            {
+              "detail_id": "c939af3f-5432-43f0-9127-2ab9e249cf01",
+              "detail": "Projective Transformations"
+            }
+          ]
+        },
+        {
+          "topic_id": "024bb053-a8d6-411b-91be-ebcb0116a8b0",
+          "topic": "Geometric Inequalities",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "cf4e1f2a-6c65-440a-9827-fbb42a4226e1",
+              "detail": "Triangle Bounds"
+            },
+            {
+              "detail_id": "13598d9b-65ca-4ce6-b672-1e9433af201f",
+              "detail": "Area Bounds"
+            },
+            {
+              "detail_id": "d0c21262-95c6-4770-b3f0-cadca5e4b267",
+              "detail": "Distance Sums"
+            },
+            {
+              "detail_id": "ab62a15d-f1be-4460-8ee2-2cc40225f018",
+              "detail": "Equality Configurations"
+            }
+          ]
+        },
+        {
+          "topic_id": "bd7b93c1-164d-4c12-86ad-c1df4d3d7a5a",
+          "topic": "Combinatorial Geometry",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c30c6da6-56d4-4eea-8c73-0f7c3c6a902c",
+              "detail": "Convex Hulls"
+            },
+            {
+              "detail_id": "8bdaf767-4a7b-4a7d-ac69-52ec64439ae8",
+              "detail": "Lattice Points & Pick's Theorem"
+            },
+            {
+              "detail_id": "ea3d9ae4-100f-4c5a-8304-c2856bb0e721",
+              "detail": "Incidence Bounds"
+            },
+            {
+              "detail_id": "40142490-4620-4a2d-a21d-05e1aa0871ea",
+              "detail": "Geometric Extremal Arguments"
+            }
+          ]
+        },
+        {
+          "topic_id": "3e5f780b-241e-41a2-b98c-eb70567087af",
+          "topic": "Moving Points & Porisms",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "9b59fb79-a851-404d-a7ce-05c602c3d89d",
+              "detail": "Moving-Point Loci"
+            },
+            {
+              "detail_id": "ea97c837-bb5c-4fc6-afb3-616c34c3ea7f",
+              "detail": "Projective Correspondences"
+            },
+            {
+              "detail_id": "04dbd36a-be6c-41d7-8194-b9aab128817e",
+              "detail": "Poncelet & Steiner Porisms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "c9b5fdc1-f0a2-429e-abea-432faa41cd83",
+      "section": "Mechanics",
+      "topics": [
+        {
+          "topic_id": "be306397-c6d0-442f-8daf-a98e075b62d8",
+          "topic": "Units & Dimensions",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "4d020e55-bd8c-4c30-8a3a-a877bd9f2c65",
+              "detail": "SI Units"
+            },
+            {
+              "detail_id": "3bba28f1-8087-48ea-9e1b-6b7d4aee476e",
+              "detail": "Unit Conversion"
+            },
+            {
+              "detail_id": "1fc21ef8-9bbe-4ad1-b3c2-47c24ffd0c70",
+              "detail": "Dimensional Analysis"
+            }
+          ]
+        },
+        {
+          "topic_id": "d2640671-c101-4712-825b-99f5ba7167bf",
+          "topic": "Kinematics",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "bfdc79af-1c6d-4966-ac21-4790776b880d",
+              "detail": "Position & Displacement"
+            },
+            {
+              "detail_id": "364cdf18-e54c-47ca-a64a-3da676dd7bed",
+              "detail": "Velocity & Acceleration"
+            },
+            {
+              "detail_id": "7e5fda05-22ac-489a-9292-d8a25d6a7750",
+              "detail": "Constant Acceleration"
+            },
+            {
+              "detail_id": "dcd031eb-4379-49cd-9b4c-abc3ae9fc441",
+              "detail": "Projectile Motion"
+            }
+          ]
+        },
+        {
+          "topic_id": "36365713-1eba-4aa7-adb8-446c786f49c3",
+          "topic": "Dynamics",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "bfd5ebdd-5213-40d3-ab6d-7d7091bcd228",
+              "detail": "Newton's Laws"
+            },
+            {
+              "detail_id": "be174d49-aded-4bae-aeed-0b2efcaff069",
+              "detail": "Free-Body Diagrams"
+            },
+            {
+              "detail_id": "b74dc7aa-e71f-425e-bbb4-bb281a34ee18",
+              "detail": "Weight, Normal Force & Tension"
+            },
+            {
+              "detail_id": "01824fc3-c327-4179-9170-6c08c0e16312",
+              "detail": "Friction"
+            }
+          ]
+        },
+        {
+          "topic_id": "638349ea-3a3c-47d5-bd00-a5d7fd149b6e",
+          "topic": "Work & Energy",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "f72d54c5-fae7-4c06-848d-03188e6a7af1",
+              "detail": "Work"
+            },
+            {
+              "detail_id": "aba22951-e9a4-44a5-ac73-2cc06a107eb9",
+              "detail": "Kinetic & Potential Energy"
+            },
+            {
+              "detail_id": "30e39f0c-a013-4feb-bb0e-edabdf2f2e5a",
+              "detail": "Work–Energy Theorem"
+            },
+            {
+              "detail_id": "dc23715c-d354-4f3b-acd0-d062e6089fe3",
+              "detail": "Conservation of Energy"
+            },
+            {
+              "detail_id": "95add493-cea5-4d35-8f9f-7f2ece024d24",
+              "detail": "Power"
+            }
+          ]
+        },
+        {
+          "topic_id": "525f01de-db30-4c14-9dd2-e9e070a81426",
+          "topic": "Momentum",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "4d2e2d9c-6207-4abc-b678-b1f1900f0089",
+              "detail": "Impulse"
+            },
+            {
+              "detail_id": "4e864897-c917-428b-af4f-995d201dc5d8",
+              "detail": "Conservation of Momentum"
+            },
+            {
+              "detail_id": "e9c7388d-bfee-4804-bf9d-5caae537470f",
+              "detail": "Elastic & Inelastic Collisions"
+            },
+            {
+              "detail_id": "3a340d32-2fff-4945-ad9b-606a9904b303",
+              "detail": "Center of Mass"
+            }
+          ]
+        },
+        {
+          "topic_id": "14450152-4ba7-43c4-a3d1-66b544a70ee0",
+          "topic": "Rotation",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "29d70132-9ea3-485f-943c-29eebdeae424",
+              "detail": "Angular Displacement, Velocity & Acceleration"
+            },
+            {
+              "detail_id": "1210f8e2-f999-4480-84bc-b7412c639fe5",
+              "detail": "Constant Angular Acceleration"
+            },
+            {
+              "detail_id": "6260e7e7-9ae4-4e9a-9e44-a3866e12c472",
+              "detail": "Tangential & Centripetal Acceleration"
+            },
+            {
+              "detail_id": "f185ae8f-6149-41f3-8e65-e28272cff944",
+              "detail": "Torque & Lever Arms"
+            },
+            {
+              "detail_id": "6469c055-768c-4e36-a41b-2b8c2cc791b5",
+              "detail": "Rotational Equilibrium"
+            },
+            {
+              "detail_id": "48b894a0-93b8-458f-ad83-b8ea053f7df7",
+              "detail": "Moment of Inertia"
+            },
+            {
+              "detail_id": "b14bc5cc-f994-4a5c-b181-aa895bc597f9",
+              "detail": "Parallel-Axis Theorem"
+            },
+            {
+              "detail_id": "c385c6b3-0fde-434d-bdb1-20b2971d2380",
+              "detail": "Newton’s Second Law for Rotation"
+            },
+            {
+              "detail_id": "5f549798-e72f-4edd-8f26-a5ba8f1590dc",
+              "detail": "Rotational Energy, Work & Power"
+            },
+            {
+              "detail_id": "6ad24250-e41e-495b-be6c-2651377901f2",
+              "detail": "Angular Momentum & Conservation"
+            },
+            {
+              "detail_id": "710cab1e-79f2-48d6-b795-24e8bcbc31f6",
+              "detail": "Rolling Without Slipping"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "471109c1-59fb-46d5-afd7-8857cf9dde40",
+      "section": "Electromagnetism",
+      "topics": [
+        {
+          "topic_id": "ff1217f8-acc7-4679-ad15-11d9ade5889f",
+          "topic": "Electric Charges & Fields",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "8cafc38b-bc00-4363-945e-a22554d82485",
+              "detail": "Charge & Conductors"
+            },
+            {
+              "detail_id": "6c1783bb-8411-424d-9236-13b2c5c3a416",
+              "detail": "Coulomb's Law"
+            },
+            {
+              "detail_id": "ac47713b-05de-44aa-931d-21df998e1d36",
+              "detail": "Electric Fields & Superposition"
+            },
+            {
+              "detail_id": "689ccf7f-03bc-47a6-a1d4-ebfa9c8199df",
+              "detail": "Electric Flux & Gauss's Law"
+            }
+          ]
+        },
+        {
+          "topic_id": "8e1c620f-7356-4711-aaef-9117e6dac1c0",
+          "topic": "Electric Potential",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "95052e13-ec6d-4053-864c-88014df8c22e",
+              "detail": "Potential Energy"
+            },
+            {
+              "detail_id": "c7b78343-cede-4dea-a082-878c45a28894",
+              "detail": "Potential Difference"
+            },
+            {
+              "detail_id": "48411f19-275d-4f05-94e2-aeed2d571c78",
+              "detail": "Equipotential Surfaces"
+            },
+            {
+              "detail_id": "860b786a-96c2-48a7-be22-c59e85c28fc5",
+              "detail": "Potential–Field Relationship"
+            }
+          ]
+        },
+        {
+          "topic_id": "47d5cef6-454e-4d3d-8e93-182c19664e01",
+          "topic": "Capacitance",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "58313cf7-7284-4353-a129-79de3af14cee",
+              "detail": "Capacitors"
+            },
+            {
+              "detail_id": "99601b28-1e7d-46a0-a262-193e31159f70",
+              "detail": "Series & Parallel Combinations"
+            },
+            {
+              "detail_id": "149f106a-c130-40de-a4a3-5e58c6dc6b28",
+              "detail": "Dielectrics"
+            },
+            {
+              "detail_id": "b7be6f20-3b3f-4c49-aaee-6de182666dbe",
+              "detail": "Stored Energy"
+            }
+          ]
+        },
+        {
+          "topic_id": "61d45ae3-4a8c-45c8-9e33-b790adb36b76",
+          "topic": "Current & Resistance",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "9133edd0-eff8-47a4-97d4-3619405da71a",
+              "detail": "Current & Current Density"
+            },
+            {
+              "detail_id": "cc3ab4a0-8ef1-4cb2-ad61-3a92b9806956",
+              "detail": "Ohm's Law"
+            },
+            {
+              "detail_id": "30ff7de9-ddd2-402b-aa63-a8ca4f38f2ae",
+              "detail": "Resistivity"
+            },
+            {
+              "detail_id": "25adfb45-b3e6-40cc-831f-c7b6aa72bdaa",
+              "detail": "Electrical Power"
+            }
+          ]
+        },
+        {
+          "topic_id": "6995c97f-469b-43ee-96ec-6174390af637",
+          "topic": "DC Circuits",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "7a49d19e-1edf-4e25-904c-0f1164ca70fc",
+              "detail": "Electromotive Force & Internal Resistance"
+            },
+            {
+              "detail_id": "f1726621-3e2a-46d5-b291-3648c03842db",
+              "detail": "Kirchhoff's Rules"
+            },
+            {
+              "detail_id": "fbcbf603-320d-4c5a-9226-3fb3cfd10cd7",
+              "detail": "Series & Parallel Networks"
+            },
+            {
+              "detail_id": "c66ed7d0-84d5-44ce-9f4f-648284cd38f4",
+              "detail": "RC Circuits"
+            }
+          ]
+        },
+        {
+          "topic_id": "4e222432-5e73-4d6c-bebc-08c858ed7d5e",
+          "topic": "Magnetism",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "b473d153-0637-49d3-8ba0-ca777854a249",
+              "detail": "Lorentz Force"
+            },
+            {
+              "detail_id": "40fc76c0-b9d1-4904-ad3e-80cc9d57594e",
+              "detail": "Motion of Charged Particles"
+            },
+            {
+              "detail_id": "579923ca-7dd6-4867-99ce-c464445130ce",
+              "detail": "Forces & Torques on Currents"
+            },
+            {
+              "detail_id": "dc61c833-3af0-4b36-a739-d82eeedc0afa",
+              "detail": "Biot–Savart & Ampère's Laws"
+            }
+          ]
+        },
+        {
+          "topic_id": "81f13093-07cc-4774-a251-e661dd5ddc49",
+          "topic": "Induction",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "91ac1847-b4f8-4c03-9ca0-0b69d92da045",
+              "detail": "Magnetic Flux"
+            },
+            {
+              "detail_id": "f34f3128-521d-477e-afbc-9f5a6ed9c1ab",
+              "detail": "Faraday's Law & Lenz's Law"
+            },
+            {
+              "detail_id": "436565b0-cdc5-4263-82a3-6640d200bde2",
+              "detail": "Motional EMF"
+            },
+            {
+              "detail_id": "2a187dd3-1a4f-477e-af4f-3691ad98d6ff",
+              "detail": "Self & Mutual Inductance"
+            }
+          ]
+        },
+        {
+          "topic_id": "f6ecf41a-4bd0-4c3e-b6c4-e2a54c4087f4",
+          "topic": "AC Circuits",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "5db01814-7f28-4108-a064-bf1425e76497",
+              "detail": "Sinusoidal Signals & RMS Values"
+            },
+            {
+              "detail_id": "8f8f84f8-18a2-4174-83a4-10cc05397b78",
+              "detail": "Reactance & Impedance"
+            },
+            {
+              "detail_id": "73c011a7-5a73-4d80-a152-30d094d198f0",
+              "detail": "RLC Resonance"
+            },
+            {
+              "detail_id": "85dbce51-ca22-45a1-9604-4ffb4f634143",
+              "detail": "Transformers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "13bea3a9-5271-4027-a07d-845491ba063e",
+      "section": "Thermodynamics",
+      "topics": [
+        {
+          "topic_id": "ed37eff2-9545-48c0-83aa-327718f7fd99",
+          "topic": "Temperature & Heat",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "5f5dc9d2-640e-4fab-b196-783ce537f8b1",
+              "detail": "Thermal Equilibrium & Zeroth Law"
+            },
+            {
+              "detail_id": "fc14bb5e-bc52-4129-9019-173541f9c453",
+              "detail": "Temperature Scales"
+            },
+            {
+              "detail_id": "2a0c2ffe-9bf0-4f89-bbff-e8205f948280",
+              "detail": "Thermal Expansion"
+            },
+            {
+              "detail_id": "6059c981-7880-4936-8e57-35af04302c92",
+              "detail": "Heat & Internal Energy"
+            }
+          ]
+        },
+        {
+          "topic_id": "a410c3c9-316f-4308-9d70-e509b55f195b",
+          "topic": "Calorimetry",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "8b44e4e5-2ae5-4530-8028-393140bb6667",
+              "detail": "Specific Heat & Heat Capacity"
+            },
+            {
+              "detail_id": "e8a2b498-e586-409c-8231-752ac59eb1ab",
+              "detail": "Latent Heat"
+            },
+            {
+              "detail_id": "ebe8b37d-3811-4706-9dda-92c04910ece3",
+              "detail": "Phase Changes"
+            },
+            {
+              "detail_id": "2db94c64-8c80-45b4-ac94-cbb65395af94",
+              "detail": "Energy Balance"
+            }
+          ]
+        },
+        {
+          "topic_id": "09619e77-61fc-4c73-90f7-748cc430e810",
+          "topic": "Heat Transfer",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "f65c63dd-a01c-49be-b7ae-b67f7e8ddf73",
+              "detail": "Conduction"
+            },
+            {
+              "detail_id": "8dcaf750-8c45-46f8-a8a7-7a9710123ee6",
+              "detail": "Convection"
+            },
+            {
+              "detail_id": "4e4e4aeb-1168-44ec-88fe-2fc49e191612",
+              "detail": "Thermal Radiation"
+            }
+          ]
+        },
+        {
+          "topic_id": "4fd8d2b8-8dcd-4fe8-a898-1a6518845a1b",
+          "topic": "Gases & Kinetic Theory",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "1ab1bdfa-a870-4baa-b5fb-fe32f934cd18",
+              "detail": "Ideal Gas Law"
+            },
+            {
+              "detail_id": "2866ca1e-37c6-49ac-9098-95edb5ea7d18",
+              "detail": "Molecular Motion & Pressure"
+            },
+            {
+              "detail_id": "36d583f8-5b7b-4214-99de-5bba8da1ca83",
+              "detail": "Equipartition of Energy"
+            },
+            {
+              "detail_id": "e73d9205-ac47-4a5e-a0ae-b82e2435bbcb",
+              "detail": "Heat Capacities of Gases"
+            }
+          ]
+        },
+        {
+          "topic_id": "4fb45076-f821-46a5-9c44-005368fc72b7",
+          "topic": "First Law",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "57c5b143-1eec-4420-a8d4-5282a3f227ed",
+              "detail": "Heat, Work & Internal Energy"
+            },
+            {
+              "detail_id": "a33d4dee-da64-4d8d-a92e-2803130d162c",
+              "detail": "Pressure–Volume Diagrams"
+            },
+            {
+              "detail_id": "ebb1fbbb-8431-4587-8f4d-a083febe1d54",
+              "detail": "Isothermal & Adiabatic Processes"
+            },
+            {
+              "detail_id": "f5aad5e6-c843-4b8f-89f1-e13d22c70283",
+              "detail": "Isobaric & Isochoric Processes"
+            }
+          ]
+        },
+        {
+          "topic_id": "d85aad46-f34a-49de-9ee2-eaae103e35b6",
+          "topic": "Second Law & Entropy",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "2b337916-0b66-4e09-98d7-fcb3bba0e41b",
+              "detail": "Reversible & Irreversible Processes"
+            },
+            {
+              "detail_id": "462b0353-be4f-4750-8fc4-f21ad1c2eaf3",
+              "detail": "Entropy Changes"
+            },
+            {
+              "detail_id": "92984085-c944-4cb0-b311-0bf0a8855114",
+              "detail": "Heat Engines & Refrigerators"
+            },
+            {
+              "detail_id": "d434939b-e49a-4735-9c0e-4085373ca1af",
+              "detail": "Carnot Cycle & Efficiency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "6670addd-b3ef-4ce9-bb85-f22804e761f2",
+      "section": "Quantum",
+      "topics": [
+        {
+          "topic_id": "4fa30f79-39f7-4f94-a843-4e0874b5cd19",
+          "topic": "Oscillations",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "cd2ffd04-0d56-495d-9df3-9f74fa05f5dc",
+              "detail": "Simple Harmonic Motion"
+            },
+            {
+              "detail_id": "cd3bb156-de05-4081-8f7e-c358c70c2e2e",
+              "detail": "Springs & Pendulums"
+            },
+            {
+              "detail_id": "7a4886ad-df03-453f-92c2-6d5dac55c92c",
+              "detail": "Damping"
+            },
+            {
+              "detail_id": "f50f4407-784f-4705-a055-4e157f09ecdd",
+              "detail": "Driving & Resonance"
+            }
+          ]
+        },
+        {
+          "topic_id": "da33d000-6384-4a90-ae8b-b69654bc4eb5",
+          "topic": "Waves",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "67329bc7-2f16-4688-aa60-b97009eb5cb9",
+              "detail": "Amplitude, Frequency & Wavelength"
+            },
+            {
+              "detail_id": "1b0ba29f-5e8c-4984-b269-a5ca7b15aa43",
+              "detail": "Wave Speed & Phase"
+            },
+            {
+              "detail_id": "448e43ee-62bc-4b40-adc4-f09c042f29d5",
+              "detail": "Superposition & Standing Waves"
+            },
+            {
+              "detail_id": "fb70aa8c-8d3f-482d-ae52-8bfd8477c2f9",
+              "detail": "Mechanical & Electromagnetic Waves"
+            }
+          ]
+        },
+        {
+          "topic_id": "b27a39b5-7266-4555-90a9-81b99fc25b5b",
+          "topic": "Sound",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "fe10048f-ee5d-4d29-8ae3-09c0d01e9eb5",
+              "detail": "Intensity & Decibels"
+            },
+            {
+              "detail_id": "e5b96caa-37ab-47f9-81b4-d6d51951b1dd",
+              "detail": "Beats"
+            },
+            {
+              "detail_id": "dddfd64a-4b75-4013-9106-8e02c41da8b0",
+              "detail": "Doppler Effect"
+            }
+          ]
+        },
+        {
+          "topic_id": "aecf4349-55ae-4122-b213-ceff7f8b816b",
+          "topic": "Geometric Optics",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "80a78401-9b42-426f-a2e0-97df71d0bf17",
+              "detail": "Reflection & Snell's Law"
+            },
+            {
+              "detail_id": "9155124e-e43f-475f-bbc9-b649d3a572fb",
+              "detail": "Total Internal Reflection"
+            },
+            {
+              "detail_id": "a13446d1-8664-461d-9b9f-0f4681591510",
+              "detail": "Mirrors & Lenses"
+            },
+            {
+              "detail_id": "9bfa070d-6292-445c-aa91-7308fc07459a",
+              "detail": "Image Formation & Magnification"
+            }
+          ]
+        },
+        {
+          "topic_id": "07b7a66e-e46e-494c-9785-79e59c40bb25",
+          "topic": "Wave Optics",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "60551534-034d-4b80-8431-81cb7dda2447",
+              "detail": "Interference"
+            },
+            {
+              "detail_id": "d810144c-a4bc-405c-94e6-8a584e8c3525",
+              "detail": "Diffraction"
+            },
+            {
+              "detail_id": "7645bda5-becf-43e5-ae7d-c05d08a57498",
+              "detail": "Polarization"
+            },
+            {
+              "detail_id": "9e2484e1-63a6-4ccb-b694-81389ffba189",
+              "detail": "Resolving Power"
+            }
+          ]
+        },
+        {
+          "topic_id": "f29eac7c-70b3-4f1b-992b-315b96f5323b",
+          "topic": "Relativity",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "80a809df-6726-4cd1-b9e1-f5460befb722",
+              "detail": "Postulates of Special Relativity"
+            },
+            {
+              "detail_id": "805322dc-3918-4137-9dc1-b7bf8603455f",
+              "detail": "Time Dilation & Length Contraction"
+            },
+            {
+              "detail_id": "2773931a-bc0d-4958-9904-9e8b2534990e",
+              "detail": "Relativity of Simultaneity"
+            },
+            {
+              "detail_id": "41fefda5-6261-4829-9ed0-26d36c3c6c36",
+              "detail": "Relativistic Energy & Momentum"
+            }
+          ]
+        },
+        {
+          "topic_id": "732904f5-b2ab-4a0c-aba2-2c0262932df6",
+          "topic": "Photons & Matter Waves",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "f1d4e6d2-b854-4192-94cb-82bdd99f52dc",
+              "detail": "Blackbody Radiation"
+            },
+            {
+              "detail_id": "88a4ca8d-cd9c-4758-af6c-26c0d65b1dfd",
+              "detail": "Photoelectric Effect"
+            },
+            {
+              "detail_id": "f37eb271-7b73-4437-a7c4-c029f71e701a",
+              "detail": "Compton Scattering"
+            },
+            {
+              "detail_id": "a4811bee-cadb-4979-82c1-cdc374ed9e62",
+              "detail": "de Broglie Wavelength"
+            }
+          ]
+        },
+        {
+          "topic_id": "f496212f-bc36-4673-a5a3-130ec74ab1c9",
+          "topic": "Atomic & Nuclear Physics",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "d474d7a0-c595-4530-8808-187849eb8bca",
+              "detail": "Atomic Models & Line Spectra"
+            },
+            {
+              "detail_id": "a5fcdb51-cf35-4a8c-a6aa-04dbcfeff4bb",
+              "detail": "Radioactive Decay & Half-Life"
+            },
+            {
+              "detail_id": "2255d81d-b0e4-4a4c-9083-ca75dda0f6bb",
+              "detail": "Binding Energy"
+            },
+            {
+              "detail_id": "7743dd24-a1ce-42cc-b2a7-25e63a563ec9",
+              "detail": "Fission & Fusion"
+            }
+          ]
+        },
+        {
+          "topic_id": "1587d540-7103-4826-8028-573bac646635",
+          "topic": "Quantum States",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "e5797f7e-11f6-4427-8ebb-8b49ebed98ee",
+              "detail": "Wavefunctions"
+            },
+            {
+              "detail_id": "a52ae58e-c596-48c0-afa6-3bfa14f491eb",
+              "detail": "Normalization"
+            },
+            {
+              "detail_id": "72a809a1-768c-4978-8e66-d053be9fe24d",
+              "detail": "Superposition"
+            },
+            {
+              "detail_id": "0b810aef-4e89-4d45-a74c-6b2348289bfd",
+              "detail": "Born Rule"
+            }
+          ]
+        },
+        {
+          "topic_id": "3bb96115-8f93-4c82-a816-7e0b2de67069",
+          "topic": "Observables & Measurement",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "21297de0-5390-4c11-bc07-8214344d15e9",
+              "detail": "Operators"
+            },
+            {
+              "detail_id": "070c5b0a-2e57-45f0-ad16-7ec8f3cd95fa",
+              "detail": "Eigenvalues & Eigenstates"
+            },
+            {
+              "detail_id": "a69dd021-feaf-45d3-a5f9-3387717c5fb5",
+              "detail": "Expectation Values"
+            },
+            {
+              "detail_id": "de5d3361-0e72-4df5-a366-35460d6f0ac6",
+              "detail": "Commutators & Uncertainty"
+            }
+          ]
+        },
+        {
+          "topic_id": "77203c4e-0cb2-4d51-9b3e-8307d2c37d36",
+          "topic": "Schrödinger Equation",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "9b149c1d-e97e-4d4b-bf6c-fef817ccf872",
+              "detail": "Time-Dependent Equation"
+            },
+            {
+              "detail_id": "14aaaf58-030d-4b56-b359-49c618c0bc25",
+              "detail": "Stationary States"
+            },
+            {
+              "detail_id": "2fa3e3ae-7474-4d6a-9af5-203566abd0c7",
+              "detail": "Time Evolution"
+            }
+          ]
+        },
+        {
+          "topic_id": "8e11bb9b-8440-41a6-9479-32ff05186c75",
+          "topic": "Potential Wells & Barriers",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "96eb9fea-1f8d-43e4-8436-ba5a9986ae76",
+              "detail": "Infinite & Finite Wells"
+            },
+            {
+              "detail_id": "50c3dc50-5ddc-4d6f-9da1-015426583966",
+              "detail": "Bound & Scattering States"
+            },
+            {
+              "detail_id": "85c1e641-3ea0-49f2-8cbe-a6602dd79a2d",
+              "detail": "Tunneling"
+            }
+          ]
+        },
+        {
+          "topic_id": "38fd7364-7bc3-4972-86f9-018c7e5af6ea",
+          "topic": "Harmonic Oscillator",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "0dd393e6-63ac-417c-9d36-19d677a92f26",
+              "detail": "Quantized Energy Levels"
+            },
+            {
+              "detail_id": "6fbdcf4f-2c11-4a5c-b6d2-5c88d61b4297",
+              "detail": "Zero-Point Energy"
+            },
+            {
+              "detail_id": "bfeaf109-d10b-428c-a27e-060cb29b9918",
+              "detail": "Ladder Operators"
+            }
+          ]
+        },
+        {
+          "topic_id": "fcff04c1-28d2-485f-b293-3a9e13365168",
+          "topic": "Angular Momentum & Spin",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "7b4147df-8ca9-4517-9479-c70cf07be675",
+              "detail": "Orbital Angular Momentum"
+            },
+            {
+              "detail_id": "c16a8f43-739e-4aa2-bbde-658a681fcbfa",
+              "detail": "Spin-1/2"
+            },
+            {
+              "detail_id": "b051e7be-2581-4504-a7f8-c36903211c7a",
+              "detail": "Spin Measurements"
+            }
+          ]
+        },
+        {
+          "topic_id": "4453cf09-26ac-4d18-b203-0f0f5fb4a473",
+          "topic": "Hydrogen Atom",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "5bcd8201-ff80-4edb-a187-ab38cb913cdb",
+              "detail": "Central Potentials"
+            },
+            {
+              "detail_id": "1100c051-be7c-48a5-ba03-0089b2cb27a7",
+              "detail": "Quantum Numbers"
+            },
+            {
+              "detail_id": "c89c6fa8-c92f-4195-8290-4f9080ee7874",
+              "detail": "Orbitals"
+            },
+            {
+              "detail_id": "ef389d22-27d6-4d20-b917-31fc03633b28",
+              "detail": "Energy Levels"
+            }
+          ]
+        },
+        {
+          "topic_id": "3dc61b9d-b3e5-4082-bf94-809f25413e23",
+          "topic": "Composite Systems",
+          "level": 3,
+          "details": [
+            {
+              "detail_id": "c0d9fd2f-c642-44f8-87ff-d9df1790ff7f",
+              "detail": "Tensor Products"
+            },
+            {
+              "detail_id": "62377157-1d38-4b16-bf32-dd1d5ac0eb85",
+              "detail": "Entanglement"
+            },
+            {
+              "detail_id": "4f10c6cb-9e51-4260-86ad-038ebc953e17",
+              "detail": "Identical Particles"
+            },
+            {
+              "detail_id": "16197536-ca05-48a3-9233-0db8bf1448de",
+              "detail": "Pauli Exclusion Principle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "5c8ecf95-7e03-4e10-89be-b40e7e2fe997",
+      "section": "Data Structures",
+      "topics": [
+        {
+          "topic_id": "afd9bb88-9c70-410c-8053-dc7b84225fc2",
+          "topic": "Arrays",
+          "level": 1,
+          "details": []
+        },
+        {
+          "topic_id": "aa459d00-594d-4ee4-874f-0ab107c5d97d",
+          "topic": "Matrices",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "42e6dafb-4a15-47a2-b723-1059e11163d4",
+              "detail": "Matrix Addition"
+            },
+            {
+              "detail_id": "9f0e9a60-f454-41e5-9905-66d83c2cb6f3",
+              "detail": "Matrix Multiplication"
+            },
+            {
+              "detail_id": "808f6bfe-1d36-4532-a5a4-1276e2d3d68d",
+              "detail": "Inverse: Gauss–Jordan Elimination"
+            },
+            {
+              "detail_id": "1d89de38-96e9-4475-8ea7-72e7ecc01827",
+              "detail": "Inverse: Adjugate Method"
+            },
+            {
+              "detail_id": "db0b3334-0363-4f6c-a312-870a2c091df7",
+              "detail": "Cramer's Rule"
+            },
+            {
+              "detail_id": "9719809e-2a10-4fbb-bedd-de7696e434fa",
+              "detail": "Matrix Representations of Transformations"
+            }
+          ]
+        },
+        {
+          "topic_id": "a370aca6-9f47-4ebd-b956-45ba7ede4623",
+          "topic": "Stacks & Queues",
+          "level": 1,
+          "details": []
+        },
+        {
+          "topic_id": "1d47f8bd-7d95-4467-8ff6-a45950905c63",
+          "topic": "Maps",
+          "level": 1,
+          "details": []
+        },
+        {
+          "topic_id": "0ca5c5db-1485-44e4-ba5f-db926984690d",
+          "topic": "Trees",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "e9c9f475-3e36-4b80-a3fc-86025df24735",
+              "detail": "Root, Parent, Child"
+            },
+            {
+              "detail_id": "f3da98d2-cf22-4732-990d-8717c4e4045d",
+              "detail": "Binary Tree"
+            }
+          ]
+        },
+        {
+          "topic_id": "8dac5164-d563-4d23-b76a-e5326a6aba74",
+          "topic": "Heaps",
+          "level": 1,
+          "details": []
+        },
+        {
+          "topic_id": "55ac4980-77bc-412d-989d-88d88d6f0967",
+          "topic": "Graphs",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "fd3b29a7-2c49-49ed-8350-e17cc0b24d31",
+              "detail": "Vertices & Edges"
+            },
+            {
+              "detail_id": "4431d1ff-345d-4f08-8f71-b712ab9a12ed",
+              "detail": "Directed & Undirected Graphs"
+            },
+            {
+              "detail_id": "dc653f97-0c72-4155-a509-87c429067eeb",
+              "detail": "Degree & Handshaking Lemma"
+            },
+            {
+              "detail_id": "655a539e-7f39-4874-8302-88585c2bdfd7",
+              "detail": "Walks, Trails, Paths & Cycles"
+            },
+            {
+              "detail_id": "30a18544-215f-4586-b9e1-616056fd06bc",
+              "detail": "Connectivity & Components"
+            },
+            {
+              "detail_id": "4246c336-7074-4033-b251-6094185a18d7",
+              "detail": "Subgraphs & Graph Isomorphism"
+            },
+            {
+              "detail_id": "0b2d6bc1-3d69-47c6-9fc3-468a6089c62b",
+              "detail": "Complete & Bipartite Graphs"
+            },
+            {
+              "detail_id": "b20c672e-e1b6-4ee2-8fad-ea28f2c494c8",
+              "detail": "Trees, Forests & Spanning Trees"
+            },
+            {
+              "detail_id": "093ab076-592c-4b58-8651-c6b1ae4910f1",
+              "detail": "Eulerian Trails & Circuits"
+            },
+            {
+              "detail_id": "9956cad2-a960-4e40-80d3-53347a03c4a7",
+              "detail": "Hamiltonian Paths & Cycles"
+            },
+            {
+              "detail_id": "e0f165be-7409-40cc-b96a-3470894aa083",
+              "detail": "Planar Graphs & Euler’s Formula"
+            },
+            {
+              "detail_id": "971680c8-d05a-4da0-9c90-6837e21c46ff",
+              "detail": "Graph Coloring"
+            },
+            {
+              "detail_id": "245997c7-027f-4382-8e12-20cf55566329",
+              "detail": "Adjacency Lists"
+            },
+            {
+              "detail_id": "4014e485-e101-4b84-bb60-9eb26e4512e1",
+              "detail": "Adjacency Matrices"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "701fd8d4-94dc-4118-ad10-fb0b80c6ef90",
+      "section": "Algorithms",
+      "topics": [
+        {
+          "topic_id": "fd000466-9ac0-4298-bd1a-03c29ca3f6de",
+          "topic": "Complexity",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "f14b2734-6d9d-4730-af12-f97d62a546ad",
+              "detail": "Big-O notation"
+            },
+            {
+              "detail_id": "41c1e8d7-6600-4826-8616-7407d89a2507",
+              "detail": "Time complexity"
+            },
+            {
+              "detail_id": "d59be472-8e36-42a2-a25d-c54633bc6fb5",
+              "detail": "Space complexity"
+            }
+          ]
+        },
+        {
+          "topic_id": "a98cf62a-5250-41f8-b64a-4d8a8daf37aa",
+          "topic": "Recursion",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "98ba99d0-7654-470b-a0cd-100256100d2e",
+              "detail": "Base Case"
+            },
+            {
+              "detail_id": "70451ca3-4a04-43b5-8272-31cf301487cb",
+              "detail": "Recursive Step"
+            },
+            {
+              "detail_id": "1af33113-a13a-4c97-9731-8f2faea1ff1e",
+              "detail": "Call Stack"
+            }
+          ]
+        },
+        {
+          "topic_id": "e3c59650-f5d8-4b3d-8639-a08993ea7757",
+          "topic": "Search",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "31dbb177-1f2f-4561-9168-7920d5182a1a",
+              "detail": "Linear search"
+            },
+            {
+              "detail_id": "39416d0f-ad6d-4421-a0c8-6affb1a4cdb5",
+              "detail": "Binary search"
+            },
+            {
+              "detail_id": "486c4396-38c5-4b7c-b750-0c3dfa759160",
+              "detail": "Depth-first search (DFS)"
+            },
+            {
+              "detail_id": "8a46d54a-3e95-4a0f-8a87-617688c8f06a",
+              "detail": "Breadth-first search (BFS)"
+            }
+          ]
+        },
+        {
+          "topic_id": "57d2605c-2037-43c2-a792-7a943acaf8a0",
+          "topic": "Sort",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "41bcce76-f23e-4f5f-be2b-51692a70c1e1",
+              "detail": "Bubble sort"
+            },
+            {
+              "detail_id": "333bc5d8-809d-41cb-816d-b2e072a193ff",
+              "detail": "Selection sort"
+            },
+            {
+              "detail_id": "ca84dfdc-7f27-47ad-836b-39939ef640ad",
+              "detail": "Insertion sort"
+            },
+            {
+              "detail_id": "016cbf44-2be0-4e0c-b1b3-8403f069aff9",
+              "detail": "Merge sort"
+            },
+            {
+              "detail_id": "9a2bea42-0812-4f6d-9e81-520ed4f6ab13",
+              "detail": "Quicksort"
+            },
+            {
+              "detail_id": "69751986-8cd8-4180-b770-c9f82a05b512",
+              "detail": "Heapsort"
+            },
+            {
+              "detail_id": "e3dd7cbd-6ed4-40ed-9f91-a768ab5a6689",
+              "detail": "Counting sort"
+            },
+            {
+              "detail_id": "f96a55ca-5e5e-4a74-968c-ccb32bd783ed",
+              "detail": "Radix sort"
+            },
+            {
+              "detail_id": "dfd7d676-fae8-4a12-864a-7f7ccf5b4f06",
+              "detail": "Bucket sort"
+            }
+          ]
+        },
+        {
+          "topic_id": "fffba4da-ae36-4b73-8f6d-db1a1d09394b",
+          "topic": "Strings",
+          "level": 1,
+          "details": []
+        },
+        {
+          "topic_id": "5f9c83de-65bb-4f1f-bff2-6bf20c257a58",
+          "topic": "Divide & Conquer",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "224fa967-c1bb-466f-bb31-f869629bd539",
+              "detail": "Divide"
+            },
+            {
+              "detail_id": "71297745-5a4d-4838-8e66-c297581924bc",
+              "detail": "Solve Subproblems"
+            },
+            {
+              "detail_id": "9bcf9fe6-9283-4a3d-b58f-32741d931b89",
+              "detail": "Combine"
+            }
+          ]
+        },
+        {
+          "topic_id": "ad2c2805-646c-48c6-967f-93443dd4617b",
+          "topic": "Greedy",
+          "level": 2,
+          "details": []
+        },
+        {
+          "topic_id": "f59bd702-8169-47bb-8d53-e47676c03491",
+          "topic": "Backtracking",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "2479de24-e192-43f2-862d-1bb1c348585e",
+              "detail": "Choice"
+            },
+            {
+              "detail_id": "8b0d549c-a394-482c-899e-e77e2696b291",
+              "detail": "Constraints"
+            },
+            {
+              "detail_id": "4be2ac46-b980-4b88-a780-d2199461f39e",
+              "detail": "Undo"
+            },
+            {
+              "detail_id": "08be4f46-35d6-4555-a4a6-9d0c2f2e85ff",
+              "detail": "Pruning"
+            }
+          ]
+        },
+        {
+          "topic_id": "1a09bed7-d6d9-401e-b32f-907b4c1e97b6",
+          "topic": "Dynamic Programming",
+          "level": 2,
+          "details": [
+            {
+              "detail_id": "f8af09d6-e7c3-47af-9962-6432abc25513",
+              "detail": "States"
+            },
+            {
+              "detail_id": "de69e3db-a8b2-4ac1-9528-66271f25d705",
+              "detail": "Transitions"
+            },
+            {
+              "detail_id": "e5158141-b907-42cc-9df2-da00c2236404",
+              "detail": "Base Cases"
+            },
+            {
+              "detail_id": "490bd95c-3b54-4105-b2c2-6493333a91b0",
+              "detail": "Memoization"
+            },
+            {
+              "detail_id": "791d0660-4c0d-4cb6-87cf-ab62efb2d2fb",
+              "detail": "Tabulation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "e90a3b9c-9638-4f20-864f-40debc1e4db7",
+      "section": "C++",
+      "topics": [
+        {
+          "topic_id": "01b14b75-e050-460a-b3a0-a3ed4e127e61",
+          "topic": "Variables & Types",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "9c674766-a6c7-4cc5-a21d-705c185fbfe4",
+              "detail": "Integers"
+            },
+            {
+              "detail_id": "baff7902-0108-47d6-9c84-ba2c4cf237cc",
+              "detail": "Floating Point"
+            },
+            {
+              "detail_id": "7da2e034-5fb5-45c6-b262-5d3fe31f49c8",
+              "detail": "Booleans"
+            },
+            {
+              "detail_id": "e1cd630f-8130-4c82-8435-a8a26767af31",
+              "detail": "Characters"
+            },
+            {
+              "detail_id": "343d407a-051c-48d9-a075-528de55a57a5",
+              "detail": "Constants"
+            }
+          ]
+        },
+        {
+          "topic_id": "9425424d-d206-4c34-b81f-e09dab58b2d3",
+          "topic": "Input & Output",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "5a16ffac-24f9-4545-bb61-99a19d335d26",
+              "detail": "Standard Input"
+            },
+            {
+              "detail_id": "cb42b567-b6dd-4667-bbe5-2e5747443264",
+              "detail": "Standard Output"
+            }
+          ]
+        },
+        {
+          "topic_id": "b5d7f3ee-2dad-4966-a5f2-262b616b6827",
+          "topic": "Operators",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "cc74f5cc-1816-4429-b1eb-c34040ff470a",
+              "detail": "Arithmetic"
+            },
+            {
+              "detail_id": "8d3e152c-4e55-4476-a1cc-e446da83d56a",
+              "detail": "Comparison"
+            },
+            {
+              "detail_id": "82ae071e-2a06-4a42-bdc5-7739db1260fb",
+              "detail": "Logical"
+            },
+            {
+              "detail_id": "e298568b-b322-49b8-9c9b-7b78c6eea8f7",
+              "detail": "Assignment"
+            }
+          ]
+        },
+        {
+          "topic_id": "e78e0697-379a-4c6f-a198-acdc6552c80d",
+          "topic": "Control Flow",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "0401227c-6572-4105-b290-f88932968511",
+              "detail": "Conditionals"
+            },
+            {
+              "detail_id": "c64071eb-0024-4cdd-b523-1eadfe7ee4a7",
+              "detail": "For Loops"
+            },
+            {
+              "detail_id": "3cc41a57-cc25-4f5e-b1a4-5ac0c7e9207f",
+              "detail": "While Loops"
+            },
+            {
+              "detail_id": "11be4919-20da-4ebe-a4e9-79fa3a16f5c2",
+              "detail": "Break & Continue"
+            }
+          ]
+        },
+        {
+          "topic_id": "bdde8eb0-f44a-49b1-ab7e-f919e42b24ac",
+          "topic": "Functions",
+          "level": 1,
+          "details": [
+            {
+              "detail_id": "524ae0df-902f-4855-8541-1efa8c2bf0e0",
+              "detail": "Parameters"
+            },
+            {
+              "detail_id": "dcd2c6b0-a1c6-43ac-9b29-5f3370333b54",
+              "detail": "Return Values"
+            },
+            {
+              "detail_id": "b1be7e59-8549-47ff-adec-534a10089f7e",
+              "detail": "Scope"
+            },
+            {
+              "detail_id": "93006315-843a-4b2b-96d3-99bb9a2ccd92",
+              "detail": "Pass by Value"
+            },
+            {
+              "detail_id": "95191a19-797e-4071-8c02-5887f538810f",
+              "detail": "Pass by Reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "852a7f4a-f0c8-4cc6-87e0-4dd4dded2914",
+      "section": "Hardware",
+      "topics": []
+    }
+  ]
+}

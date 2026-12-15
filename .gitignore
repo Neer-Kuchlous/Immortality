@@ -1,0 +1,30 @@
+# Allow-list: only the project setup is tracked. Content (content.db, document
+# sources, PDFs, photos, videos, Source/, Workspace/), caches, logs and .venv stay local.
+/*
+!/.gitignore
+!/AGENTS.md
+
+!/App/
+/App/*
+!/App/Source/
+!/App/Tests/
+
+!/Immortality.app/
+/Immortality.app/*
+!/Immortality.app/Contents/
+/Immortality.app/Contents/*
+!/Immortality.app/Contents/Info.plist
+
+!/Data/
+/Data/*
+!/Data/.org/
+!/Data/template/
+!/Data/scripts/
+/Data/scripts/temp/*
+!/Data/db/
+/Data/db/*
+!/Data/db/schema.sql
+!/Data/db/migrations/
+
+__pycache__/
+.DS_Store

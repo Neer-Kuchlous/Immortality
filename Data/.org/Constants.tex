@@ -1,0 +1,16 @@
+% Permanent public constant names and fallback values. Load before the class.
+% Lines marked project-default may be set in projects.constants_json as plain text.
+% ProjectName comes from projects.name; DocumentVersion from the file row.
+% Drafts/unregistered files use the version fallback. DocumentName stays in TeX.
+% ProjectConstants.tex is generated per build; never maintain it by hand.
+\ifdefined\ImmortalityConstantsLoaded\expandafter\endinput\fi
+\providecommand{\ImmortalityConstantsLoaded}{}
+\providecommand{\AuthorEnglishName}{Neer Kuchlous} % project-default
+\providecommand{\AuthorChineseName}{库逸豪} % project-default
+\providecommand{\ChineseFontFile}{FandolSong-Regular.otf} % project-default
+\providecommand{\DocumentAuthors}{\ifdefined\signature\signature\else\AuthorEnglishName\fi} % project-default
+\providecommand{\ProjectName}{}
+\providecommand{\DocumentName}{}
+\providecommand{\DocumentVersion}{1.0}
+\InputIfFileExists{ProjectConstants.tex}{}{}
+\endinput

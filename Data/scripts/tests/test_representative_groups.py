@@ -17,8 +17,6 @@ class RepresentativeGroupTests(unittest.TestCase):
         self.addCleanup(self.db.close)
         self.db.execute('PRAGMA foreign_keys=ON')
         self.db.executescript((DATA / 'db/schema.sql').read_text())
-        if not self.db.execute("SELECT 1 FROM sqlite_master WHERE name='representative_groups'").fetchone():
-            self.db.executescript((DATA / 'db/migrations/015_representative_groups.sql').read_text())
         # Curriculum labels live in Data/.org/buckets.json (schema 35); tiers are shape-checked only.
         self.db.execute('INSERT INTO nuggets(nugget_id,name,type,body) VALUES(?,?,?,?)', (uid(1), 'Representative', 'problem', 'Body'))
         self.db.execute('INSERT INTO solutions(solution_id,problem_id,name,body) VALUES(?,?,?,?)', (uid(2), uid(1), 'Solution', 'Body'))

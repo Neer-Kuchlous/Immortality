@@ -1,5 +1,4 @@
 """manim_modules kind rules, scene module selection, and immortality.py export."""
-import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -20,12 +19,14 @@ SEG = '00000000-0000-0000-0000-000000000004'
 OTHER = '00000000-0000-0000-0000-000000000005'
 
 
-def migration():
-    path = catalog.DATA / 'db/migrations/026_manim_module_kinds.py'
-    spec = importlib.util.spec_from_file_location('m026', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return [s for s in module.split(module.DDL) if not s.startswith('DROP') and not s.startswith('PRAGMA')]
+def schema_ddl(table):
+    """Final DDL for one table (with its indexes and triggers) from Data/db/schema.sql."""
+    full = sqlite3.connect(':memory:')
+    full.executescript((catalog.DATA / 'db/schema.sql').read_text())
+    rows = full.execute("SELECT sql FROM sqlite_master WHERE tbl_name=? AND sql IS NOT NULL "
+                        "ORDER BY type='table' DESC, type='index' DESC", (table,)).fetchall()
+    full.close()
+    return [r[0] for r in rows]
 
 
 class ManimModuleTests(unittest.TestCase):
@@ -37,8 +38,8 @@ class ManimModuleTests(unittest.TestCase):
         self.db.row_factory = sqlite3.Row
         self.db.execute('PRAGMA foreign_keys=ON')
         self.db.executescript(catalog.registry_sql())
-        for statement in migration():  # schema 32 merged the logs into changelog
-            self.db.execute(statement.replace('catalog_changelog', 'changelog'))
+        for statement in schema_ddl('manim_modules'):
+            self.db.execute(statement)
         self.db.commit()
 
     def tearDown(self):

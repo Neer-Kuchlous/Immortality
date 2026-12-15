@@ -24,7 +24,6 @@
 !/Data/db/
 /Data/db/*
 !/Data/db/schema.sql
-!/Data/db/migrations/
 
 __pycache__/
 .DS_Store

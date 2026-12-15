@@ -16,6 +16,16 @@ C='00000000-0000-0000-0000-000000000003'
 D='00000000-0000-0000-0000-000000000004'
 
 
+def schema_ddl(table):
+    """Final DDL for one table (with its indexes and triggers) from Data/db/schema.sql."""
+    full = sqlite3.connect(':memory:')
+    full.executescript((catalog.DATA / 'db/schema.sql').read_text())
+    rows = full.execute("SELECT sql FROM sqlite_master WHERE tbl_name=? AND sql IS NOT NULL "
+                        "ORDER BY type='table' DESC, type='index' DESC", (table,)).fetchall()
+    full.close()
+    return [r[0] for r in rows]
+
+
 class TemplateTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()
@@ -25,8 +35,8 @@ class TemplateTests(unittest.TestCase):
         self.db.row_factory=sqlite3.Row
         self.db.execute('PRAGMA foreign_keys=ON')
         self.db.executescript(catalog.registry_sql())
-        self.db.executescript((catalog.DATA/'db/migrations/006_template_modules.sql').read_text()
-                              .replace('catalog_changelog','changelog'))  # schema 32 merged the logs
+        for statement in schema_ddl('template_modules'):
+            self.db.execute(statement)
 
     def tearDown(self):
         self.db.close(); self.temp.cleanup()

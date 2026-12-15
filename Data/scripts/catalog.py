@@ -76,7 +76,7 @@ BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;''']
     return '\n'.join(pieces)
 
 
-# The merged, size-capped history log (schema 32): see Data/db/migrations/032_changelog_retention.py.
+# The merged, size-capped history log (schema 32).
 CHANGELOG_SQL = '''CREATE TABLE changelog (
     change_id INTEGER PRIMARY KEY AUTOINCREMENT,
     occurred_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),

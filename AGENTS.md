@@ -24,8 +24,8 @@ The project folder is the GitHub repository `Neer-Kuchlous/Immortality`
 (public). `.gitignore` is an allow-list: only `AGENTS.md`, `App/Source`,
 `App/Tests`, the app's `Info.plist`, `Data/.org`, `Data/template`,
 `Data/scripts` (not `temp/`) and `Data/db/schema.sql` are tracked. Content
-(`content.db`, `Data/tex`, PDFs, photos, videos, `Source/`, `Workspace/`) stays
-local. Commit or push only when asked.
+(`content.db`, `Data/tex`, PDFs, photos, videos, `Source/`, `Workspace/`) and
+`notes.md` stay local. Commit or push only when asked.
 
 ## Folders
 
@@ -227,44 +227,12 @@ Tables:
 Link paths are relative, slash-delimited, with a trailing slash (`''`, `3/`,
 `A/3/`); no leading slash, empty, `.` or `..` segments.
 
-### Book and competition content
+The sources of all imported collections were deleted: the database is the only
+copy of its content.
 
-- **Book paths:** `<ch> <chapter title>/<sec> <section title>/<Kind> <number>/`,
-  e.g. `1 Counting Is Arithmetic/1.2 Counting Lists/Example 1.1/`. End-of-chapter
-  groups replace the section segment (`Review Problems`, `Challenge Problems`).
-  Kinds are the book's own. A `/` in a title becomes ` - `; TeX in titles is
-  written in plain Unicode. The problem name is the last segment; solutions are
-  `<problem name> — Solution` (`— Solution N` for extra methods).
-- **Bodies:** LaTeX; diagrams after the text in
-  `\begin{center}\n\diagram{uuid}\n\end{center}`; only numbered `Figure N.M:`
-  captions are shown (all captions are kept as the diagram `name`). A worked
-  solution ends with `\textbf{Answer:} $\boxed{...}$.` when there is a short
-  answer. Bodies are macro arguments: no `verbatim`; CJK text does not render.
-- **Competitions:** one solution row per method; statement changes and
-  editorial corrections are labeled in the body; competition figures are
-  embedded as Asymptote, never replaced by a link; citations use stable public
-  HTTPS URLs, never local files.
-- Sources for all imported collections were deleted: **the database is the only
-  copy**. Edit live records and recompile affected documents by UUID.
-- A problem already in the database (competition or book) is linked to a new
-  book rather than duplicated.
-
-### Representative groups and curriculum
-
-- `representative_groups(group_id, rep_sol_id, "primary", secondary, tertiary,
-  description)`; `representative_group_members(group_id, sol_id)` links groups
-  to `raw_solutions`. Tiers are JSON arrays of
-  `{section_id, topics: [{topic_id, detail_ids: [...]}]}` using IDs from
-  `Data/.org/buckets.json` (not checked by the database; take them from the
-  file). Group solutions by core reasoning; use the closest available labels
-  rather than deferring. Representatives are null until chosen.
-- `Data/.org/buckets.json` is the curriculum: sections → topics (with `level`
-  1–3) → details, order is meaning, UUIDs never change or get reused. Edit it
-  directly (valid two-space-indented JSON); check no group uses an entry before
-  removing it. Keep the Notes Curriculum Outline/Chart documents in step by hand.
-- NEOPS worksheets allocate groups by primary topic (see Notes / Curriculum /
-  Groups). Groups are delimited by `BEGIN/END NEOPS GROUP` comments; move whole
-  blocks in both variants together.
+**Before adding, importing, editing or classifying problems, solutions, books,
+competitions, representative groups, curriculum entries or NEOPS worksheets,
+read `notes.md`** (content conventions; local only, not in git).
 
 ## Project catalog and app
 
@@ -311,7 +279,3 @@ Make the smallest change that completes the request. Preserve mathematical
 wording, proofs, formatting and existing draft edits unless asked to revise
 them. Don't introduce shared abstractions (e.g. a common `Structure.tex`)
 without a request. Report what changed and any real limitation concisely.
-
-Notes subject folders: IMO (Combinatorics, Algebra, Geometry, Number Theory),
-IOI (Data, Graphs), IPhO (Structures, Vector), Ref (Basics, Glossary,
-Analysis); root topics Puzzles, Algebra 1, Algebra 2.

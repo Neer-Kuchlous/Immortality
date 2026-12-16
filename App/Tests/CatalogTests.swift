@@ -10,7 +10,7 @@ struct CatalogTests {
         precondition(projects.count == 5)
         let notes = projects.first { $0.name == "Notes" }!
         let other = projects.first { $0.name == "Research" }!
-        precondition(notes.fields.count == 2 && other.fields.count == 3)
+        precondition(notes.topics[0].fields.count == 2 && other.topics[0].fields.count == 3)
         precondition(notes.topics.count == 1 && other.topics.count == 1)
         let tree = LibraryNode.tree(notes.topics)
         precondition(tree.count == 1 && tree[0].topic == nil && tree[0].name == "IMO")
@@ -19,41 +19,36 @@ struct CatalogTests {
         let suite = "Immortality.tests." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
-        let nullable = projects.first { $0.name == "Nullable" }!
+        // One project mixes archetypes: each row shows its own archetype's buttons.
+        let mixed = projects.first { $0.name == "Mixed" }!
         let variants = Backend(data: data, defaults: defaults, autoRefresh: false)
-        variants.selectProject(nullable.id)
+        variants.selectProject(mixed.id)
         let algebra = variants.selectedTopic!
-        precondition(algebra.name == "Algebra" && variants.fields(for: algebra).count == 2)
-        variants.cycle(nullable.fields[1], for: algebra)
-        precondition(variants.values(for: algebra)["field_2"] == "Solution")
-        variants.cycle(nullable.fields[0], for: algebra)
-        precondition(variants.values(for: algebra) == ["field_1": "Exercise"])
-        precondition(variants.fields(for: algebra).map(\.name) == ["field_1"])
-        precondition(variants.selectedFile != nil && variants.selectionDescription(for: algebra) == "Exercise")
-        variants.cycle(nullable.fields[1], for: algebra) // Hidden fields cannot be cycled.
-        precondition(variants.values(for: algebra) == ["field_1": "Exercise"])
+        precondition(algebra.name == "Algebra" && variants.fields(for: algebra).map(\.name) == ["Kind", "Part"])
+        variants.cycle(algebra.fields[1], for: algebra)
+        precondition(variants.values(for: algebra) == ["Kind": "Derivation", "Part": "Solution"] && variants.selectedFile != nil)
+        variants.cycle(algebra.fields[0], for: algebra)
+        precondition(variants.values(for: algebra) == ["Kind": "Exercise", "Part": "Solution"])
+        precondition(variants.selectedFile == nil) // Missing combinations still work.
+        variants.cycle(algebra.fields[1], for: algebra)
+        precondition(variants.values(for: algebra) == ["Kind": "Exercise", "Part": "Main"] && variants.selectedFile != nil)
+        precondition(variants.selectionDescription(for: algebra) == "Exercise · Main")
         variants.refresh()
-        precondition(variants.values(for: algebra) == ["field_1": "Exercise"])
-        variants.cycle(nullable.fields[0], for: algebra)
-        precondition(variants.values(for: algebra) == ["field_1": "LongList"])
-        variants.cycle(nullable.fields[0], for: algebra)
-        precondition(variants.selectedFile == nil) // Missing enum combinations still work.
-        variants.cycle(nullable.fields[0], for: algebra)
-        precondition(variants.values(for: algebra) == ["field_1": "Derivation", "field_2": "Solution"])
-        let standalone = nullable.topics.first { $0.name == "Standalone" }!
+        precondition(variants.values(for: algebra) == ["Kind": "Exercise", "Part": "Main"])
+        let single = mixed.topics.first { $0.name == "Single" }!
+        precondition(variants.fields(for: single).map(\.name) == ["Part"])
+        variants.cycle(single.fields[0], for: single)
+        precondition(variants.values(for: single) == ["Part": "Solution"] && variants.selectedFile != nil)
+        let standalone = mixed.topics.first { $0.name == "Standalone" }!
         variants.selectedID = standalone.id
         precondition(variants.values(for: standalone).isEmpty && variants.fields(for: standalone).isEmpty)
         precondition(variants.selectedFile != nil && variants.selectionDescription(for: standalone).isEmpty)
         let reopened = Backend(data: data, defaults: defaults, autoRefresh: false)
-        reopened.selectProject(nullable.id)
+        reopened.selectProject(mixed.id)
         precondition(reopened.selectedID == standalone.id && reopened.selectedFile != nil)
-        let firstNull = nullable.topics.first { $0.name == "First null" }!
-        variants.selectedID = firstNull.id
-        precondition(variants.fields(for: firstNull).map(\.name) == ["field_2"])
-        variants.cycle(nullable.fields[1], for: firstNull)
-        precondition(variants.values(for: firstNull) == ["field_2": "Solution"])
+        precondition(reopened.values(for: algebra) == ["Kind": "Exercise", "Part": "Main"])
         let optimization = projects.first { $0.name == "Optimization" }!
-        precondition(optimization.fields.isEmpty)
+        precondition(optimization.topics[0].fields.isEmpty)
         let vessel = Backend(data: data, defaults: defaults, autoRefresh: false)
         vessel.selectProject(optimization.id)
         precondition(vessel.values(for: vessel.selectedTopic!).isEmpty)
@@ -100,7 +95,7 @@ struct CatalogTests {
         try (raw + "% edited\n").write(to: mainSource, atomically: true, encoding: .utf8)
         try backend.copySource(to: clipboard)
         precondition(clipboard.string(forType: .string) == raw + "% edited\n")
-        backend.cycle(notes.fields[1], for: topic)
+        backend.cycle(topic.fields[1], for: topic)
         precondition(backend.selectedFile != nil && backend.document == nil)
         let solutionSource = sources.appendingPathComponent("\(backend.selectedFile!.id).tex")
         precondition(solutionSource != mainSource)
@@ -111,15 +106,15 @@ struct CatalogTests {
         try FileManager.default.removeItem(at: solutionSource)
         do { try backend.copySource(to: clipboard); preconditionFailure("Copied a missing source") } catch {}
         precondition(clipboard.string(forType: .string) == solutionText && backend.error == nil)
-        backend.cycle(notes.fields[1], for: topic) // Restore the original main variant.
-        backend.cycle(notes.fields[0], for: topic)
-        precondition(backend.values(for: topic)["field_1"] == "Exercise")
+        backend.cycle(topic.fields[1], for: topic) // Restore the original main variant.
+        backend.cycle(topic.fields[0], for: topic)
+        precondition(backend.values(for: topic)["Kind"] == "Exercise")
         precondition(backend.selectedFile == nil && backend.document == nil && backend.error == nil)
         precondition(backend.emptyTitle == "No file for this combination")
-        backend.cycle(notes.fields[1], for: topic)
-        precondition(backend.values(for: topic)["field_2"] == "Solution")
+        backend.cycle(topic.fields[1], for: topic)
+        precondition(backend.values(for: topic)["Part"] == "Solution")
         backend.refresh()
-        precondition(backend.values(for: topic)["field_1"] == "Exercise")
+        precondition(backend.values(for: topic)["Kind"] == "Exercise")
         backend.toggleFolder("folder:IMO")
         let expanded = backend.expandedFolders
         backend.selectProject(other.id)
@@ -127,27 +122,27 @@ struct CatalogTests {
         let research = Backend(data: data, defaults: defaults, autoRefresh: false)
         precondition(research.selectedProjectID == nil)
         research.selectProject(other.id)
-        precondition(research.selectedProject!.fields.count == 3)
-        research.cycle(other.fields[2], for: research.selectedTopic!)
+        precondition(research.selectedTopic!.fields.count == 3)
+        research.cycle(research.selectedTopic!.fields[2], for: research.selectedTopic!)
         backend.refresh()
         precondition(backend.expandedFolders == expanded)
-        precondition(backend.values(for: topic)["field_1"] == "Exercise")
+        precondition(backend.values(for: topic)["Kind"] == "Exercise")
         let restored = Backend(data: data, defaults: defaults, autoRefresh: false)
         precondition(restored.selectedProjectID == nil && restored.document == nil)
         restored.selectProject(notes.id)
         precondition(restored.selectedProjectID == notes.id && restored.selectedID == topic.id)
-        precondition(restored.values(for: topic)["field_2"] == "Solution")
+        precondition(restored.values(for: topic)["Part"] == "Solution")
         precondition(restored.expandedFolders == expanded)
-        for _ in 0..<3 { restored.cycle(notes.fields[0], for: topic) }
-        precondition(backend.values(for: topic)["field_1"] == "Exercise") // Same-project windows are independent.
+        for _ in 0..<3 { restored.cycle(topic.fields[0], for: topic) }
+        precondition(backend.values(for: topic)["Kind"] == "Exercise") // Same-project windows are independent.
         let researchRestored = Backend(data: data, defaults: defaults, autoRefresh: false)
         researchRestored.selectProject(other.id)
-        precondition(researchRestored.values(for: researchRestored.selectedTopic!)["field_3"] == "Last")
-        precondition(restored.values(for: topic)["field_1"] == "Derivation")
+        precondition(researchRestored.values(for: researchRestored.selectedTopic!)["Order"] == "Last")
+        precondition(restored.values(for: topic)["Kind"] == "Derivation")
         precondition(restored.selectedFile != nil && restored.document == nil)
         precondition(restored.emptyTitle == "Document not available yet")
         let missingURL = restored.selectedFile!.url
-        let mainURL = topic.files.first { $0.values["field_2"] == "Main" }!.url
+        let mainURL = topic.files.first { $0.values["Part"] == "Main" }!.url
         try FileManager.default.copyItem(at: mainURL, to: missingURL)
         restored.checkForChanges()
         precondition(restored.document != nil)
@@ -163,9 +158,12 @@ struct CatalogTests {
         try FileManager.default.moveItem(at: backupURL, to: catalogURL)
         restored.refresh()
         precondition(restored.error == nil && restored.selectedProjectID == notes.id)
-        // Invalid enum metadata is detected rather than interpolated into SQL.
-        let invalid = ProjectSchema(version: 1, fields: [ProjectField(name: "field_1; DROP TABLE projects", options: ["x"], default: "x")])
-        do { try invalid.validate(); preconditionFailure("Unsafe field was accepted") } catch {}
-        print("PASS: raw TeX clipboard copying, video playback persistence, explicit project choice, locked project windows, independent window selections, shared preference preservation, catalog recovery, fields, missing files, and refresh")
+        // Invalid archetype metadata is detected.
+        let invalid = Archetype(id: "bad", name: "Bad", fields: [ProjectField(name: "Kind", options: ["x"]),
+                                                                 ProjectField(name: "Kind", options: ["y"])])
+        do { try invalid.validate(); preconditionFailure("Duplicate field names were accepted") } catch {}
+        let empty = Archetype(id: "bad", name: "Bad", fields: [ProjectField(name: "Kind", options: [])])
+        do { try empty.validate(); preconditionFailure("A field without options was accepted") } catch {}
+        print("PASS: raw TeX clipboard copying, video playback persistence, explicit project choice, locked project windows, independent window selections, shared preference preservation, catalog recovery, mixed archetypes, missing files, and refresh")
     }
 }

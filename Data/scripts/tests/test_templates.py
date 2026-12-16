@@ -78,8 +78,8 @@ class TemplateTests(unittest.TestCase):
         # A project style selects Gamma; its dependency Alpha follows automatically.
         style='00000000-0000-0000-0000-0000000000aa'
         self.db.execute('ALTER TABLE projects ADD COLUMN style_id TEXT')
-        self.db.execute('INSERT INTO projects(project_id,name,table_name,schema_json,style_id) VALUES(?,?,?,?,?)',
-                        ('p','Fixture','fixture_files',json.dumps(catalog.field_schema([])),style))
+        self.db.execute('INSERT INTO projects(project_id,name,table_name,style_id) VALUES(?,?,?,?)',
+                        ('p','Fixture','fixture_files',style))
         self.db.commit()
         (self.data/'template/sty').mkdir(parents=True)
         (self.data/f'template/sty/{style}.sty').write_text('% modules: Gamma\n\\newcommand{\\StyleExtra}{x}\n')

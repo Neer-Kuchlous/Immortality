@@ -144,9 +144,7 @@ class TemplateIntegrationTests(unittest.TestCase):
         (self.workspace/'Draft.tex').write_text(source)
         with closing(catalog.connect(self.data)) as db,db:
             project=db.execute("SELECT * FROM projects WHERE name='Projects'").fetchone()
-            import json
-            values=[field['default'] for field in json.loads(project['schema_json'])['fields']]
-            uid=catalog.register(db,project,'','Routing',values)
+            uid=catalog.register(db,project,'','Routing')
         (self.data/'tex'/f'{uid}.tex').write_text(source)
         result=subprocess.run([sys.executable,str(self.data/'scripts/compile.py'),uid],capture_output=True,text=True,timeout=45)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)

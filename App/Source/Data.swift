@@ -1,26 +1,32 @@
 import Foundation
 import SQLite3
 
-struct ProjectField: Codable, Identifiable {
+struct ProjectField: Codable, Identifiable, Equatable {
     let name: String
     let options: [String]
-    let `default`: String
     var id: String { name }
-    var label: String { name.replacingOccurrences(of: "_", with: " ").capitalized }
+    var label: String { name }
+    /// The first option is the default.
+    var `default`: String { options[0] }
 }
 
-struct ProjectSchema: Codable {
-    let version: Int
+/// A reusable field set (table `archetypes`). Each topic takes one archetype;
+/// one project may mix archetypes. An archetype with no fields is standalone.
+struct Archetype {
+    let id: String
+    let name: String
     let fields: [ProjectField]
 
     func validate() throws {
-        guard version == 1 else { throw CatalogError("Unsupported project field schema.") }
-        for (index, field) in fields.enumerated() {
-            guard field.name == "field_\(index + 1)", !field.options.isEmpty,
-                  field.options.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
-                  Set(field.options).count == field.options.count,
-                  field.options.contains(field.default) else {
-                throw CatalogError("Invalid options for \(field.name).")
+        let names = fields.map(\.name)
+        guard Set(names).count == names.count,
+              names.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+            throw CatalogError("Invalid field names in archetype \(name).")
+        }
+        for field in fields {
+            guard !field.options.isEmpty, Set(field.options).count == field.options.count,
+                  field.options.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+                throw CatalogError("Invalid options for \(field.name) in archetype \(name).")
             }
         }
     }
@@ -31,7 +37,7 @@ struct ViewerFile: Identifiable {
     let id: String
     let url: URL
     let relativePath: String
-    // An absent key represents SQL NULL: the field does not apply to this file.
+    /// One option per field of the topic's archetype, keyed by field name.
     let values: [String: String]
     var kind: Kind {
         switch url.pathExtension.lowercased() {
@@ -45,6 +51,8 @@ struct ViewerFile: Identifiable {
 struct ViewerTopic: Identifiable {
     let folder: String
     let name: String
+    /// The fields of this topic's archetype, in button order.
+    let fields: [ProjectField]
     let files: [ViewerFile]
     var id: String { Self.key(folder: folder, name: name) }
 
@@ -57,38 +65,19 @@ struct ViewerTopic: Identifiable {
         files.first { $0.values == values }
     }
 
-    func resolvedValues(_ proposed: [String: String], fields: [ProjectField]) -> [String: String] {
-        let chosen = Dictionary(uniqueKeysWithValues: fields.map { field in
+    /// Every field gets a value: the proposed one if it is an option, else the default.
+    /// Combinations without a file are kept, so the full cycle of options stays available.
+    func resolvedValues(_ proposed: [String: String]) -> [String: String] {
+        Dictionary(uniqueKeysWithValues: fields.map { field in
             let value = proposed[field.name] ?? field.default
             return (field.name, field.options.contains(value) ? value : field.default)
         })
-        // NULL is inapplicable, so it accepts any remembered choice at this step.
-        // Catalog constraints ensure that at most one file can match.
-        if let file = files.first(where: { file in
-            file.values.allSatisfy { chosen[$0.key] == $0.value }
-        }) { return file.values }
-
-        // Preserve missing combinations and the full enum cycle. Still hide
-        // fields that are inapplicable throughout the current prefix branch.
-        var result = chosen
-        for (index, field) in fields.enumerated() {
-            let branch = files.filter { file in
-                fields.prefix(index).allSatisfy { earlier in
-                    file.values[earlier.name] == nil || file.values[earlier.name] == chosen[earlier.name]
-                }
-            }
-            if !branch.isEmpty && branch.allSatisfy({ $0.values[field.name] == nil }) {
-                result.removeValue(forKey: field.name)
-            }
-        }
-        return result
     }
 }
 
 struct ViewerProject: Identifiable {
     let id: String
     let name: String
-    let fields: [ProjectField]
     let topics: [ViewerTopic]
 }
 
@@ -196,19 +185,22 @@ struct AppData {
 
     func projects() throws -> [ViewerProject] {
         let db = try CatalogDatabase(url: directory.appendingPathComponent("db/content.db"))
+        var archetypes: [String: Archetype] = [:]
+        for row in try db.rows("SELECT archetype_id, name, fields_json FROM archetypes") {
+            guard let id = row["archetype_id"]?.lowercased(), let name = row["name"],
+                  let json = row["fields_json"]?.data(using: .utf8) else {
+                throw CatalogError("Invalid archetype record.")
+            }
+            let archetype = Archetype(id: id, name: name, fields: try JSONDecoder().decode([ProjectField].self, from: json))
+            try archetype.validate()
+            archetypes[id] = archetype
+        }
         return try db.rows("SELECT * FROM projects ORDER BY name COLLATE NOCASE").map { row in
             guard let id = row["project_id"], let name = row["name"], let table = row["table_name"],
-                  table.range(of: "^[a-z][a-z0-9_]*$", options: .regularExpression) != nil,
-                  let json = row["schema_json"]?.data(using: .utf8) else {
+                  table.range(of: "^[a-z][a-z0-9_]*$", options: .regularExpression) != nil else {
                 throw CatalogError("Invalid project catalog record.")
             }
-            let schema = try JSONDecoder().decode(ProjectSchema.self, from: json)
-            try schema.validate()
-            let columns = Set(try db.rows("PRAGMA table_info(\"\(table)\")").compactMap { $0["name"] })
-            guard schema.fields.allSatisfy({ columns.contains($0.name) }) else {
-                throw CatalogError("Missing project field columns in \(name).")
-            }
-            var grouped: [String: (folder: String, name: String, files: [ViewerFile])] = [:]
+            var grouped: [String: (folder: String, name: String, archetype: Archetype, files: [ViewerFile])] = [:]
             for file in try db.rows("SELECT * FROM \"\(table)\" ORDER BY folder,topic,file_id") {
                 guard let fileID = file["file_id"], UUID(uuidString: fileID) != nil,
                       let folder = file["folder"], let topic = file["topic"], !topic.isEmpty,
@@ -220,31 +212,30 @@ struct AppData {
                 guard url.resolvingSymlinksInPath().path.hasPrefix(directory.resolvingSymlinksInPath().path + "/") else {
                     throw CatalogError("Document is outside the library: \(relativePath)")
                 }
-                var values: [String: String] = [:]
-                for field in schema.fields {
-                    guard let value = file[field.name] else { continue } // SQL NULL
-                    guard field.options.contains(value) else {
-                        throw CatalogError("Invalid \(field.name) value for \(topic).")
-                    }
-                    values[field.name] = value
+                guard let archetypeID = file["archetype_id"]?.lowercased(), let archetype = archetypes[archetypeID],
+                      let json = file["values_json"]?.data(using: .utf8),
+                      let values = try? JSONDecoder().decode([String: String].self, from: json),
+                      Set(values.keys) == Set(archetype.fields.map(\.name)),
+                      archetype.fields.allSatisfy({ $0.options.contains(values[$0.name]!) }) else {
+                    throw CatalogError("Invalid archetype values for \(topic).")
                 }
                 let key = ViewerTopic.key(folder: folder, name: topic)
-                if grouped[key] == nil { grouped[key] = (folder, topic, []) }
-                guard grouped[key]!.files.allSatisfy({ existing in
-                    schema.fields.contains { field in
-                        guard let left = existing.values[field.name], let right = values[field.name] else { return false }
-                        return left != right
-                    }
-                }) else {
-                    throw CatalogError("Duplicate or ambiguous variant for \(topic).")
+                if grouped[key] == nil { grouped[key] = (folder, topic, archetype, []) }
+                guard grouped[key]!.archetype.id == archetype.id else {
+                    throw CatalogError("Files of \(topic) use different archetypes.")
+                }
+                guard !grouped[key]!.files.contains(where: { $0.values == values }) else {
+                    throw CatalogError("Duplicate variant for \(topic).")
                 }
                 grouped[key]!.files.append(ViewerFile(id: fileID, url: url, relativePath: relativePath, values: values))
             }
-            let topics = grouped.values.map { ViewerTopic(folder: $0.folder, name: $0.name, files: $0.files) }.sorted {
+            let topics = grouped.values.map {
+                ViewerTopic(folder: $0.folder, name: $0.name, fields: $0.archetype.fields, files: $0.files)
+            }.sorted {
                 if $0.folder != $1.folder { return $0.folder.localizedStandardCompare($1.folder) == .orderedAscending }
                 return $0.name.localizedStandardCompare($1.name) == .orderedAscending
             }
-            return ViewerProject(id: id, name: name, fields: schema.fields, topics: topics)
+            return ViewerProject(id: id, name: name, topics: topics)
         }
     }
 

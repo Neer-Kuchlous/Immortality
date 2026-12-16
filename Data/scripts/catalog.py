@@ -3,10 +3,14 @@
 
 Examples:
   python3 Data/scripts/catalog.py list
-  python3 Data/scripts/catalog.py add Notes IMO Combinatorics Derivation Solution
-  python3 Data/scripts/catalog.py create-project Research --style STYLE_UUID --field Draft Final --field Main Appendix
-  python3 Data/scripts/catalog.py add-video Notes IMO "Lecture" Derivation Main --file clip.mov
-  python3 Data/scripts/catalog.py add-animation Notes IMO "Proof animation" Derivation Main
+  python3 Data/scripts/catalog.py add Notes IMO Combinatorics --archetype Notes Derivation Solution
+  python3 Data/scripts/catalog.py add Notes IMO "Standalone note"          # archetype defaults to Standalone
+  python3 Data/scripts/catalog.py create-project Research --style STYLE_UUID
+  python3 Data/scripts/catalog.py add-video Notes IMO "Lecture" --archetype Notes Derivation Main --file clip.mov
+  python3 Data/scripts/catalog.py add-animation Notes IMO "Proof animation" --archetype Notes Derivation Main
+
+Each file row takes an archetype (table archetypes): an ordered list of fields,
+each with ordered options. Values are given in field order, one option each.
 """
 import argparse
 import json
@@ -25,7 +29,66 @@ class Main(Scene):
     def construct(self):
         pass
 '''
-NOTES_FIELDS = [['Derivation', 'Exercise', 'LongList', 'Shortlist'], ['Main', 'Solution']]
+STANDALONE = 'Standalone'
+# Archetypes table (schema 39): reusable field sets for project files.
+ARCHETYPES_SQL = '''CREATE TABLE archetypes (
+    archetype_id TEXT PRIMARY KEY NOT NULL COLLATE NOCASE CHECK (
+        length(archetype_id)=36 AND archetype_id=lower(archetype_id)
+        AND substr(archetype_id,9,1)='-' AND substr(archetype_id,14,1)='-'
+        AND substr(archetype_id,19,1)='-' AND substr(archetype_id,24,1)='-'
+        AND length(replace(archetype_id,'-',''))=32
+        AND replace(archetype_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    name TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(trim(name))>0 AND name=trim(name)),
+    fields_json TEXT NOT NULL DEFAULT '[]'
+        CHECK(CASE WHEN json_valid(fields_json) THEN json_type(fields_json)='array' ELSE 0 END)
+);
+
+CREATE TRIGGER archetypes_validate_fields BEFORE INSERT ON archetypes
+BEGIN
+    SELECT CASE WHEN EXISTS (
+        SELECT 1 FROM json_each(NEW.fields_json) f WHERE CASE WHEN f.type='object' THEN
+            coalesce(json_type(f.value,'$.name') IS NOT 'text', 1)
+            OR coalesce(json_type(f.value,'$.options') IS NOT 'array', 1)
+            OR (SELECT count(*) FROM json_each(f.value)) <> 2
+        ELSE 1 END
+    ) THEN RAISE(ABORT, 'Each field must be exactly {"name": text, "options": array}') END;
+    SELECT CASE WHEN EXISTS (
+        SELECT 1 FROM json_each(NEW.fields_json) f
+        WHERE length(trim(json_extract(f.value,'$.name')))=0
+           OR json_extract(f.value,'$.name') <> trim(json_extract(f.value,'$.name'))
+    ) THEN RAISE(ABORT, 'Field names must be nonempty and trimmed') END;
+    SELECT CASE WHEN (SELECT count(*) FROM json_each(NEW.fields_json)) <>
+                     (SELECT count(DISTINCT json_extract(value,'$.name')) FROM json_each(NEW.fields_json))
+    THEN RAISE(ABORT, 'Field names must be distinct within an archetype') END;
+    SELECT CASE WHEN EXISTS (
+        SELECT 1 FROM json_each(NEW.fields_json) f
+        WHERE json_array_length(f.value,'$.options')=0
+           OR EXISTS (SELECT 1 FROM json_each(f.value,'$.options') o
+                      WHERE o.type<>'text' OR length(trim(o.value))=0 OR o.value<>trim(o.value))
+           OR json_array_length(f.value,'$.options') <>
+              (SELECT count(DISTINCT o.value) FROM json_each(f.value,'$.options') o)
+    ) THEN RAISE(ABORT, 'Options must be a nonempty list of distinct, nonempty, trimmed strings') END;
+END;
+
+CREATE TRIGGER archetypes_log_insert AFTER INSERT ON "archetypes"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('archetypes', 'INSERT', json_object('archetype_id', NEW."archetype_id", 'name', NEW."name", 'fields_json', NEW."fields_json"));
+END;
+
+CREATE TRIGGER archetypes_log_delete AFTER DELETE ON "archetypes"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('archetypes', 'DELETE', json_object('archetype_id', OLD."archetype_id", 'name', OLD."name", 'fields_json', OLD."fields_json"));
+END;
+
+CREATE TRIGGER archetypes_no_update BEFORE UPDATE ON "archetypes"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+
+CREATE TRIGGER archetypes_no_replace BEFORE INSERT ON "archetypes"
+WHEN EXISTS (SELECT 1 FROM "archetypes" WHERE archetype_id=NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+'''
 
 
 def identifier(name):
@@ -38,23 +101,47 @@ def literal(value):
     return "'" + value.replace("'", "''") + "'"
 
 
-def field_schema(options):
-    if any(not values or len(set(values)) != len(values) or
-                          any(not isinstance(v, str) or not v.strip() for v in values)
-                          for values in options):
-        raise ValueError('Each field needs distinct, nonempty options; projects may have zero fields.')
-    return {'version': 1, 'fields': [dict(name=f'field_{i}', options=values, default=values[0])
-                                    for i, values in enumerate(options, 1)]}
+def archetype(db, name_or_id):
+    """The archetypes row named (case-insensitively) or identified by name_or_id."""
+    row = db.execute('SELECT * FROM archetypes WHERE name=? OR archetype_id=?',
+                     (name_or_id, str(name_or_id).lower())).fetchone()
+    if row is None:
+        raise ValueError(f'Archetype not found: {name_or_id}')
+    return row
 
 
-def validate_schema(schema):
-    expected = field_schema([f['options'] for f in schema['fields']])
-    if schema['version'] != 1:
-        raise ValueError('Unsupported project schema version.')
-    for a, b in zip(schema['fields'], expected['fields']):
-        if a['name'] != b['name'] or a['default'] not in a['options']:
-            raise ValueError('Invalid project field definition.')
-    return schema['fields']
+def archetype_fields(row):
+    return json.loads(row['fields_json'])
+
+
+def add_archetype(db, name, fields, archetype_id=None):
+    """Insert an archetype; fields is [(name, [option, ...]), ...]."""
+    archetype_id = archetype_id or str(uuid.uuid4())
+    db.execute('INSERT INTO archetypes(archetype_id, name, fields_json) VALUES (?, ?, ?)',
+               (archetype_id, name, json.dumps([{'name': n, 'options': list(o)} for n, o in fields])))
+    return archetype_id
+
+
+def values_json(fields, values):
+    """Canonical values_json: one option per field, keyed by field name, in field order."""
+    if isinstance(values, dict):
+        values = [values.get(f['name']) for f in fields]
+    values = list(values)
+    if len(values) != len(fields) or any(v not in f['options'] for f, v in zip(fields, values)):
+        expected = ' '.join('{' + '|'.join(f['options']) + '}' for f in fields) or '(no values)'
+        raise ValueError(f'Supply one option per field, in order: {expected}')
+    return json.dumps({f['name']: v for f, v in zip(fields, values)}, ensure_ascii=False, separators=(',', ':'))
+
+
+def values_ok_sql(values, fields):
+    """SQL truth value: values (a JSON object) gives each field of fields (an archetype's
+    fields_json) one of its options, keyed by field name, in field order, minified."""
+    return f'''coalesce(json_valid({values}) AND json_type({values})='object' AND {values}=json({values})
+        AND (SELECT count(*) FROM json_each({values}))=json_array_length({fields})
+        AND NOT EXISTS (SELECT 1 FROM json_each({fields}) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each({values}) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each({values}) w WHERE w.id<v.id)=f.key)), 0)'''
 
 
 def audit_sql(table, columns, conflict, log='changelog'):
@@ -133,21 +220,20 @@ def registry_sql():
 CREATE TABLE projects (
     project_id TEXT PRIMARY KEY NOT NULL,
     name TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(trim(name))>0),
-    table_name TEXT NOT NULL UNIQUE,
-    schema_json TEXT NOT NULL CHECK(json_valid(schema_json) AND json_type(schema_json)='object')
+    table_name TEXT NOT NULL UNIQUE
 );
-''' + audit_sql('projects', ['project_id', 'name', 'table_name', 'schema_json'],
-                'project_id=NEW.project_id OR name=NEW.name OR table_name=NEW.table_name') + '\n'
+''' + audit_sql(
+        'projects', ['project_id', 'name', 'table_name'],
+        'project_id=NEW.project_id OR name=NEW.name OR table_name=NEW.table_name') + '\n' + ARCHETYPES_SQL
 
 
-def project_sql(table, schema, include_version=True):
-    fields = validate_schema(schema)
-    names = [f['name'] for f in fields]
-    declarations = ',\n    '.join(identifier(f['name']) + ' TEXT CHECK (' +
-        identifier(f['name']) + ' IN (' + ','.join(map(literal, f['options'])) + '))' for f in fields)
-    unique = ', '.join(['folder', 'topic'] + names)
+def project_sql(table, include_version=True):
+    """DDL for a project file table. Each row takes an archetype and a values_json
+    object giving one option per archetype field (schema 40)."""
+    q = identifier(table)
+    fields = f'(SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id)'
     # Paths are derived from identity, so metadata changes never rename assets.
-    sql = f'''CREATE TABLE {identifier(table)} (
+    sql = f'''CREATE TABLE {q} (
     file_id TEXT PRIMARY KEY NOT NULL CHECK (
         length(file_id)=36 AND file_id=lower(file_id)
         AND substr(file_id,9,1)='-' AND substr(file_id,14,1)='-'
@@ -158,26 +244,37 @@ def project_sql(table, schema, include_version=True):
         (substr(folder,1,1)<>'/' AND substr(folder,-1)<>'/' AND instr(folder,'//')=0
          AND instr('/'||folder||'/','/../')=0 AND instr('/'||folder||'/','/./')=0)),
     topic TEXT NOT NULL CHECK(length(trim(topic))>0 AND instr(topic,'/')=0),
-    {declarations + ',' if declarations else ''}
+    archetype_id TEXT NOT NULL COLLATE NOCASE
+        REFERENCES archetypes(archetype_id) DEFERRABLE INITIALLY DEFERRED,
+    values_json TEXT NOT NULL DEFAULT '{{}}' CHECK(json_valid(values_json) AND json_type(values_json)='object'),
     source_path TEXT NOT NULL UNIQUE CHECK(source_path IN ('tex/'||file_id||'.tex','py/'||file_id||'.py')),
     document_path TEXT NOT NULL UNIQUE CHECK(document_path IN ('pdf/'||file_id||'.pdf','mov/'||file_id||'.mov')),
     {"document_version TEXT NOT NULL DEFAULT '1.0' CHECK(typeof(document_version)='text' AND length(trim(document_version))>0)," if include_version else ''}
-    UNIQUE({unique})
+    UNIQUE(folder, topic, values_json)
 );
+CREATE INDEX {table}_by_archetype ON {q}(archetype_id);
 '''
-    conflict = 'file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path OR (' + ' AND '.join(f'{identifier(c)} IS NEW.{identifier(c)}' for c in ['folder', 'topic'] + names) + ')'
-    sql += audit_sql(table, ['file_id', 'folder', 'topic'] + names +
-                     ['source_path', 'document_path'] +
+    conflict = ('file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path '
+                'OR (folder=NEW.folder AND topic=NEW.topic AND values_json=NEW.values_json)')
+    sql += audit_sql(table, ['file_id', 'folder', 'topic', 'archetype_id', 'values_json',
+                             'source_path', 'document_path'] +
                      (['document_version'] if include_version else []), conflict)
-    if names:
-        overlap = ' AND '.join(f'({identifier(c)} IS NULL OR NEW.{identifier(c)} IS NULL OR '
-                               f'{identifier(c)}=NEW.{identifier(c)})' for c in names)
-        sql += f'''\nCREATE TRIGGER {table}_no_ambiguous_variant BEFORE INSERT ON {identifier(table)}
-WHEN EXISTS(SELECT 1 FROM {identifier(table)} WHERE folder=NEW.folder AND topic=NEW.topic AND {overlap})
-BEGIN SELECT RAISE(ABORT, 'Duplicate or ambiguous variant: null fields cannot overlap concrete variants'); END;\n'''
-    sql += f'''\nCREATE TRIGGER {table}_protect_project BEFORE DELETE ON projects
-WHEN OLD.table_name={literal(table)} AND EXISTS(SELECT 1 FROM {identifier(table)})
-BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;\n'''
+    sql += f'''
+CREATE TRIGGER {table}_validate_values BEFORE INSERT ON {q}
+WHEN NOT EXISTS (SELECT 1 FROM archetypes WHERE archetype_id=NEW.archetype_id)
+  OR NOT {values_ok_sql('NEW.values_json', fields)}
+BEGIN SELECT RAISE(ABORT, 'values_json must give each field of an existing archetype one of its options, in field order'); END;
+CREATE TRIGGER {table}_one_archetype_per_topic BEFORE INSERT ON {q}
+WHEN EXISTS (SELECT 1 FROM {q} WHERE folder=NEW.folder AND topic=NEW.topic AND archetype_id<>NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'All files of a topic must share one archetype'); END;
+CREATE TRIGGER {table}_archetype_values AFTER INSERT ON archetypes
+WHEN EXISTS (SELECT 1 FROM {q} t WHERE t.archetype_id=NEW.archetype_id
+             AND NOT {values_ok_sql('t.values_json', 'NEW.fields_json')})
+BEGIN SELECT RAISE(ABORT, 'Files use values this archetype does not allow'); END;
+CREATE TRIGGER {table}_protect_project BEFORE DELETE ON projects
+WHEN OLD.table_name={literal(table)} AND EXISTS(SELECT 1 FROM {q})
+BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
+'''
     return sql
 
 
@@ -234,17 +331,19 @@ def find_source(query, data=DATA):
     return None
 
 
-def register(db, project, folder, topic, values, file_id=None, document_version=None, video=False, animation=False):
-    fields = validate_schema(json.loads(project['schema_json']))
-    if len(values) != len(fields) or any(v is not None and v not in f['options'] for f, v in zip(fields, values)):
-        raise ValueError('Supply one enum option or null for each project field.')
+def register(db, project, folder, topic, values=(), archetype_name=STANDALONE, file_id=None,
+             document_version=None, video=False, animation=False):
+    """Insert a file row; values give one option per field of the archetype, in order."""
+    row = archetype(db, archetype_name)
+    values = values_json(archetype_fields(row), values)
     file_id = file_id or str(uuid.uuid4())
     for registered_project in projects(db):
         if db.execute(f'SELECT 1 FROM {identifier(registered_project["table_name"])} WHERE file_id=?', (file_id,)).fetchone():
             raise ValueError('This document UUID is already registered.')
-    columns = ['file_id', 'folder', 'topic'] + [f['name'] for f in fields] + ['source_path', 'document_path']
-    args = [file_id, folder, topic] + list(values) + [f'py/{file_id}.py' if animation else f'tex/{file_id}.tex',
-                                     f'mov/{file_id}.mov' if video or animation else f'pdf/{file_id}.pdf']
+    columns = ['file_id', 'folder', 'topic', 'archetype_id', 'values_json', 'source_path', 'document_path']
+    args = [file_id, folder, topic, row['archetype_id'], values,
+            f'py/{file_id}.py' if animation else f'tex/{file_id}.tex',
+            f'mov/{file_id}.mov' if video or animation else f'pdf/{file_id}.pdf']
     if document_version is not None:
         from project_constants import validate_version
         columns.append('document_version')
@@ -259,17 +358,20 @@ def main():
     sub.add_parser('list')
     add = sub.add_parser('add')
     add.add_argument('project'); add.add_argument('folder'); add.add_argument('topic')
-    add.add_argument('values', nargs='*', help='One option per field; use null for a field that does not apply')
+    add.add_argument('values', nargs='*', help='One option per archetype field, in field order')
+    add.add_argument('--archetype', default=STANDALONE, help='Archetype name or UUID (default: Standalone)')
     add.add_argument('--version', help='Document version text (default: 1.0)')
     video = sub.add_parser('add-video', help='Register a .mov file, copied to Data/mov/<uuid>.mov')
     video.add_argument('project'); video.add_argument('folder'); video.add_argument('topic')
-    video.add_argument('values', nargs='*', help='One option per field; use null for a field that does not apply')
+    video.add_argument('values', nargs='*', help='One option per archetype field, in field order')
+    video.add_argument('--archetype', default=STANDALONE, help='Archetype name or UUID (default: Standalone)')
     video.add_argument('--file', type=Path, required=True, help='Source .mov file (left in place)')
     anim = sub.add_parser('add-animation', help='Register a Manim source Data/py/<uuid>.py rendering to Data/mov/<uuid>.mov')
     anim.add_argument('project'); anim.add_argument('folder'); anim.add_argument('topic')
-    anim.add_argument('values', nargs='*', help='One option per field; use null for a field that does not apply')
+    anim.add_argument('values', nargs='*', help='One option per archetype field, in field order')
+    anim.add_argument('--archetype', default=STANDALONE, help='Archetype name or UUID (default: Standalone)')
     create = sub.add_parser('create-project')
-    create.add_argument('name'); create.add_argument('--field', action='append', nargs='+', default=[])
+    create.add_argument('name')
     create.add_argument('--template', help='Template UUID; optional when only one template exists')
     create.add_argument('--style', required=True, help='Style UUID: Data/template/sty/<uuid>.sty (project_templates.py add-style)')
     assign = sub.add_parser('set-template')
@@ -281,18 +383,17 @@ def main():
     args = parser.parse_args()
     with connect(readonly=args.command=='list') as db:
         if args.command == 'list':
+            names = dict(db.execute('SELECT archetype_id, name FROM archetypes'))
             for project in projects(db):
-                fields = validate_schema(json.loads(project['schema_json']))
                 print(project['name'], project['table_name'])
                 for row in db.execute(f'SELECT * FROM {identifier(project["table_name"])} ORDER BY folder,topic'):
                     print('  ', row['file_id'], '/'.join(filter(None, [row['folder'], row['topic']])),
-                          ' / '.join('null' if row[f['name']] is None else row[f['name']] for f in fields))
+                          names[row['archetype_id']], ' / '.join(json.loads(row['values_json']).values()))
         elif args.command == 'add':
             project = db.execute('SELECT * FROM projects WHERE name=?', (args.project,)).fetchone()
             if project is None: raise ValueError('Project not found.')
             file_id = register(db, project, args.folder, args.topic,
-                               [None if value == 'null' else value for value in args.values],
-                               document_version=args.version)
+                               args.values, args.archetype, document_version=args.version)
             print(f'Registered {file_id}\nSource: Data/tex/{file_id}.tex\nPDF: Data/pdf/{file_id}.pdf')
             print('Files may be added later; the app shows an empty state until the PDF exists.')
         elif args.command == 'add-video':
@@ -301,7 +402,7 @@ def main():
             project = db.execute('SELECT * FROM projects WHERE name=?', (args.project,)).fetchone()
             if project is None: raise ValueError('Project not found.')
             file_id = register(db, project, args.folder, args.topic,
-                               [None if value == 'null' else value for value in args.values], video=True)
+                               args.values, args.archetype, video=True)
             target = DATA / 'mov' / f'{file_id}.mov'
             target.parent.mkdir(exist_ok=True)
             partial = target.with_suffix('.mov.partial')
@@ -316,7 +417,7 @@ def main():
             project = db.execute('SELECT * FROM projects WHERE name=?', (args.project,)).fetchone()
             if project is None: raise ValueError('Project not found.')
             file_id = register(db, project, args.folder, args.topic,
-                               [None if value == 'null' else value for value in args.values], animation=True)
+                               args.values, args.archetype, animation=True)
             source = DATA / 'py' / f'{file_id}.py'
             source.parent.mkdir(exist_ok=True)
             with source.open('x') as handle:  # Never overwrite an existing source.
@@ -351,10 +452,9 @@ def main():
             from project_templates import style_path
             from templates import style_modules
             style_modules(db, style_path(args.style))
-            schema = field_schema(args.field)
             project_id = str(uuid.uuid4())
             table = 'project_' + project_id.replace('-', '') + '_files'
-            ddl = project_sql(table, schema)
+            ddl = project_sql(table)
             schema_path = DATA / 'db/schema.sql'
             before = schema_path.read_text()
             # The change is additive (one new empty table and one projects row) and
@@ -363,8 +463,8 @@ def main():
             try:
                 db.execute('BEGIN IMMEDIATE')
                 execute_script(db, ddl)
-                db.execute('INSERT INTO projects(project_id,name,table_name,schema_json,template_id,style_id) VALUES(?,?,?,?,?,?)',
-                           (project_id,args.name,table,json.dumps(schema),template_id,args.style))
+                db.execute('INSERT INTO projects(project_id,name,table_name,template_id,style_id) VALUES(?,?,?,?,?)',
+                           (project_id,args.name,table,template_id,args.style))
                 schema_path.write_text(before + '\n' + ddl)
                 db.commit()
             except BaseException:

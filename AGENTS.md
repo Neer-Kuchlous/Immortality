@@ -47,7 +47,8 @@ The project folder is the GitHub repository `Neer-Kuchlous/Immortality`
 Maintained modules in `Data/scripts/`: `compile.py`, `draft.py`, `content.py`,
 `diagrams.py`, `figures.py`, `catalog.py`, `templates.py`,
 `project_templates.py`, `project_constants.py`, `manim_modules.py`,
-`scene_draft.py`, `cache_retention.py`, `log_retention.py`. Tests:
+`scene_draft.py`, `cache_retention.py`, `log_retention.py`,
+`archetype_usage.py` (files per archetype), `vectors.py` (vector database). Tests:
 `python3 -m unittest discover -s Data/scripts/tests -v`.
 
 - `Data/scripts/temp/`: task-specific scripts; delete them when the task is
@@ -185,7 +186,7 @@ python3 Data/scripts/compile.py --stale [--render]       # out-of-date animation
 ## Database rules
 
 `Data/db/content.db` is the live database; `Data/db/schema.sql` documents the
-schema (it does not migrate the live database). Schema version 38.
+schema (it does not migrate the live database). Schema version 40.
 
 - **No updates or replacement writes** on content, relationship, catalog or
   module tables: change a row by deleting and reinserting it (same UUID) in one
@@ -221,8 +222,8 @@ Tables:
 - `books(book_id, name)` (no other metadata) and
   `book_links(problem_id, book_id, path)`.
 - `representative_groups` / `representative_group_members` (below).
-- `template_modules`, `manim_modules`, `projects`, per-project file tables,
-  `workspaces`.
+- `archetypes` (below), `template_modules`, `manim_modules`, `projects`,
+  per-project file tables, `workspaces`.
 
 Link paths are relative, slash-delimited, with a trailing slash (`''`, `3/`,
 `A/3/`); no leading slash, empty, `.` or `..` segments.
@@ -234,31 +235,71 @@ copy of its content.
 competitions, representative groups, curriculum entries or NEOPS worksheets,
 read `notes.md`** (content conventions; local only, not in git).
 
+## Vector database
+
+`Data/db/vectors.db` holds embeddings of the raw content for similarity search.
+It is derived and regenerable: not audited, rows freely replaced, not in git.
+
+- One row per `raw_problems`/`raw_solutions` pair, plus one problem-only row
+  (`solution_id ''`) per problem without solutions. The embedded text is the
+  stored bodies, unchanged: `Problem:\n<body>\n\nSolution:\n<body>`. Tested on
+  the representative groups, problem + solution retrieves same-reasoning
+  solutions better than solution-only or problem-only text, and stripping `%`
+  comment lines does not help.
+- Model `Qwen/Qwen3-Embedding-0.6B` (last-token pooling, L2-normalized), cap
+  4096 tokens (longer texts truncated), vectors 1024 float16 values. Tables:
+  `meta(key, value)` (model, dim, max_tokens, dtype, built_at) and
+  `pairs(problem_id, solution_id, text_sha256, tokens, vector)`; `tokens` is
+  the count before truncation.
+- `.venv/bin/python Data/scripts/vectors.py build [--limit N]` embeds new or
+  changed pairs (by text hash) and removes vanished ones, committing in chunks
+  so an interrupted build resumes; `vectors.py status` reports the state. On
+  this Mac (M3, 8 GB) it runs about 1,700–2,000 tokens/s, fine for increments.
+  Changing the model or token cap re-embeds everything.
+- Full rebuilds run faster on Kaggle's free GPUs (2× T4, about 70 minutes for
+  the whole set): upload the deduplicated pair texts as a private dataset, run
+  a private GPU notebook with the same model and settings, then check a sample
+  against local vectors (cosine ≥ 0.999) before loading. The Kaggle CLI uses
+  the API token at `~/.kaggle/kaggle.json`.
+- Kaggle copies: the private dataset `immortality-pair-texts` (the pair texts
+  as of 2026-12-16) and the private notebook `immortality-embed` (with its
+  output vectors) remain on the user's Kaggle account. They are kept on
+  purpose: do not delete them until the user says otherwise.
+
 ## Project catalog and app
 
-- `projects(project_id, name, table_name, schema_json, constants_json,
-  template_id, style_id)`. Each project has its own file table (read its name
-  from `projects.table_name`) with `file_id, folder, topic`, field columns,
-  `source_path`, `document_path`, `document_version`.
-- `schema_json` lists ordered fields (`field_1`, ...) with options and a
-  default. A field value may be NULL (not applicable); rows with the same
-  folder/topic must differ in a field non-null in both. Folders are logical.
-- Notes: `field_1` Derivation/Exercise/LongList/Shortlist, `field_2`
-  Main/Solution. Contest Papers: `problems`/`solutions`. NEOPS:
-  `problem`/`solution`. Projects: no fields.
+- `projects(project_id, name, table_name, constants_json, template_id,
+  style_id)`. Each project has its own file table (read its name from
+  `projects.table_name`) with `file_id, folder, topic, archetype_id,
+  values_json, source_path, document_path, document_version`. Folders are
+  logical.
+- `archetypes(archetype_id, name, fields_json)`: reusable field sets.
+  `fields_json` is an ordered list of `{"name", "options"}`; field order is
+  button order, option order is dot/cycle order, the first option is the
+  default. Any file row may use any archetype; all files of one topic share
+  one. `values_json` gives every field of the archetype one option, keyed by
+  field name, in field order, minified (`catalog.values_json` builds it);
+  variants of a topic differ in `values_json`. An archetype in use cannot be
+  deleted, and a replacement may not drop an option still in use.
+- Archetypes: Standalone (no fields), Notes (Kind:
+  Derivation/Exercise/LongList/Shortlist × Part: Main/Solution),
+  Problem/Solution (Part: Problem/Solution). Each project file table carries a
+  trigger on `archetypes` (`<table>_archetype_values`); drop it with the table.
 - Videos (`add-video`, QuickTime `.mov` copied to `Data/mov/`) and animations
   (`add-animation`, creates `Data/py/<id>.py`) are also file rows.
 
 ```sh
-python3 Data/scripts/catalog.py add Notes IMO Combinatorics Derivation Solution
-python3 Data/scripts/catalog.py add Notes IMO "Standalone" null null
-python3 Data/scripts/catalog.py create-project NAME --style STYLE_UUID [--field A B ...] [--template UUID]
+python3 Data/scripts/catalog.py add Notes IMO Combinatorics --archetype Notes Derivation Solution
+python3 Data/scripts/catalog.py add Notes IMO "Standalone"      # archetype defaults to Standalone
+python3 Data/scripts/catalog.py create-project NAME --style STYLE_UUID [--template UUID]
+python3 Data/scripts/archetype_usage.py                         # files per archetype and project
 python3 Data/scripts/catalog.py set-constants Notes --json-file defaults.json
 python3 Data/scripts/catalog.py set-version DOCUMENT_UUID 2.1
 ```
 
 App (`App/Source/Data.swift`, `Backend.swift`, `Frontend.swift`): read-only
-catalog browser with a project picker per window, dot controls cycling fields,
+catalog browser with a project picker per window, dot controls cycling each
+row's archetype fields,
 PDF/video display and copy buttons. Build after authorized Swift changes, then
 let the user test (don't launch or automate the UI):
 

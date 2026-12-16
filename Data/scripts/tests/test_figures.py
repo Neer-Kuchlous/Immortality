@@ -143,10 +143,9 @@ class FigureTests(unittest.TestCase):
             (self.data / folder).mkdir(parents=True)
         shutil.copytree(catalog.DATA / 'scripts', self.data / 'scripts', ignore=shutil.ignore_patterns('tests', '__pycache__'))
         template, project, style = str(uuid.uuid4()), str(uuid.uuid4()), str(uuid.uuid4())
-        schema = catalog.field_schema([])
         with closing(catalog.connect(self.data)) as db, db:
-            catalog.execute_script(db, catalog.project_sql('fixture_files', schema))
-            db.execute('INSERT INTO projects(project_id,name,table_name,schema_json,template_id,style_id) VALUES(?,?,?,?,?,?)', (project, 'Notes', 'fixture_files', json.dumps(schema), template, style))
+            catalog.execute_script(db, catalog.project_sql('fixture_files'))
+            db.execute('INSERT INTO projects(project_id,name,table_name,template_id,style_id) VALUES(?,?,?,?,?)', (project, 'Notes', 'fixture_files', template, style))
             db.execute('INSERT INTO workspaces VALUES(?,?,?)', (str(uuid.uuid4()), project, 'Workspace'))
         (self.data / 'template/cls' / f'{template}.cls').write_text(r'\ProvidesClass{Document}\LoadClass{article}')
         (self.data / 'template/sty' / f'{style}.sty').write_text('% modules:\n')

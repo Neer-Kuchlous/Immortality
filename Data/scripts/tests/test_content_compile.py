@@ -36,11 +36,10 @@ class ContentCompileTests(unittest.TestCase):
             (self.data / folder).mkdir(parents=True)
         ids = [str(uuid.uuid4()) for _ in range(7)]
         template, project, style, nugget, solution, raw, raw_solution = ids
-        schema = catalog.field_schema([])
         with closing(catalog.connect(self.data)) as db, db:
-            catalog.execute_script(db, catalog.project_sql('fixture_files', schema))
-            db.execute('INSERT INTO projects(project_id,name,table_name,schema_json,template_id,style_id) '
-                       'VALUES(?,?,?,?,?,?)', (project, 'Notes', 'fixture_files', json.dumps(schema), template, style))
+            catalog.execute_script(db, catalog.project_sql('fixture_files'))
+            db.execute('INSERT INTO projects(project_id,name,table_name,template_id,style_id) '
+                       'VALUES(?,?,?,?,?)', (project, 'Notes', 'fixture_files', template, style))
             db.execute('INSERT INTO nuggets(nugget_id,name,type,body) VALUES(?,?,?,?)', (nugget, 'N', 'problem', 'NormalProblemMarker'))
             db.execute('INSERT INTO solutions(solution_id,problem_id,name,body) VALUES(?,?,?,?)', (solution, nugget, 'S', 'NormalSolutionMarker'))
             db.execute('INSERT INTO raw_problems(nugget_id,name,type,body) VALUES(?,?,?,?)', (raw, 'R', 'problem', 'RawProblemMarker'))

@@ -13,30 +13,27 @@ import catalog
 with sqlite3.connect(data/'db/content.db') as db:
     db.row_factory = sqlite3.Row
     db.executescript(catalog.registry_sql())
-    for name, table, options in [('Notes','notes_files',catalog.NOTES_FIELDS),('Research','research_files',[['Draft','Final'],['Main','Appendix'],['First','Last']]),('Optimization','optimization_files',[])]:
-        schema=catalog.field_schema(options)
-        catalog.execute_script(db,catalog.project_sql(table,schema))
-        db.execute('INSERT INTO projects VALUES(?,?,?,?)',(name,name,table,json.dumps(schema)))
-        project=db.execute('SELECT * FROM projects WHERE name=?',(name,)).fetchone()
-        uid=catalog.register(db,project,'Vessel' if not options else 'IMO','Vessel Optimization' if not options else 'Topic',[v[0] for v in options])
-        if name in ('Notes','Optimization'):
-            # Use an existing valid PDF only as an immutable fixture.
-            shutil.copy2(next((root/'Data/pdf').rglob('*.pdf')),data/f'pdf/{uid}.pdf')
-        if name=='Notes': catalog.register(db,project,'IMO','Topic',['Derivation','Solution'])
-    schema = catalog.field_schema(catalog.NOTES_FIELDS)
-    catalog.execute_script(db, catalog.project_sql('nullable_files', schema))
-    db.execute('INSERT INTO projects VALUES(?,?,?,?)', ('nullable', 'Nullable', 'nullable_files', json.dumps(schema)))
-    project = db.execute("SELECT * FROM projects WHERE name='Nullable'").fetchone()
-    for values in [('Derivation','Main'), ('Derivation','Solution'), ('Exercise',None), ('LongList',None)]:
-        catalog.register(db,project,'IMO','Algebra',values)
-    catalog.register(db,project,'IMO','Standalone',[None,None])
-    catalog.register(db,project,'IMO','First null',[None,'Main'])
-    catalog.register(db,project,'IMO','First null',[None,'Solution'])
-    schema = catalog.field_schema([])
-    catalog.execute_script(db, catalog.project_sql('video_files', schema))
-    db.execute('INSERT INTO projects VALUES(?,?,?,?)', ('videos', 'Videos', 'video_files', json.dumps(schema)))
-    project = db.execute("SELECT * FROM projects WHERE name='Videos'").fetchone()
-    vid = catalog.register(db,project,'','Clip',[],video=True)
+    catalog.add_archetype(db, 'Standalone', [])
+    catalog.add_archetype(db, 'Notes', [('Kind', ['Derivation','Exercise','LongList','Shortlist']), ('Part', ['Main','Solution'])])
+    catalog.add_archetype(db, 'Research', [('Stage', ['Draft','Final']), ('Section', ['Main','Appendix']), ('Order', ['First','Last'])])
+    catalog.add_archetype(db, 'Problem/Solution', [('Part', ['Problem','Solution'])])
+    def project(name, table):
+        catalog.execute_script(db, catalog.project_sql(table))
+        db.execute('INSERT INTO projects VALUES(?,?,?)', (name, name, table))
+        return db.execute('SELECT * FROM projects WHERE name=?', (name,)).fetchone()
+    pdf = next((root/'Data/pdf').rglob('*.pdf'))  # An existing valid PDF, used only as an immutable fixture.
+    notes = project('Notes', 'notes_files')
+    shutil.copy2(pdf, data/f"pdf/{catalog.register(db,notes,'IMO','Topic',['Derivation','Main'],'Notes')}.pdf")
+    catalog.register(db,notes,'IMO','Topic',['Derivation','Solution'],'Notes')
+    catalog.register(db,project('Research','research_files'),'IMO','Topic',['Draft','Main','First'],'Research')
+    shutil.copy2(pdf, data/f"pdf/{catalog.register(db,project('Optimization','optimization_files'),'Vessel','Vessel Optimization')}.pdf")
+    mixed = project('Mixed', 'mixed_files')
+    for values in [('Derivation','Main'), ('Derivation','Solution'), ('Exercise','Main')]:
+        catalog.register(db,mixed,'IMO','Algebra',values,'Notes')
+    catalog.register(db,mixed,'IMO','Standalone')
+    for part in ('Problem','Solution'):
+        catalog.register(db,mixed,'IMO','Single',[part],'Problem/Solution')
+    vid = catalog.register(db,project('Videos','video_files'),'','Clip',video=True)
     (data/'mov').mkdir(); (data/'mov'/f'{vid}.mov').write_bytes(b'placeholder')
 PY
 swiftc -parse-as-library -target arm64-apple-macosx13.0 \

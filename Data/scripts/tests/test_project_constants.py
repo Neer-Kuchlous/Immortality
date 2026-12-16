@@ -26,8 +26,8 @@ class ProjectConstantsTests(unittest.TestCase):
             (self.data / folder).mkdir(parents=True)
         shutil.copy2(catalog.DATA / '.org/Constants.tex', self.data / '.org/Constants.tex')
         schema = (catalog.DATA / 'db/schema.sql').read_text()
-        schema += '\n' + catalog.project_sql('fixture_files', catalog.field_schema([]))
-        schema += '\n' + catalog.project_sql('notes_fixture_files', catalog.field_schema(catalog.NOTES_FIELDS))
+        schema += '\n' + catalog.project_sql('fixture_files')
+        schema += '\n' + catalog.project_sql('notes_fixture_files')
         (self.data / 'db/schema.sql').write_text(schema)
         self.template = str(uuid.uuid4())
         self.style = str(uuid.uuid4())
@@ -37,10 +37,12 @@ class ProjectConstantsTests(unittest.TestCase):
         with closing(sqlite3.connect(self.data / 'db/content.db')) as db, db:
             db.executescript(schema)
             db.execute('PRAGMA foreign_keys=ON')
-            for key, name, table, fields in [(self.project, 'Notes', 'notes_fixture_files', catalog.NOTES_FIELDS),
-                                              (self.other, 'Research & Design', 'fixture_files', [])]:
-                db.execute('INSERT INTO projects(project_id,name,table_name,schema_json,template_id,style_id) VALUES(?,?,?,?,?,?)',
-                           (key, name, table, json.dumps(catalog.field_schema(fields)), self.template, self.style))
+            catalog.add_archetype(db, 'Notes', [('Kind', ['Derivation', 'Exercise', 'LongList', 'Shortlist']),
+                                                ('Part', ['Main', 'Solution'])])
+            for key, name, table in [(self.project, 'Notes', 'notes_fixture_files'),
+                                     (self.other, 'Research & Design', 'fixture_files')]:
+                db.execute('INSERT INTO projects(project_id,name,table_name,template_id,style_id) VALUES(?,?,?,?,?)',
+                           (key, name, table, self.template, self.style))
             db.execute('INSERT INTO template_modules VALUES(?,?,?,?,?)',
                        (self.module, 'Initialization', 'initdocument', r'\newcommand{\initdocument}[1]{\renewcommand{\DocumentName}{#1}}', '[]'))
             db.execute('INSERT INTO workspaces VALUES(?,?,?)', (str(uuid.uuid4()), self.project, 'Workspace'))
@@ -48,7 +50,8 @@ class ProjectConstantsTests(unittest.TestCase):
         with closing(catalog.connect(self.data)) as db, db:
             for project, version in [('Notes', '2.1-beta'), ('Research & Design', '1')]:
                 row = project_templates.project_record(db, project)
-                uid = catalog.register(db, row, '', 'Example', [None, None] if project == 'Notes' else [])
+                uid = catalog.register(db, row, '', 'Example', ['Derivation', 'Main'] if project == 'Notes' else [],
+                                       'Notes' if project == 'Notes' else catalog.STANDALONE)
                 record = dict(db.execute(f'SELECT * FROM {catalog.identifier(row["table_name"])} WHERE file_id=?', (uid,)).fetchone())
                 db.execute(f'DELETE FROM {catalog.identifier(row["table_name"])} WHERE file_id=?', (uid,))
                 record['document_version'] = version

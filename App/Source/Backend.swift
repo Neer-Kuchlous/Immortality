@@ -66,11 +66,11 @@ final class Backend: ObservableObject {
     }
 
     func values(for topic: ViewerTopic) -> [String: String] {
-        guard let project = selectedProject else { return [:] }
-        let defaults = Dictionary(uniqueKeysWithValues: project.fields.map { ($0.name, $0.default) })
+        guard selectedProject != nil else { return [:] }
+        let defaults = topic.resolvedValues([:])
         // A new topic opens its first available combination; later choices may be missing.
-        let first = topic.file(values: topic.resolvedValues(defaults, fields: project.fields))?.values ?? topic.files.sorted { a, b in
-            for field in project.fields {
+        let first = topic.file(values: defaults)?.values ?? topic.files.sorted { a, b in
+            for field in topic.fields {
                 let left = field.options.firstIndex(of: a.values[field.name] ?? "") ?? 0
                 let right = field.options.firstIndex(of: b.values[field.name] ?? "") ?? 0
                 if left != right { return left < right }
@@ -78,26 +78,22 @@ final class Backend: ObservableObject {
             return a.id < b.id
         }.first?.values ?? defaults
         let stored = preferences.variants[preferenceKey(topic)] ?? first
-        return topic.resolvedValues(stored, fields: project.fields)
+        return topic.resolvedValues(stored)
     }
 
+    /// The topic's own archetype fields: rows of one project may show different buttons.
     func fields(for topic: ViewerTopic) -> [ProjectField] {
-        let selected = values(for: topic)
-        return selectedProject?.fields.filter { selected[$0.name] != nil } ?? []
+        selectedProject == nil ? [] : topic.fields
     }
 
     func selectionDescription(for topic: ViewerTopic) -> String {
         let selected = values(for: topic)
-        return selectedProject?.fields.compactMap { selected[$0.name] }.joined(separator: " · ") ?? ""
+        return fields(for: topic).compactMap { selected[$0.name] }.joined(separator: " · ")
     }
 
     func cycle(_ field: ProjectField, for topic: ViewerTopic) {
-        let current = values(for: topic)
-        guard current[field.name] != nil else { return }
-        // Keep remembered choices for temporarily hidden fields. They return
-        // when the user cycles back to a branch where those fields apply.
-        var chosen = preferences.variants[preferenceKey(topic)] ?? [:]
-        chosen.merge(current) { _, selected in selected }
+        guard fields(for: topic).contains(field) else { return }
+        var chosen = values(for: topic)
         let index = field.options.firstIndex(of: chosen[field.name] ?? field.default) ?? 0
         chosen[field.name] = field.options[(index + 1) % field.options.count]
         preferences.variants[preferenceKey(topic)] = chosen

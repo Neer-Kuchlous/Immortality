@@ -3812,3 +3812,479 @@ CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_no_update BEFORE U
 BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
 
 PRAGMA user_version=38;
+
+
+-- Archetypes: reusable field sets for project files (schema 39).
+-- fields_json is an ordered array of {"name": text, "options": [text, ...]};
+-- field order is button order, option order is dot/cycle order, and the
+-- first option is the default. '[]' is the standalone archetype.
+CREATE TABLE archetypes (
+    archetype_id TEXT PRIMARY KEY NOT NULL COLLATE NOCASE CHECK (
+        length(archetype_id)=36 AND archetype_id=lower(archetype_id)
+        AND substr(archetype_id,9,1)='-' AND substr(archetype_id,14,1)='-'
+        AND substr(archetype_id,19,1)='-' AND substr(archetype_id,24,1)='-'
+        AND length(replace(archetype_id,'-',''))=32
+        AND replace(archetype_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    name TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(trim(name))>0 AND name=trim(name)),
+    fields_json TEXT NOT NULL DEFAULT '[]'
+        CHECK(CASE WHEN json_valid(fields_json) THEN json_type(fields_json)='array' ELSE 0 END)
+);
+
+CREATE TRIGGER archetypes_validate_fields BEFORE INSERT ON archetypes
+BEGIN
+    SELECT CASE WHEN EXISTS (
+        SELECT 1 FROM json_each(NEW.fields_json) f WHERE CASE WHEN f.type='object' THEN
+            coalesce(json_type(f.value,'$.name') IS NOT 'text', 1)
+            OR coalesce(json_type(f.value,'$.options') IS NOT 'array', 1)
+            OR (SELECT count(*) FROM json_each(f.value)) <> 2
+        ELSE 1 END
+    ) THEN RAISE(ABORT, 'Each field must be exactly {"name": text, "options": array}') END;
+    SELECT CASE WHEN EXISTS (
+        SELECT 1 FROM json_each(NEW.fields_json) f
+        WHERE length(trim(json_extract(f.value,'$.name')))=0
+           OR json_extract(f.value,'$.name') <> trim(json_extract(f.value,'$.name'))
+    ) THEN RAISE(ABORT, 'Field names must be nonempty and trimmed') END;
+    SELECT CASE WHEN (SELECT count(*) FROM json_each(NEW.fields_json)) <>
+                     (SELECT count(DISTINCT json_extract(value,'$.name')) FROM json_each(NEW.fields_json))
+    THEN RAISE(ABORT, 'Field names must be distinct within an archetype') END;
+    SELECT CASE WHEN EXISTS (
+        SELECT 1 FROM json_each(NEW.fields_json) f
+        WHERE json_array_length(f.value,'$.options')=0
+           OR EXISTS (SELECT 1 FROM json_each(f.value,'$.options') o
+                      WHERE o.type<>'text' OR length(trim(o.value))=0 OR o.value<>trim(o.value))
+           OR json_array_length(f.value,'$.options') <>
+              (SELECT count(DISTINCT o.value) FROM json_each(f.value,'$.options') o)
+    ) THEN RAISE(ABORT, 'Options must be a nonempty list of distinct, nonempty, trimmed strings') END;
+END;
+
+CREATE TRIGGER archetypes_log_insert AFTER INSERT ON "archetypes"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('archetypes', 'INSERT', json_object('archetype_id', NEW."archetype_id", 'name', NEW."name", 'fields_json', NEW."fields_json"));
+END;
+
+CREATE TRIGGER archetypes_log_delete AFTER DELETE ON "archetypes"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('archetypes', 'DELETE', json_object('archetype_id', OLD."archetype_id", 'name', OLD."name", 'fields_json', OLD."fields_json"));
+END;
+
+CREATE TRIGGER archetypes_no_update BEFORE UPDATE ON "archetypes"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+
+CREATE TRIGGER archetypes_no_replace BEFORE INSERT ON "archetypes"
+WHEN EXISTS (SELECT 1 FROM "archetypes" WHERE archetype_id=NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+
+INSERT INTO archetypes(archetype_id, name, fields_json)
+VALUES ('64fe8fee-4081-4b45-8d81-023d562b90fd', 'Standalone', '[]');
+
+PRAGMA user_version=39;
+
+
+-- Project files take archetypes (schema 40): archetype_id + values_json replace
+-- the field_N columns; projects.schema_json dropped. File rows were deleted and
+-- reinserted with the same UUIDs (Contest Papers problems/solutions -> problem/solution).
+
+DROP TRIGGER projects_log_insert;
+
+DROP TRIGGER projects_log_delete;
+
+DROP TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_protect_project;
+
+DROP TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_protect_project;
+
+DROP TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_protect_project;
+
+DROP TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_protect_project;
+
+DROP TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_protect_project;
+
+DROP TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_protect_project;
+
+ALTER TABLE projects DROP COLUMN schema_json;
+
+CREATE TRIGGER projects_log_insert AFTER INSERT ON "projects"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('projects', 'INSERT', json_object('project_id', NEW."project_id", 'name', NEW."name", 'table_name', NEW."table_name", 'template_id', NEW."template_id", 'constants_json', NEW."constants_json", 'style_id', NEW."style_id"));
+END;
+CREATE TRIGGER projects_log_delete AFTER DELETE ON "projects"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('projects', 'DELETE', json_object('project_id', OLD."project_id", 'name', OLD."name", 'table_name', OLD."table_name", 'template_id', OLD."template_id", 'constants_json', OLD."constants_json", 'style_id', OLD."style_id"));
+END;
+
+DROP TABLE "project_d2deff96404c40b5969b7613b7797b34_files";
+
+CREATE TABLE "project_d2deff96404c40b5969b7613b7797b34_files" (
+    file_id TEXT PRIMARY KEY NOT NULL CHECK (
+        length(file_id)=36 AND file_id=lower(file_id)
+        AND substr(file_id,9,1)='-' AND substr(file_id,14,1)='-'
+        AND substr(file_id,19,1)='-' AND substr(file_id,24,1)='-'
+        AND length(replace(file_id,'-',''))=32
+        AND replace(file_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    folder TEXT NOT NULL DEFAULT '' CHECK(folder='' OR
+        (substr(folder,1,1)<>'/' AND substr(folder,-1)<>'/' AND instr(folder,'//')=0
+         AND instr('/'||folder||'/','/../')=0 AND instr('/'||folder||'/','/./')=0)),
+    topic TEXT NOT NULL CHECK(length(trim(topic))>0 AND instr(topic,'/')=0),
+    archetype_id TEXT NOT NULL COLLATE NOCASE
+        REFERENCES archetypes(archetype_id) DEFERRABLE INITIALLY DEFERRED,
+    values_json TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(values_json) AND json_type(values_json)='object'),
+    source_path TEXT NOT NULL UNIQUE CHECK(source_path IN ('tex/'||file_id||'.tex','py/'||file_id||'.py')),
+    document_path TEXT NOT NULL UNIQUE CHECK(document_path IN ('pdf/'||file_id||'.pdf','mov/'||file_id||'.mov')),
+    document_version TEXT NOT NULL DEFAULT '1.0' CHECK(typeof(document_version)='text' AND length(trim(document_version))>0),
+    UNIQUE(folder, topic, values_json)
+);
+CREATE INDEX project_d2deff96404c40b5969b7613b7797b34_files_by_archetype ON "project_d2deff96404c40b5969b7613b7797b34_files"(archetype_id);
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_log_insert AFTER INSERT ON "project_d2deff96404c40b5969b7613b7797b34_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_d2deff96404c40b5969b7613b7797b34_files', 'INSERT', json_object('file_id', NEW."file_id", 'folder', NEW."folder", 'topic', NEW."topic", 'archetype_id', NEW."archetype_id", 'values_json', NEW."values_json", 'source_path', NEW."source_path", 'document_path', NEW."document_path", 'document_version', NEW."document_version"));
+END;
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_log_delete AFTER DELETE ON "project_d2deff96404c40b5969b7613b7797b34_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_d2deff96404c40b5969b7613b7797b34_files', 'DELETE', json_object('file_id', OLD."file_id", 'folder', OLD."folder", 'topic', OLD."topic", 'archetype_id', OLD."archetype_id", 'values_json', OLD."values_json", 'source_path', OLD."source_path", 'document_path', OLD."document_path", 'document_version', OLD."document_version"));
+END;
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_no_update BEFORE UPDATE ON "project_d2deff96404c40b5969b7613b7797b34_files"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_no_replace BEFORE INSERT ON "project_d2deff96404c40b5969b7613b7797b34_files"
+WHEN EXISTS (SELECT 1 FROM "project_d2deff96404c40b5969b7613b7797b34_files" WHERE file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path OR (folder=NEW.folder AND topic=NEW.topic AND values_json=NEW.values_json))
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_validate_values BEFORE INSERT ON "project_d2deff96404c40b5969b7613b7797b34_files"
+WHEN NOT EXISTS (SELECT 1 FROM archetypes WHERE archetype_id=NEW.archetype_id)
+  OR NOT coalesce(json_valid(NEW.values_json) AND json_type(NEW.values_json)='object' AND NEW.values_json=json(NEW.values_json)
+        AND (SELECT count(*) FROM json_each(NEW.values_json))=json_array_length((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id))
+        AND NOT EXISTS (SELECT 1 FROM json_each((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id)) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(NEW.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(NEW.values_json) w WHERE w.id<v.id)=f.key)), 0)
+BEGIN SELECT RAISE(ABORT, 'values_json must give each field of an existing archetype one of its options, in field order'); END;
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_one_archetype_per_topic BEFORE INSERT ON "project_d2deff96404c40b5969b7613b7797b34_files"
+WHEN EXISTS (SELECT 1 FROM "project_d2deff96404c40b5969b7613b7797b34_files" WHERE folder=NEW.folder AND topic=NEW.topic AND archetype_id<>NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'All files of a topic must share one archetype'); END;
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_archetype_values AFTER INSERT ON archetypes
+WHEN EXISTS (SELECT 1 FROM "project_d2deff96404c40b5969b7613b7797b34_files" t WHERE t.archetype_id=NEW.archetype_id
+             AND NOT coalesce(json_valid(t.values_json) AND json_type(t.values_json)='object' AND t.values_json=json(t.values_json)
+        AND (SELECT count(*) FROM json_each(t.values_json))=json_array_length(NEW.fields_json)
+        AND NOT EXISTS (SELECT 1 FROM json_each(NEW.fields_json) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(t.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(t.values_json) w WHERE w.id<v.id)=f.key)), 0))
+BEGIN SELECT RAISE(ABORT, 'Files use values this archetype does not allow'); END;
+CREATE TRIGGER project_d2deff96404c40b5969b7613b7797b34_files_protect_project BEFORE DELETE ON projects
+WHEN OLD.table_name='project_d2deff96404c40b5969b7613b7797b34_files' AND EXISTS(SELECT 1 FROM "project_d2deff96404c40b5969b7613b7797b34_files")
+BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
+
+DROP TABLE "project_898641ae88cc4a89887f4b75d5051b8e_files";
+
+CREATE TABLE "project_898641ae88cc4a89887f4b75d5051b8e_files" (
+    file_id TEXT PRIMARY KEY NOT NULL CHECK (
+        length(file_id)=36 AND file_id=lower(file_id)
+        AND substr(file_id,9,1)='-' AND substr(file_id,14,1)='-'
+        AND substr(file_id,19,1)='-' AND substr(file_id,24,1)='-'
+        AND length(replace(file_id,'-',''))=32
+        AND replace(file_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    folder TEXT NOT NULL DEFAULT '' CHECK(folder='' OR
+        (substr(folder,1,1)<>'/' AND substr(folder,-1)<>'/' AND instr(folder,'//')=0
+         AND instr('/'||folder||'/','/../')=0 AND instr('/'||folder||'/','/./')=0)),
+    topic TEXT NOT NULL CHECK(length(trim(topic))>0 AND instr(topic,'/')=0),
+    archetype_id TEXT NOT NULL COLLATE NOCASE
+        REFERENCES archetypes(archetype_id) DEFERRABLE INITIALLY DEFERRED,
+    values_json TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(values_json) AND json_type(values_json)='object'),
+    source_path TEXT NOT NULL UNIQUE CHECK(source_path IN ('tex/'||file_id||'.tex','py/'||file_id||'.py')),
+    document_path TEXT NOT NULL UNIQUE CHECK(document_path IN ('pdf/'||file_id||'.pdf','mov/'||file_id||'.mov')),
+    document_version TEXT NOT NULL DEFAULT '1.0' CHECK(typeof(document_version)='text' AND length(trim(document_version))>0),
+    UNIQUE(folder, topic, values_json)
+);
+CREATE INDEX project_898641ae88cc4a89887f4b75d5051b8e_files_by_archetype ON "project_898641ae88cc4a89887f4b75d5051b8e_files"(archetype_id);
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_log_insert AFTER INSERT ON "project_898641ae88cc4a89887f4b75d5051b8e_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_898641ae88cc4a89887f4b75d5051b8e_files', 'INSERT', json_object('file_id', NEW."file_id", 'folder', NEW."folder", 'topic', NEW."topic", 'archetype_id', NEW."archetype_id", 'values_json', NEW."values_json", 'source_path', NEW."source_path", 'document_path', NEW."document_path", 'document_version', NEW."document_version"));
+END;
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_log_delete AFTER DELETE ON "project_898641ae88cc4a89887f4b75d5051b8e_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_898641ae88cc4a89887f4b75d5051b8e_files', 'DELETE', json_object('file_id', OLD."file_id", 'folder', OLD."folder", 'topic', OLD."topic", 'archetype_id', OLD."archetype_id", 'values_json', OLD."values_json", 'source_path', OLD."source_path", 'document_path', OLD."document_path", 'document_version', OLD."document_version"));
+END;
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_no_update BEFORE UPDATE ON "project_898641ae88cc4a89887f4b75d5051b8e_files"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_no_replace BEFORE INSERT ON "project_898641ae88cc4a89887f4b75d5051b8e_files"
+WHEN EXISTS (SELECT 1 FROM "project_898641ae88cc4a89887f4b75d5051b8e_files" WHERE file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path OR (folder=NEW.folder AND topic=NEW.topic AND values_json=NEW.values_json))
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_validate_values BEFORE INSERT ON "project_898641ae88cc4a89887f4b75d5051b8e_files"
+WHEN NOT EXISTS (SELECT 1 FROM archetypes WHERE archetype_id=NEW.archetype_id)
+  OR NOT coalesce(json_valid(NEW.values_json) AND json_type(NEW.values_json)='object' AND NEW.values_json=json(NEW.values_json)
+        AND (SELECT count(*) FROM json_each(NEW.values_json))=json_array_length((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id))
+        AND NOT EXISTS (SELECT 1 FROM json_each((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id)) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(NEW.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(NEW.values_json) w WHERE w.id<v.id)=f.key)), 0)
+BEGIN SELECT RAISE(ABORT, 'values_json must give each field of an existing archetype one of its options, in field order'); END;
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_one_archetype_per_topic BEFORE INSERT ON "project_898641ae88cc4a89887f4b75d5051b8e_files"
+WHEN EXISTS (SELECT 1 FROM "project_898641ae88cc4a89887f4b75d5051b8e_files" WHERE folder=NEW.folder AND topic=NEW.topic AND archetype_id<>NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'All files of a topic must share one archetype'); END;
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_archetype_values AFTER INSERT ON archetypes
+WHEN EXISTS (SELECT 1 FROM "project_898641ae88cc4a89887f4b75d5051b8e_files" t WHERE t.archetype_id=NEW.archetype_id
+             AND NOT coalesce(json_valid(t.values_json) AND json_type(t.values_json)='object' AND t.values_json=json(t.values_json)
+        AND (SELECT count(*) FROM json_each(t.values_json))=json_array_length(NEW.fields_json)
+        AND NOT EXISTS (SELECT 1 FROM json_each(NEW.fields_json) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(t.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(t.values_json) w WHERE w.id<v.id)=f.key)), 0))
+BEGIN SELECT RAISE(ABORT, 'Files use values this archetype does not allow'); END;
+CREATE TRIGGER project_898641ae88cc4a89887f4b75d5051b8e_files_protect_project BEFORE DELETE ON projects
+WHEN OLD.table_name='project_898641ae88cc4a89887f4b75d5051b8e_files' AND EXISTS(SELECT 1 FROM "project_898641ae88cc4a89887f4b75d5051b8e_files")
+BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
+
+DROP TABLE "project_e33cab292e144b8e923269141c4c8ee6_files";
+
+CREATE TABLE "project_e33cab292e144b8e923269141c4c8ee6_files" (
+    file_id TEXT PRIMARY KEY NOT NULL CHECK (
+        length(file_id)=36 AND file_id=lower(file_id)
+        AND substr(file_id,9,1)='-' AND substr(file_id,14,1)='-'
+        AND substr(file_id,19,1)='-' AND substr(file_id,24,1)='-'
+        AND length(replace(file_id,'-',''))=32
+        AND replace(file_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    folder TEXT NOT NULL DEFAULT '' CHECK(folder='' OR
+        (substr(folder,1,1)<>'/' AND substr(folder,-1)<>'/' AND instr(folder,'//')=0
+         AND instr('/'||folder||'/','/../')=0 AND instr('/'||folder||'/','/./')=0)),
+    topic TEXT NOT NULL CHECK(length(trim(topic))>0 AND instr(topic,'/')=0),
+    archetype_id TEXT NOT NULL COLLATE NOCASE
+        REFERENCES archetypes(archetype_id) DEFERRABLE INITIALLY DEFERRED,
+    values_json TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(values_json) AND json_type(values_json)='object'),
+    source_path TEXT NOT NULL UNIQUE CHECK(source_path IN ('tex/'||file_id||'.tex','py/'||file_id||'.py')),
+    document_path TEXT NOT NULL UNIQUE CHECK(document_path IN ('pdf/'||file_id||'.pdf','mov/'||file_id||'.mov')),
+    document_version TEXT NOT NULL DEFAULT '1.0' CHECK(typeof(document_version)='text' AND length(trim(document_version))>0),
+    UNIQUE(folder, topic, values_json)
+);
+CREATE INDEX project_e33cab292e144b8e923269141c4c8ee6_files_by_archetype ON "project_e33cab292e144b8e923269141c4c8ee6_files"(archetype_id);
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_log_insert AFTER INSERT ON "project_e33cab292e144b8e923269141c4c8ee6_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_e33cab292e144b8e923269141c4c8ee6_files', 'INSERT', json_object('file_id', NEW."file_id", 'folder', NEW."folder", 'topic', NEW."topic", 'archetype_id', NEW."archetype_id", 'values_json', NEW."values_json", 'source_path', NEW."source_path", 'document_path', NEW."document_path", 'document_version', NEW."document_version"));
+END;
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_log_delete AFTER DELETE ON "project_e33cab292e144b8e923269141c4c8ee6_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_e33cab292e144b8e923269141c4c8ee6_files', 'DELETE', json_object('file_id', OLD."file_id", 'folder', OLD."folder", 'topic', OLD."topic", 'archetype_id', OLD."archetype_id", 'values_json', OLD."values_json", 'source_path', OLD."source_path", 'document_path', OLD."document_path", 'document_version', OLD."document_version"));
+END;
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_no_update BEFORE UPDATE ON "project_e33cab292e144b8e923269141c4c8ee6_files"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_no_replace BEFORE INSERT ON "project_e33cab292e144b8e923269141c4c8ee6_files"
+WHEN EXISTS (SELECT 1 FROM "project_e33cab292e144b8e923269141c4c8ee6_files" WHERE file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path OR (folder=NEW.folder AND topic=NEW.topic AND values_json=NEW.values_json))
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_validate_values BEFORE INSERT ON "project_e33cab292e144b8e923269141c4c8ee6_files"
+WHEN NOT EXISTS (SELECT 1 FROM archetypes WHERE archetype_id=NEW.archetype_id)
+  OR NOT coalesce(json_valid(NEW.values_json) AND json_type(NEW.values_json)='object' AND NEW.values_json=json(NEW.values_json)
+        AND (SELECT count(*) FROM json_each(NEW.values_json))=json_array_length((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id))
+        AND NOT EXISTS (SELECT 1 FROM json_each((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id)) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(NEW.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(NEW.values_json) w WHERE w.id<v.id)=f.key)), 0)
+BEGIN SELECT RAISE(ABORT, 'values_json must give each field of an existing archetype one of its options, in field order'); END;
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_one_archetype_per_topic BEFORE INSERT ON "project_e33cab292e144b8e923269141c4c8ee6_files"
+WHEN EXISTS (SELECT 1 FROM "project_e33cab292e144b8e923269141c4c8ee6_files" WHERE folder=NEW.folder AND topic=NEW.topic AND archetype_id<>NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'All files of a topic must share one archetype'); END;
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_archetype_values AFTER INSERT ON archetypes
+WHEN EXISTS (SELECT 1 FROM "project_e33cab292e144b8e923269141c4c8ee6_files" t WHERE t.archetype_id=NEW.archetype_id
+             AND NOT coalesce(json_valid(t.values_json) AND json_type(t.values_json)='object' AND t.values_json=json(t.values_json)
+        AND (SELECT count(*) FROM json_each(t.values_json))=json_array_length(NEW.fields_json)
+        AND NOT EXISTS (SELECT 1 FROM json_each(NEW.fields_json) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(t.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(t.values_json) w WHERE w.id<v.id)=f.key)), 0))
+BEGIN SELECT RAISE(ABORT, 'Files use values this archetype does not allow'); END;
+CREATE TRIGGER project_e33cab292e144b8e923269141c4c8ee6_files_protect_project BEFORE DELETE ON projects
+WHEN OLD.table_name='project_e33cab292e144b8e923269141c4c8ee6_files' AND EXISTS(SELECT 1 FROM "project_e33cab292e144b8e923269141c4c8ee6_files")
+BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
+
+DROP TABLE "project_3888ad9a5e914c6290583a1c338e22be_files";
+
+CREATE TABLE "project_3888ad9a5e914c6290583a1c338e22be_files" (
+    file_id TEXT PRIMARY KEY NOT NULL CHECK (
+        length(file_id)=36 AND file_id=lower(file_id)
+        AND substr(file_id,9,1)='-' AND substr(file_id,14,1)='-'
+        AND substr(file_id,19,1)='-' AND substr(file_id,24,1)='-'
+        AND length(replace(file_id,'-',''))=32
+        AND replace(file_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    folder TEXT NOT NULL DEFAULT '' CHECK(folder='' OR
+        (substr(folder,1,1)<>'/' AND substr(folder,-1)<>'/' AND instr(folder,'//')=0
+         AND instr('/'||folder||'/','/../')=0 AND instr('/'||folder||'/','/./')=0)),
+    topic TEXT NOT NULL CHECK(length(trim(topic))>0 AND instr(topic,'/')=0),
+    archetype_id TEXT NOT NULL COLLATE NOCASE
+        REFERENCES archetypes(archetype_id) DEFERRABLE INITIALLY DEFERRED,
+    values_json TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(values_json) AND json_type(values_json)='object'),
+    source_path TEXT NOT NULL UNIQUE CHECK(source_path IN ('tex/'||file_id||'.tex','py/'||file_id||'.py')),
+    document_path TEXT NOT NULL UNIQUE CHECK(document_path IN ('pdf/'||file_id||'.pdf','mov/'||file_id||'.mov')),
+    document_version TEXT NOT NULL DEFAULT '1.0' CHECK(typeof(document_version)='text' AND length(trim(document_version))>0),
+    UNIQUE(folder, topic, values_json)
+);
+CREATE INDEX project_3888ad9a5e914c6290583a1c338e22be_files_by_archetype ON "project_3888ad9a5e914c6290583a1c338e22be_files"(archetype_id);
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_log_insert AFTER INSERT ON "project_3888ad9a5e914c6290583a1c338e22be_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_3888ad9a5e914c6290583a1c338e22be_files', 'INSERT', json_object('file_id', NEW."file_id", 'folder', NEW."folder", 'topic', NEW."topic", 'archetype_id', NEW."archetype_id", 'values_json', NEW."values_json", 'source_path', NEW."source_path", 'document_path', NEW."document_path", 'document_version', NEW."document_version"));
+END;
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_log_delete AFTER DELETE ON "project_3888ad9a5e914c6290583a1c338e22be_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_3888ad9a5e914c6290583a1c338e22be_files', 'DELETE', json_object('file_id', OLD."file_id", 'folder', OLD."folder", 'topic', OLD."topic", 'archetype_id', OLD."archetype_id", 'values_json', OLD."values_json", 'source_path', OLD."source_path", 'document_path', OLD."document_path", 'document_version', OLD."document_version"));
+END;
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_no_update BEFORE UPDATE ON "project_3888ad9a5e914c6290583a1c338e22be_files"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_no_replace BEFORE INSERT ON "project_3888ad9a5e914c6290583a1c338e22be_files"
+WHEN EXISTS (SELECT 1 FROM "project_3888ad9a5e914c6290583a1c338e22be_files" WHERE file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path OR (folder=NEW.folder AND topic=NEW.topic AND values_json=NEW.values_json))
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_validate_values BEFORE INSERT ON "project_3888ad9a5e914c6290583a1c338e22be_files"
+WHEN NOT EXISTS (SELECT 1 FROM archetypes WHERE archetype_id=NEW.archetype_id)
+  OR NOT coalesce(json_valid(NEW.values_json) AND json_type(NEW.values_json)='object' AND NEW.values_json=json(NEW.values_json)
+        AND (SELECT count(*) FROM json_each(NEW.values_json))=json_array_length((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id))
+        AND NOT EXISTS (SELECT 1 FROM json_each((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id)) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(NEW.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(NEW.values_json) w WHERE w.id<v.id)=f.key)), 0)
+BEGIN SELECT RAISE(ABORT, 'values_json must give each field of an existing archetype one of its options, in field order'); END;
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_one_archetype_per_topic BEFORE INSERT ON "project_3888ad9a5e914c6290583a1c338e22be_files"
+WHEN EXISTS (SELECT 1 FROM "project_3888ad9a5e914c6290583a1c338e22be_files" WHERE folder=NEW.folder AND topic=NEW.topic AND archetype_id<>NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'All files of a topic must share one archetype'); END;
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_archetype_values AFTER INSERT ON archetypes
+WHEN EXISTS (SELECT 1 FROM "project_3888ad9a5e914c6290583a1c338e22be_files" t WHERE t.archetype_id=NEW.archetype_id
+             AND NOT coalesce(json_valid(t.values_json) AND json_type(t.values_json)='object' AND t.values_json=json(t.values_json)
+        AND (SELECT count(*) FROM json_each(t.values_json))=json_array_length(NEW.fields_json)
+        AND NOT EXISTS (SELECT 1 FROM json_each(NEW.fields_json) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(t.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(t.values_json) w WHERE w.id<v.id)=f.key)), 0))
+BEGIN SELECT RAISE(ABORT, 'Files use values this archetype does not allow'); END;
+CREATE TRIGGER project_3888ad9a5e914c6290583a1c338e22be_files_protect_project BEFORE DELETE ON projects
+WHEN OLD.table_name='project_3888ad9a5e914c6290583a1c338e22be_files' AND EXISTS(SELECT 1 FROM "project_3888ad9a5e914c6290583a1c338e22be_files")
+BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
+
+DROP TABLE "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files";
+
+CREATE TABLE "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files" (
+    file_id TEXT PRIMARY KEY NOT NULL CHECK (
+        length(file_id)=36 AND file_id=lower(file_id)
+        AND substr(file_id,9,1)='-' AND substr(file_id,14,1)='-'
+        AND substr(file_id,19,1)='-' AND substr(file_id,24,1)='-'
+        AND length(replace(file_id,'-',''))=32
+        AND replace(file_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    folder TEXT NOT NULL DEFAULT '' CHECK(folder='' OR
+        (substr(folder,1,1)<>'/' AND substr(folder,-1)<>'/' AND instr(folder,'//')=0
+         AND instr('/'||folder||'/','/../')=0 AND instr('/'||folder||'/','/./')=0)),
+    topic TEXT NOT NULL CHECK(length(trim(topic))>0 AND instr(topic,'/')=0),
+    archetype_id TEXT NOT NULL COLLATE NOCASE
+        REFERENCES archetypes(archetype_id) DEFERRABLE INITIALLY DEFERRED,
+    values_json TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(values_json) AND json_type(values_json)='object'),
+    source_path TEXT NOT NULL UNIQUE CHECK(source_path IN ('tex/'||file_id||'.tex','py/'||file_id||'.py')),
+    document_path TEXT NOT NULL UNIQUE CHECK(document_path IN ('pdf/'||file_id||'.pdf','mov/'||file_id||'.mov')),
+    document_version TEXT NOT NULL DEFAULT '1.0' CHECK(typeof(document_version)='text' AND length(trim(document_version))>0),
+    UNIQUE(folder, topic, values_json)
+);
+CREATE INDEX project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_by_archetype ON "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files"(archetype_id);
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_log_insert AFTER INSERT ON "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files', 'INSERT', json_object('file_id', NEW."file_id", 'folder', NEW."folder", 'topic', NEW."topic", 'archetype_id', NEW."archetype_id", 'values_json', NEW."values_json", 'source_path', NEW."source_path", 'document_path', NEW."document_path", 'document_version', NEW."document_version"));
+END;
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_log_delete AFTER DELETE ON "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files', 'DELETE', json_object('file_id', OLD."file_id", 'folder', OLD."folder", 'topic', OLD."topic", 'archetype_id', OLD."archetype_id", 'values_json', OLD."values_json", 'source_path', OLD."source_path", 'document_path', OLD."document_path", 'document_version', OLD."document_version"));
+END;
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_no_update BEFORE UPDATE ON "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_no_replace BEFORE INSERT ON "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files"
+WHEN EXISTS (SELECT 1 FROM "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files" WHERE file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path OR (folder=NEW.folder AND topic=NEW.topic AND values_json=NEW.values_json))
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_validate_values BEFORE INSERT ON "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files"
+WHEN NOT EXISTS (SELECT 1 FROM archetypes WHERE archetype_id=NEW.archetype_id)
+  OR NOT coalesce(json_valid(NEW.values_json) AND json_type(NEW.values_json)='object' AND NEW.values_json=json(NEW.values_json)
+        AND (SELECT count(*) FROM json_each(NEW.values_json))=json_array_length((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id))
+        AND NOT EXISTS (SELECT 1 FROM json_each((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id)) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(NEW.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(NEW.values_json) w WHERE w.id<v.id)=f.key)), 0)
+BEGIN SELECT RAISE(ABORT, 'values_json must give each field of an existing archetype one of its options, in field order'); END;
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_one_archetype_per_topic BEFORE INSERT ON "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files"
+WHEN EXISTS (SELECT 1 FROM "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files" WHERE folder=NEW.folder AND topic=NEW.topic AND archetype_id<>NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'All files of a topic must share one archetype'); END;
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_archetype_values AFTER INSERT ON archetypes
+WHEN EXISTS (SELECT 1 FROM "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files" t WHERE t.archetype_id=NEW.archetype_id
+             AND NOT coalesce(json_valid(t.values_json) AND json_type(t.values_json)='object' AND t.values_json=json(t.values_json)
+        AND (SELECT count(*) FROM json_each(t.values_json))=json_array_length(NEW.fields_json)
+        AND NOT EXISTS (SELECT 1 FROM json_each(NEW.fields_json) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(t.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(t.values_json) w WHERE w.id<v.id)=f.key)), 0))
+BEGIN SELECT RAISE(ABORT, 'Files use values this archetype does not allow'); END;
+CREATE TRIGGER project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files_protect_project BEFORE DELETE ON projects
+WHEN OLD.table_name='project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files' AND EXISTS(SELECT 1 FROM "project_6f6cc7c43c8f4563a0b917f2e26ed3d9_files")
+BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
+
+DROP TABLE "project_e3360d904779441bb897ae2a4bbc31fb_files";
+
+CREATE TABLE "project_e3360d904779441bb897ae2a4bbc31fb_files" (
+    file_id TEXT PRIMARY KEY NOT NULL CHECK (
+        length(file_id)=36 AND file_id=lower(file_id)
+        AND substr(file_id,9,1)='-' AND substr(file_id,14,1)='-'
+        AND substr(file_id,19,1)='-' AND substr(file_id,24,1)='-'
+        AND length(replace(file_id,'-',''))=32
+        AND replace(file_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    folder TEXT NOT NULL DEFAULT '' CHECK(folder='' OR
+        (substr(folder,1,1)<>'/' AND substr(folder,-1)<>'/' AND instr(folder,'//')=0
+         AND instr('/'||folder||'/','/../')=0 AND instr('/'||folder||'/','/./')=0)),
+    topic TEXT NOT NULL CHECK(length(trim(topic))>0 AND instr(topic,'/')=0),
+    archetype_id TEXT NOT NULL COLLATE NOCASE
+        REFERENCES archetypes(archetype_id) DEFERRABLE INITIALLY DEFERRED,
+    values_json TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(values_json) AND json_type(values_json)='object'),
+    source_path TEXT NOT NULL UNIQUE CHECK(source_path IN ('tex/'||file_id||'.tex','py/'||file_id||'.py')),
+    document_path TEXT NOT NULL UNIQUE CHECK(document_path IN ('pdf/'||file_id||'.pdf','mov/'||file_id||'.mov')),
+    document_version TEXT NOT NULL DEFAULT '1.0' CHECK(typeof(document_version)='text' AND length(trim(document_version))>0),
+    UNIQUE(folder, topic, values_json)
+);
+CREATE INDEX project_e3360d904779441bb897ae2a4bbc31fb_files_by_archetype ON "project_e3360d904779441bb897ae2a4bbc31fb_files"(archetype_id);
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_log_insert AFTER INSERT ON "project_e3360d904779441bb897ae2a4bbc31fb_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_e3360d904779441bb897ae2a4bbc31fb_files', 'INSERT', json_object('file_id', NEW."file_id", 'folder', NEW."folder", 'topic', NEW."topic", 'archetype_id', NEW."archetype_id", 'values_json', NEW."values_json", 'source_path', NEW."source_path", 'document_path', NEW."document_path", 'document_version', NEW."document_version"));
+END;
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_log_delete AFTER DELETE ON "project_e3360d904779441bb897ae2a4bbc31fb_files"
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('project_e3360d904779441bb897ae2a4bbc31fb_files', 'DELETE', json_object('file_id', OLD."file_id", 'folder', OLD."folder", 'topic', OLD."topic", 'archetype_id', OLD."archetype_id", 'values_json', OLD."values_json", 'source_path', OLD."source_path", 'document_path', OLD."document_path", 'document_version', OLD."document_version"));
+END;
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_no_update BEFORE UPDATE ON "project_e3360d904779441bb897ae2a4bbc31fb_files"
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_no_replace BEFORE INSERT ON "project_e3360d904779441bb897ae2a4bbc31fb_files"
+WHEN EXISTS (SELECT 1 FROM "project_e3360d904779441bb897ae2a4bbc31fb_files" WHERE file_id=NEW.file_id OR source_path=NEW.source_path OR document_path=NEW.document_path OR (folder=NEW.folder AND topic=NEW.topic AND values_json=NEW.values_json))
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_validate_values BEFORE INSERT ON "project_e3360d904779441bb897ae2a4bbc31fb_files"
+WHEN NOT EXISTS (SELECT 1 FROM archetypes WHERE archetype_id=NEW.archetype_id)
+  OR NOT coalesce(json_valid(NEW.values_json) AND json_type(NEW.values_json)='object' AND NEW.values_json=json(NEW.values_json)
+        AND (SELECT count(*) FROM json_each(NEW.values_json))=json_array_length((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id))
+        AND NOT EXISTS (SELECT 1 FROM json_each((SELECT fields_json FROM archetypes WHERE archetype_id=NEW.archetype_id)) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(NEW.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(NEW.values_json) w WHERE w.id<v.id)=f.key)), 0)
+BEGIN SELECT RAISE(ABORT, 'values_json must give each field of an existing archetype one of its options, in field order'); END;
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_one_archetype_per_topic BEFORE INSERT ON "project_e3360d904779441bb897ae2a4bbc31fb_files"
+WHEN EXISTS (SELECT 1 FROM "project_e3360d904779441bb897ae2a4bbc31fb_files" WHERE folder=NEW.folder AND topic=NEW.topic AND archetype_id<>NEW.archetype_id)
+BEGIN SELECT RAISE(ABORT, 'All files of a topic must share one archetype'); END;
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_archetype_values AFTER INSERT ON archetypes
+WHEN EXISTS (SELECT 1 FROM "project_e3360d904779441bb897ae2a4bbc31fb_files" t WHERE t.archetype_id=NEW.archetype_id
+             AND NOT coalesce(json_valid(t.values_json) AND json_type(t.values_json)='object' AND t.values_json=json(t.values_json)
+        AND (SELECT count(*) FROM json_each(t.values_json))=json_array_length(NEW.fields_json)
+        AND NOT EXISTS (SELECT 1 FROM json_each(NEW.fields_json) f WHERE NOT EXISTS (
+            SELECT 1 FROM json_each(t.values_json) v, json_each(f.value,'$.options') o
+            WHERE v.key=json_extract(f.value,'$.name') AND v.type='text' AND o.value=v.value
+              AND (SELECT count(*) FROM json_each(t.values_json) w WHERE w.id<v.id)=f.key)), 0))
+BEGIN SELECT RAISE(ABORT, 'Files use values this archetype does not allow'); END;
+CREATE TRIGGER project_e3360d904779441bb897ae2a4bbc31fb_files_protect_project BEFORE DELETE ON projects
+WHEN OLD.table_name='project_e3360d904779441bb897ae2a4bbc31fb_files' AND EXISTS(SELECT 1 FROM "project_e3360d904779441bb897ae2a4bbc31fb_files")
+BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
+
+PRAGMA user_version=40;

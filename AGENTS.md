@@ -8,12 +8,15 @@ compiled by the scripts in `Data/scripts/`; a small macOS app browses the result
 
 - `Data/.logs/` (completed logs and build intermediates): at most 500 MB, oldest
   whole entries deleted first, via `Data/scripts/log_retention.py`
-  (`retained_directory` for writers). Never prune `Workspace/**/.logs/`, which
-  holds live watcher files.
+  (`retained_directory` for writers).
 - `Data/.cache/` (regenerable diagram PDFs, figure PNGs, Manim SVGs/clips): at
   most 1 GB, least recently used first, via `Data/scripts/cache_retention.py`.
   Entries used in the last hour are kept. Builds call `mark_used()` on reuse.
 - Never create `.backup` or `.backups` directories anywhere in the project.
+- `Data/lean/.lake/` (Mathlib's prebuilt cache, ~7.6 GB, plus compiled
+  proofs), `~/.elan` (Lean toolchains) and `~/.cache/mathlib` (download
+  cache, safe to clear): regenerable; `Data/lean/Immortality/` holds generated
+  modules only.
 - `Data/.org/` contains only `Constants.tex` and `buckets.json` (the curriculum).
 - Keep the project root tidy; no build debris there. Derive paths from the
   script location, never hardcoded usernames or absolute paths.
@@ -23,15 +26,13 @@ compiled by the scripts in `Data/scripts/`; a small macOS app browses the result
 The project folder is the GitHub repository `Neer-Kuchlous/Immortality`
 (public). `.gitignore` is an allow-list: only `AGENTS.md`, `App/Source`,
 `App/Tests`, the app's `Info.plist`, `Data/.org`, `Data/template`,
-`Data/scripts` (not `temp/`) and `Data/db/schema.sql` are tracked. Content
-(`content.db`, `Data/tex`, PDFs, photos, videos, `Source/`, `Workspace/`) and
+`Data/scripts` (not `temp/`), `Data/db/schema.sql` and the Lean version pins
+in `Data/lean/` (`lakefile.toml`, `lean-toolchain`, `lake-manifest.json`) are tracked. Content
+(`content.db`, `Data/tex`, PDFs, photos, videos, `Source/`, `Data/.temp/`) and
 `notes.md` stay local. Commit or push only when asked.
 
 ## Folders
 
-- `Workspace/`: quick drafting (`Draft.tex` belongs to Notes; other projects'
-  workspaces at `Workspace/<project_id>/`, created only on request). Drafts stay
-  out of `Data/` and the app library unless the user asks to promote them.
 - `Data/`: durable content, document sources (`tex/<file_id>.tex`), outputs
   (`pdf/<file_id>.pdf`), templates and tooling.
 - `Data/png/` (user's photos), `Data/mov/` (catalog videos), `Data/py/` (Manim
@@ -44,17 +45,18 @@ The project folder is the GitHub repository `Neer-Kuchlous/Immortality`
 
 ## Scripts and AI workers
 
-Maintained modules in `Data/scripts/`: `compile.py`, `draft.py`, `content.py`,
+Maintained modules in `Data/scripts/`: `compile.py`, `content.py`,
 `diagrams.py`, `figures.py`, `catalog.py`, `templates.py`,
 `project_templates.py`, `project_constants.py`, `manim_modules.py`,
-`scene_draft.py`, `cache_retention.py`, `log_retention.py`,
-`archetype_usage.py` (files per archetype), `vectors.py` (vector database). Tests:
+`cache_retention.py`, `log_retention.py`,
+`archetype_usage.py` (files per archetype), `vectors.py` (vector database),
+`lean.py` (Lean proofs), `lean_audit.py` (Lean cheating check). Tests:
 `python3 -m unittest discover -s Data/scripts/tests -v`.
 
 - `Data/scripts/temp/`: task-specific scripts; delete them when the task is
   done (keep the directory). Compilation must never depend on them.
 - `Data/scripts/prompts/`: short reusable AI prompt templates; may remain.
-- `Workspace/.temp/<run_id>/<task_id>/`: AI worker staging, one directory per
+- `Data/.temp/<run_id>/<task_id>/`: AI worker staging, one directory per
   worker. Workers never write to another worker's directory or the database.
 
 Handoff: a script writes `input.json` (stable item IDs) and gives the worker the
@@ -66,26 +68,10 @@ JSON, ID, hash, coverage, schema and content; any failure blocks the write. Only
 a programmatic importer writes to the database, within the authorized scope.
 Delete staging once results are persisted or the run is abandoned.
 
-## Drafting in Workspace
+## Compilation
 
-```sh
-python3 Data/scripts/draft.py            # compile Notes' Workspace/Draft.tex once
-python3 Data/scripts/draft.py --watch    # background latexmk watcher
-python3 Data/scripts/draft.py --stop
-python3 Data/scripts/draft.py --project NAME --create   # only when requested
-```
-
-- Logs, generated packages, database export and the watcher PID live in
-  `<workspace>/.logs/`. The watcher re-exports database content, `macros.sty`
-  and the project's class when they change. Don't stop it for unrelated tasks;
-  restart it after changing compiler code or moving the project.
-- For routine draft edits, save and let the watcher compile; don't check the PDF
-  unless asked or a problem is reported.
-- Manim drafts: `python3 Data/scripts/scene_draft.py [--create|--watch|--stop]
-  [--project P] [--quality l|m|h|p|k]` renders `<workspace>/Draft.py` to
-  `Draft.mov`; failed renders keep the last good video.
-
-## Durable compilation
+Edit document sources (`Data/tex/<file_id>.tex`) and scenes (`Data/py/<id>.py`)
+directly and compile them; there is no separate drafting area.
 
 ```sh
 python3 Data/scripts/catalog.py list                 # resolve names to UUIDs
@@ -186,7 +172,7 @@ python3 Data/scripts/compile.py --stale [--render]       # out-of-date animation
 ## Database rules
 
 `Data/db/content.db` is the live database; `Data/db/schema.sql` documents the
-schema (it does not migrate the live database). Schema version 40.
+schema (it does not migrate the live database). Schema version 42.
 
 - **No updates or replacement writes** on content, relationship, catalog or
   module tables: change a row by deleting and reinserting it (same UUID) in one
@@ -222,8 +208,9 @@ Tables:
 - `books(book_id, name)` (no other metadata) and
   `book_links(problem_id, book_id, path)`.
 - `representative_groups` / `representative_group_members` (below).
+- `lean_components`, `lean_proofs`, `lean_checks` (Lean proofs, below).
 - `archetypes` (below), `template_modules`, `manim_modules`, `projects`,
-  per-project file tables, `workspaces`.
+  per-project file tables.
 
 Link paths are relative, slash-delimited, with a trailing slash (`''`, `3/`,
 `A/3/`); no leading slash, empty, `.` or `..` segments.
@@ -265,6 +252,50 @@ It is derived and regenerable: not audited, rows freely replaced, not in git.
   as of 2026-12-16) and the private notebook `immortality-embed` (with its
   output vectors) remain on the user's Kaggle account. They are kept on
   purpose: do not delete them until the user says otherwise.
+
+## Lean proofs
+
+Solutions are proved formally in Lean 4 with Mathlib, pinned in `Data/lean/`
+(`lean-toolchain`, `lakefile.toml` rev, `lake-manifest.json`). Lean comes from
+elan (`~/.elan/bin`, not on the shell PATH; scripts find it).
+
+- `lean_components(component_id, name, namespace, imports, body,
+  component_ids)`: reusable Lean (a structure with its lemmas, a physics
+  model), one unique namespace each; the build wraps the body in
+  `namespace ... end` and opens its direct dependencies' namespaces.
+  Physics models state their assumptions as structures and hypotheses,
+  never `axiom`.
+- `lean_proofs(proof_id, solution_id, name, imports, statement, body,
+  component_ids)`: proves one `solutions`/`raw_solutions` row (a solution with
+  proofs cannot be deleted; remove or rebuild the proofs outside-in). The
+  `statement` is one closed proposition (binders via ∀, hypotheses via →, any
+  answer written in), compiled as `theorem main : (statement) := (body)`.
+  Whether a statement faithfully formalizes the problem is reviewed by people.
+- `imports` are JSON lists of `Mathlib.*`/`Batteries.*` modules; import
+  narrowly (all of Mathlib takes ~3–5 GB RAM; a narrow import ~1 GB).
+  `component_ids` work like diagram components: direct dependencies only,
+  no cycles, listed components cannot be deleted.
+- `lean_checks(proof_id, status, fingerprint, toolchain, checked_at,
+  message)`: latest check, `verified`/`failed`/`cheating`; derived, replaced
+  freely, not audited. The fingerprint covers the toolchain, audit rules,
+  proof and component closure, so any change makes a proof `stale`.
+- Cheating (`lean_audit.py`): banned escape hatches (`sorry`, `axiom`,
+  `native_decide`, `implemented_by`, ...) outside comments/strings; statement
+  and body must be closed expressions; `#print axioms` may list only
+  propext, Classical.choice, Quot.sound; leanchecker rechecks the module.
+
+```sh
+python3 Data/scripts/lean.py status                     # verified/failed/cheating/stale/unchecked
+python3 Data/scripts/lean.py check [PROOF_UUID ...] [--all]   # default: stale and unchecked
+python3 Data/scripts/lean.py add-component "Ideal pulley" Physics.Pulley --body-file p.lean --imports Mathlib.Data.Real.Basic
+python3 Data/scripts/lean.py add-proof SOLUTION_UUID "Name" --statement-file s.lean --body-file b.lean --components Physics.Pulley
+python3 Data/scripts/lean.py replace-component|replace-proof|remove-component|remove-proof ...
+python3 Data/scripts/lean_audit.py --all [--text-only]
+```
+
+Upgrading Lean/Mathlib only on request: set the new tag in `lean-toolchain` and
+`lakefile.toml`, run `lake update` and `lake exe cache get` in `Data/lean`,
+then `lean.py check` (every proof is stale) and fix failures.
 
 ## Project catalog and app
 
@@ -317,6 +348,6 @@ Keep `PDFViewer`'s `.id(ObjectIdentifier(document))` reset and the
 ## Change discipline
 
 Make the smallest change that completes the request. Preserve mathematical
-wording, proofs, formatting and existing draft edits unless asked to revise
+wording, proofs, formatting and the user's existing edits unless asked to revise
 them. Don't introduce shared abstractions (e.g. a common `Structure.tex`)
 without a request. Report what changed and any real limitation concisely.

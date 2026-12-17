@@ -1,5 +1,5 @@
 # Allow-list: only the project setup is tracked. Content (content.db, document
-# sources, PDFs, photos, videos, Source/, Workspace/), caches, logs and .venv stay local.
+# sources, PDFs, photos, videos, Source/), caches, logs, staging and .venv stay local.
 /*
 !/.gitignore
 !/AGENTS.md
@@ -24,6 +24,11 @@
 !/Data/db/
 /Data/db/*
 !/Data/db/schema.sql
+!/Data/lean/
+/Data/lean/*
+!/Data/lean/lakefile.toml
+!/Data/lean/lean-toolchain
+!/Data/lean/lake-manifest.json
 
 __pycache__/
 .DS_Store

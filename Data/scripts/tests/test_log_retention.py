@@ -55,16 +55,16 @@ class LogRetentionTests(unittest.TestCase):
         retention.prune_logs(self.logs, max_bytes=100)
         self.assertEqual({p.name for p in self.logs.iterdir()}, {retention.ROOT_LOCK})
 
-    def test_symlink_target_and_workspace_are_preserved(self):
-        outside = self.root / 'Workspace/.logs'
+    def test_symlink_target_is_preserved(self):
+        outside = self.root / 'Outside/.logs'
         outside.mkdir(parents=True)
         document = outside / 'content-data.lua'
-        document.write_text('required watcher data')
+        document.write_text('required data')
         (self.logs / 'linked').symlink_to(outside, target_is_directory=True)
         run = self.entry('run', 10, 10)
         (run / 'linked').symlink_to(outside, target_is_directory=True)
         retention.prune_logs(self.logs, max_bytes=0)
-        self.assertEqual(document.read_text(), 'required watcher data')
+        self.assertEqual(document.read_text(), 'required data')
 
     def test_active_run_survives_other_process_and_is_pruned_on_failure(self):
         with patch.object(retention, 'MAX_LOG_BYTES', 100):

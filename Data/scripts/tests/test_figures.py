@@ -1,7 +1,6 @@
 """PNG storage, metadata-only audit, cache and actual compiler checks."""
 from contextlib import closing
 import hashlib
-import io
 import json
 from pathlib import Path
 import shutil
@@ -9,7 +8,6 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
-import time
 import unittest
 import uuid
 
@@ -135,7 +133,7 @@ class FigureTests(unittest.TestCase):
 
 
     @unittest.skipUnless(all(shutil.which(tool) for tool in ('latexmk', 'lualatex', 'pdfimages', 'pdftotext')), 'TeX and Poppler required')
-    def test_durable_and_watched_draft_render_database_png(self):
+    def test_durable_render_database_png(self):
         # Tiny fixture database, never a copy of the multi-GB live content database.
         key = self.add()
         shutil.copytree(catalog.DATA / '.org', self.data / '.org')
@@ -146,7 +144,6 @@ class FigureTests(unittest.TestCase):
         with closing(catalog.connect(self.data)) as db, db:
             catalog.execute_script(db, catalog.project_sql('fixture_files'))
             db.execute('INSERT INTO projects(project_id,name,table_name,template_id,style_id) VALUES(?,?,?,?,?)', (project, 'Notes', 'fixture_files', template, style))
-            db.execute('INSERT INTO workspaces VALUES(?,?,?)', (str(uuid.uuid4()), project, 'Workspace'))
         (self.data / 'template/cls' / f'{template}.cls').write_text(r'\ProvidesClass{Document}\LoadClass{article}')
         (self.data / 'template/sty' / f'{style}.sty').write_text('% modules:\n')
         source = r'\documentclass{Document}\usepackage{Figures}\begin{document}PNG test\par\figureasset[width=2cm]{' + key + r'}\end{document}'
@@ -162,36 +159,6 @@ class FigureTests(unittest.TestCase):
         (self.data / 'tex/test.tex').write_text(source.replace(key, str(uuid.uuid4())))
         self.assertNotEqual(subprocess.run(command, capture_output=True, timeout=60).returncode, 0)
         self.assertEqual(pdf.read_bytes(), original)
-        workspace = self.root / 'Workspace'
-        workspace.mkdir()
-        (workspace / 'Draft.tex').write_text(source)
-        draft = [sys.executable, str(self.data / 'scripts/draft.py')]
-        try:
-            subprocess.run(draft + ['--watch'], capture_output=True, check=True, timeout=15)
-            def wait_for_image(payload):
-                image = workspace / '.logs' / f'{key}.png'
-                with Image.open(io.BytesIO(payload)) as source_image:
-                    expected_size = tuple(map(str, source_image.size))
-                deadline = time.monotonic() + 30
-                while time.monotonic() < deadline:
-                    if image.exists() and image.read_bytes() == payload and (workspace / 'Draft.pdf').exists():
-                        text = subprocess.run(['pdftotext', str(workspace / 'Draft.pdf'), '-'], capture_output=True, text=True)
-                        embedded = subprocess.run(['pdfimages', '-list', str(workspace / 'Draft.pdf')], capture_output=True, text=True)
-                        sizes = [tuple(parts[3:5]) for line in embedded.stdout.splitlines()
-                                 if len(parts := line.split()) >= 5 and parts[0].isdigit() and parts[2] == 'image']
-                        if text.returncode == 0 and 'PNG test' in text.stdout and 'pending' not in text.stdout and expected_size in sizes:
-                            return
-                    time.sleep(0.3)
-                self.fail((workspace / '.logs/console.log').read_text()[-7000:])
-            wait_for_image(self.png.read_bytes())
-            Image.new('RGB', (32, 64), 'red').save(self.png)
-            payload = self.png.read_bytes()
-            with closing(catalog.connect(self.data)) as db, db:
-                db.execute('DELETE FROM figures WHERE figure_id=?', (key,))
-                db.execute('INSERT INTO figures VALUES(?,?,?,?,?,?)', (key, 'Changed', payload, hashlib.sha256(payload).hexdigest(), 32, 64))
-            wait_for_image(payload)
-        finally:
-            subprocess.run(draft + ['--stop'], capture_output=True, timeout=15)
 
 
 if __name__ == '__main__':

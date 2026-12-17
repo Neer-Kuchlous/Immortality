@@ -45,7 +45,6 @@ class ProjectConstantsTests(unittest.TestCase):
                            (key, name, table, self.template, self.style))
             db.execute('INSERT INTO template_modules VALUES(?,?,?,?,?)',
                        (self.module, 'Initialization', 'initdocument', r'\newcommand{\initdocument}[1]{\renewcommand{\DocumentName}{#1}}', '[]'))
-            db.execute('INSERT INTO workspaces VALUES(?,?,?)', (str(uuid.uuid4()), self.project, 'Workspace'))
         self.sources = {}
         with closing(catalog.connect(self.data)) as db, db:
             for project, version in [('Notes', '2.1-beta'), ('Research & Design', '1')]:
@@ -62,9 +61,6 @@ class ProjectConstantsTests(unittest.TestCase):
                     '\\initdocument{A {nested} title}\n'
                     '\\begin{document}\n'
                     '\\ProjectName{} / \\DocumentVersion{} / \\DocumentName\n\\end{document}\n')
-        (self.root / 'Workspace').mkdir()
-        (self.root / 'Workspace/Draft.tex').write_text(
-            '\\initdocument{Draft}\n\\begin{document}Keep draft body\\end{document}\n')
         (self.data / 'template/sty' / f'{self.style}.sty').write_text('% modules: initdocument\n')
         (self.data / 'template/cls' / f'{self.template}.cls').write_text(
             '\\ProvidesClass{Document}\n\\LoadClass{article}\n')

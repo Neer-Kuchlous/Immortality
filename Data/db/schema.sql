@@ -4288,3 +4288,169 @@ WHEN OLD.table_name='project_e3360d904779441bb897ae2a4bbc31fb_files' AND EXISTS(
 BEGIN SELECT RAISE(ABORT, 'Project still contains files'); END;
 
 PRAGMA user_version=40;
+
+
+-- Lean proofs and components (schema 41).
+-- lean_components are reusable Lean code, one namespace each; lean_proofs prove
+-- one solution's formal statement. Both list their direct component
+-- dependencies in component_ids and their Mathlib modules in imports.
+-- lean_checks holds each proof's latest check result (derived; replaced
+-- freely, not audited).
+CREATE TABLE lean_components (
+    component_id TEXT PRIMARY KEY NOT NULL COLLATE NOCASE CHECK (
+        length(component_id)=36 AND component_id=lower(component_id)
+        AND substr(component_id,9,1)='-' AND substr(component_id,14,1)='-'
+        AND substr(component_id,19,1)='-' AND substr(component_id,24,1)='-'
+        AND length(replace(component_id,'-',''))=32
+        AND replace(component_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    name TEXT NOT NULL,
+    namespace TEXT NOT NULL UNIQUE CHECK (
+        namespace<>'' AND namespace NOT GLOB '*[^A-Za-z0-9_.]*'
+        AND namespace NOT GLOB '[0-9.]*' AND namespace NOT GLOB '*.' AND namespace NOT GLOB '*.[0-9]*'
+        AND instr(namespace,'..')=0
+        AND namespace NOT IN ('Mathlib','Batteries','Lean','Init','Std','Lake','Aesop','Qq','Immortality')
+        AND namespace NOT GLOB 'Mathlib.*' AND namespace NOT GLOB 'Batteries.*'
+        AND namespace NOT GLOB 'Lean.*' AND namespace NOT GLOB 'Init.*' AND namespace NOT GLOB 'Std.*'
+        AND namespace NOT GLOB 'Lake.*' AND namespace NOT GLOB 'Aesop.*' AND namespace NOT GLOB 'Qq.*'
+        AND namespace NOT GLOB 'Immortality.*'),
+    imports TEXT NOT NULL DEFAULT '[]'
+        CHECK (CASE WHEN json_valid(imports) THEN json_type(imports)='array' ELSE 0 END),
+    body TEXT NOT NULL,
+    component_ids TEXT NOT NULL DEFAULT '[]'
+        CHECK (CASE WHEN json_valid(component_ids) THEN json_type(component_ids)='array' ELSE 0 END)
+);
+
+CREATE TABLE lean_proofs (
+    proof_id TEXT PRIMARY KEY NOT NULL COLLATE NOCASE CHECK (
+        length(proof_id)=36 AND proof_id=lower(proof_id)
+        AND substr(proof_id,9,1)='-' AND substr(proof_id,14,1)='-'
+        AND substr(proof_id,19,1)='-' AND substr(proof_id,24,1)='-'
+        AND length(replace(proof_id,'-',''))=32
+        AND replace(proof_id,'-','') NOT GLOB '*[^0-9a-f]*'),
+    solution_id TEXT NOT NULL COLLATE NOCASE,
+    name TEXT NOT NULL,
+    imports TEXT NOT NULL DEFAULT '[]'
+        CHECK (CASE WHEN json_valid(imports) THEN json_type(imports)='array' ELSE 0 END),
+    statement TEXT NOT NULL CHECK (length(trim(statement))>0),
+    body TEXT NOT NULL CHECK (length(trim(body))>0),
+    component_ids TEXT NOT NULL DEFAULT '[]'
+        CHECK (CASE WHEN json_valid(component_ids) THEN json_type(component_ids)='array' ELSE 0 END)
+);
+
+CREATE INDEX lean_proofs_by_solution ON lean_proofs(solution_id);
+
+CREATE TABLE lean_checks (
+    proof_id TEXT PRIMARY KEY NOT NULL COLLATE NOCASE,
+    status TEXT NOT NULL CHECK (status IN ('verified','failed','cheating')),
+    fingerprint TEXT NOT NULL,
+    toolchain TEXT NOT NULL,
+    checked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    message TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TRIGGER lean_components_imports_valid BEFORE INSERT ON lean_components
+WHEN json_valid(NEW.imports) AND json_type(NEW.imports)='array' AND (
+  EXISTS (SELECT 1 FROM json_each(NEW.imports) WHERE type<>'text'
+    OR NOT (value IN ('Mathlib','Batteries') OR value GLOB 'Mathlib.?*' OR value GLOB 'Batteries.?*')
+    OR value GLOB '*[^A-Za-z0-9_.]*' OR value GLOB '*.' OR instr(value,'..')>0)
+  OR (SELECT count(*) FROM json_each(NEW.imports)) <> (SELECT count(DISTINCT value) FROM json_each(NEW.imports)))
+BEGIN SELECT RAISE(ABORT, 'imports must list distinct Mathlib or Batteries module names'); END;
+
+CREATE TRIGGER lean_proofs_imports_valid BEFORE INSERT ON lean_proofs
+WHEN json_valid(NEW.imports) AND json_type(NEW.imports)='array' AND (
+  EXISTS (SELECT 1 FROM json_each(NEW.imports) WHERE type<>'text'
+    OR NOT (value IN ('Mathlib','Batteries') OR value GLOB 'Mathlib.?*' OR value GLOB 'Batteries.?*')
+    OR value GLOB '*[^A-Za-z0-9_.]*' OR value GLOB '*.' OR instr(value,'..')>0)
+  OR (SELECT count(*) FROM json_each(NEW.imports)) <> (SELECT count(DISTINCT value) FROM json_each(NEW.imports)))
+BEGIN SELECT RAISE(ABORT, 'imports must list distinct Mathlib or Batteries module names'); END;
+
+CREATE TRIGGER lean_components_component_ids_valid BEFORE INSERT ON lean_components
+WHEN json_valid(NEW.component_ids) AND json_type(NEW.component_ids)='array' AND (
+  EXISTS (SELECT 1 FROM json_each(NEW.component_ids) WHERE type<>'text'
+    OR value NOT GLOB '[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]' OR value=lower(NEW.component_id)
+    OR NOT EXISTS (SELECT 1 FROM lean_components c WHERE c.component_id=value))
+  OR (SELECT count(*) FROM json_each(NEW.component_ids)) <> (SELECT count(DISTINCT value) FROM json_each(NEW.component_ids)))
+BEGIN SELECT RAISE(ABORT, 'component_ids must list distinct lowercase UUIDs of other existing Lean components'); END;
+
+CREATE TRIGGER lean_components_component_ids_no_cycle BEFORE INSERT ON lean_components
+WHEN json_valid(NEW.component_ids) AND EXISTS (
+  WITH RECURSIVE reach(id) AS (
+    SELECT value FROM json_each(NEW.component_ids)
+    UNION
+    SELECT j.value FROM reach JOIN lean_components c ON c.component_id=reach.id, json_each(c.component_ids) j
+  ) SELECT 1 FROM reach WHERE id=lower(NEW.component_id))
+BEGIN SELECT RAISE(ABORT, 'Lean component dependencies cannot form a cycle'); END;
+
+CREATE TRIGGER lean_proofs_component_ids_valid BEFORE INSERT ON lean_proofs
+WHEN json_valid(NEW.component_ids) AND json_type(NEW.component_ids)='array' AND (
+  EXISTS (SELECT 1 FROM json_each(NEW.component_ids) WHERE type<>'text'
+    OR value NOT GLOB '[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
+    OR NOT EXISTS (SELECT 1 FROM lean_components c WHERE c.component_id=value))
+  OR (SELECT count(*) FROM json_each(NEW.component_ids)) <> (SELECT count(DISTINCT value) FROM json_each(NEW.component_ids)))
+BEGIN SELECT RAISE(ABORT, 'component_ids must list distinct lowercase UUIDs of existing Lean components'); END;
+
+CREATE TRIGGER lean_components_listed_no_delete BEFORE DELETE ON lean_components
+WHEN EXISTS (SELECT 1 FROM lean_proofs p, json_each(p.component_ids) j
+             WHERE p.component_ids<>'[]' AND j.value=lower(OLD.component_id))
+  OR EXISTS (SELECT 1 FROM lean_components c, json_each(c.component_ids) j
+             WHERE c.component_ids<>'[]' AND j.value=lower(OLD.component_id))
+BEGIN SELECT RAISE(ABORT, 'Lean component is still listed in component_ids'); END;
+
+CREATE TRIGGER lean_proofs_require_solution BEFORE INSERT ON lean_proofs
+WHEN NOT EXISTS (SELECT 1 FROM solutions WHERE solution_id=NEW.solution_id)
+ AND NOT EXISTS (SELECT 1 FROM raw_solutions WHERE solution_id=NEW.solution_id)
+BEGIN SELECT RAISE(ABORT, 'Lean proof solution_id must reference a solution or raw solution'); END;
+
+CREATE TRIGGER solutions_proved_no_delete BEFORE DELETE ON solutions
+WHEN EXISTS (SELECT 1 FROM lean_proofs WHERE solution_id=OLD.solution_id)
+BEGIN SELECT RAISE(ABORT, 'Solution still has Lean proofs'); END;
+
+CREATE TRIGGER raw_solutions_proved_no_delete BEFORE DELETE ON raw_solutions
+WHEN EXISTS (SELECT 1 FROM lean_proofs WHERE solution_id=OLD.solution_id)
+BEGIN SELECT RAISE(ABORT, 'Solution still has Lean proofs'); END;
+
+CREATE TRIGGER lean_components_log_insert AFTER INSERT ON lean_components
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('lean_components', 'INSERT', json_object('component_id', NEW.component_id, 'name', NEW.name, 'namespace', NEW.namespace, 'imports', json(NEW.imports), 'body', NEW.body, 'component_ids', json(NEW.component_ids)));
+END;
+
+CREATE TRIGGER lean_components_log_delete AFTER DELETE ON lean_components
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('lean_components', 'DELETE', json_object('component_id', OLD.component_id, 'name', OLD.name, 'namespace', OLD.namespace, 'imports', json(OLD.imports), 'body', OLD.body, 'component_ids', json(OLD.component_ids)));
+END;
+
+CREATE TRIGGER lean_components_no_update BEFORE UPDATE ON lean_components
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+
+CREATE TRIGGER lean_components_no_replace BEFORE INSERT ON lean_components
+WHEN EXISTS (SELECT 1 FROM lean_components WHERE component_id=NEW.component_id)
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+
+CREATE TRIGGER lean_proofs_log_insert AFTER INSERT ON lean_proofs
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('lean_proofs', 'INSERT', json_object('proof_id', NEW.proof_id, 'solution_id', NEW.solution_id, 'name', NEW.name, 'imports', json(NEW.imports), 'statement', NEW.statement, 'body', NEW.body, 'component_ids', json(NEW.component_ids)));
+END;
+
+CREATE TRIGGER lean_proofs_log_delete AFTER DELETE ON lean_proofs
+BEGIN
+    INSERT INTO changelog(table_name, action, record)
+    VALUES ('lean_proofs', 'DELETE', json_object('proof_id', OLD.proof_id, 'solution_id', OLD.solution_id, 'name', OLD.name, 'imports', json(OLD.imports), 'statement', OLD.statement, 'body', OLD.body, 'component_ids', json(OLD.component_ids)));
+END;
+
+CREATE TRIGGER lean_proofs_no_update BEFORE UPDATE ON lean_proofs
+BEGIN SELECT RAISE(ABORT, 'Updates are prohibited; delete and add instead'); END;
+
+CREATE TRIGGER lean_proofs_no_replace BEFORE INSERT ON lean_proofs
+WHEN EXISTS (SELECT 1 FROM lean_proofs WHERE proof_id=NEW.proof_id)
+BEGIN SELECT RAISE(ABORT, 'Replacing an existing row is prohibited'); END;
+
+PRAGMA user_version=41;
+
+
+-- Workspace/ drafting removed (schema 42): its triggers go with the table.
+DROP TABLE workspaces;
+
+PRAGMA user_version=42;

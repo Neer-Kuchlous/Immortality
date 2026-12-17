@@ -1,4 +1,4 @@
-"""Project class/style selection and explicitly created project workspaces."""
+"""Project class/style selection."""
 from contextlib import closing
 import argparse
 from pathlib import Path
@@ -68,18 +68,14 @@ def insert_record(db, table, row):
 
 
 def replace_project(db, row):
-    """Caller owns transaction. Preserve file/workspace IDs and append full history."""
+    """Caller owns transaction. Preserve file IDs and append full history."""
     table = row['table_name']
     files = [dict(r) for r in db.execute(f'SELECT * FROM {identifier(table)}')]
-    workspaces = [dict(r) for r in db.execute('SELECT * FROM workspaces WHERE project_id=?', (row['project_id'],))]
-    db.execute('DELETE FROM workspaces WHERE project_id=?', (row['project_id'],))
     db.execute(f'DELETE FROM {identifier(table)}')
     db.execute('DELETE FROM projects WHERE project_id=?', (row['project_id'],))
     insert_record(db, 'projects', row)
     for file in files:
         insert_record(db, table, file)
-    for workspace in workspaces:
-        insert_record(db, 'workspaces', workspace)
 
 
 def set_template(project, template_id, data=DATA):
@@ -103,55 +99,6 @@ def set_style(project, style_id, data=DATA):
             return
         row['style_id'] = style_id
         replace_project(db, row)
-
-
-def workspace_record(project, data=DATA):
-    with closing(connect(data, readonly=True)) as db:
-        row = project_record(db, project)
-        workspace = db.execute('SELECT * FROM workspaces WHERE project_id=?', (row['project_id'],)).fetchone()
-        if workspace is None:
-            raise ValueError(f'No workspace for {row["name"]}. Create it explicitly with draft.py --project "{row["name"]}" --create.')
-        result = dict(workspace)
-        result['path'] = data.parent/result['directory']
-        return result
-
-
-def create_workspace(project, data=DATA):
-    """Only called by the explicit --create action; never overwrites drafts."""
-    with closing(connect(data)) as db, db:
-        db.execute('BEGIN IMMEDIATE')
-        row = project_record(db, project)
-        if db.execute('SELECT 1 FROM workspaces WHERE project_id=?', (row['project_id'],)).fetchone():
-            return workspace_record(row['project_id'], data)['path']
-        class_path(row['template_id'], data)
-        relative = 'Workspace/' + row['project_id']
-        if str(uuid.UUID(row['project_id'])) != row['project_id']:
-            raise ValueError('Workspace projects require a canonical UUID.')
-        path = data.parent/relative
-        # Refuse to adopt/overwrite an existing unregistered directory.
-        path.mkdir(parents=True, exist_ok=False)
-        try:
-            (path/'Draft.tex').write_text(r'''% !TeX program = lualatex
-\input{Constants.tex}
-\documentclass{Document}
-\usepackage{macros}
-\usepackage{Content}
-\usepackage{Diagram}
-\usepackage{amsmath,amssymb}
-\initdocument{Draft}
-\begin{document}
-\DocTitle
-
-\end{document}
-''')
-            db.execute('INSERT INTO workspaces(workspace_id,project_id,directory) VALUES(?,?,?)',
-                       (str(uuid.uuid4()),row['project_id'],relative))
-            db.commit()
-        except BaseException:
-            (path/'Draft.tex').unlink(missing_ok=True)
-            path.rmdir()
-            raise
-        return path
 
 
 def main():
